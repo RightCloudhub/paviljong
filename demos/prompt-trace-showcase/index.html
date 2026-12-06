@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>智能体提示词与工具溯源展示 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.definePromptTraceElement();
+    const mount = document.getElementById('mount');
+    const trace = UIKit.mountPromptTraceShowcase(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#prompt-trace',
+      name: '智能体提示词与工具溯源展示',
+      description: '工具槽悬浮显名与兄弟淡化、打字光标、微光流式提示及横向视图卡片联动。',
+      apiSnippet: `import { mountPromptTraceShowcase, definePromptTraceElement } from './demos/ui-kit/index.mjs';
+
+const trace = mountPromptTraceShowcase(document.querySelector('#app'), {
+  initialTool: 0,
+  initialScenario: 0,
+  onSelectScreen: (screen, index) => console.log(screen.name, index),
+});
+
+// 或使用 Web Component：
+definePromptTraceElement();
+// <ui-prompt-trace></ui-prompt-trace>`,
+      extraControls: [
+        { label: '重播检索', onClick: () => trace.replay() },
+        { label: '订阅页', onClick: () => trace.setScenario(0) },
+        { label: '引导流', onClick: () => trace.setScenario(1) },
+        { label: '命令面板', onClick: () => trace.setScenario(2) },
+      ],
+    });
+  </script>
+</body>
+</html>

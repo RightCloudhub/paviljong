@@ -1,0 +1,356 @@
+/* Odometer Pricing, CLI Switcher & Two-Column FAQ Accordion */
+.ui-pricing-suite {
+  --op-bg: var(--ui-paper, #f6f6f7);
+  --op-card: var(--ui-surface, #ffffff);
+  --op-deep: var(--ui-surface-2, #f1f1f3);
+  --op-ink: var(--ui-ink, #111214);
+  --op-on-ink: var(--ui-on-ink, #ffffff);
+  --op-mute: var(--ui-ink-3, #6e7178);
+  --op-line: var(--ui-line, rgba(17, 18, 20, .09));
+  --op-accent: var(--ui-accent, #2563eb);
+  --op-ok: var(--ui-ok, #16a34a);
+
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: var(--ui-r-xl, 24px);
+  background: var(--op-bg);
+  box-shadow: inset 0 0 0 1px var(--op-line);
+  color: var(--op-ink);
+}
+
+/* Billing Cycle Segmented Control */
+.ui-pricing-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+.ui-pricing-head h2 {
+  font-size: clamp(24px, 3vw, 36px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.ui-billing-seg {
+  display: inline-flex;
+  gap: 3px;
+  padding: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--op-ink) 5%, transparent);
+}
+.ui-billing-btn {
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--op-mute);
+  transition: all .18s ease;
+}
+.ui-billing-btn:hover { color: var(--op-ink); }
+.ui-billing-btn[aria-pressed="true"] {
+  background: var(--op-card);
+  color: var(--op-ink);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .08), 0 0 0 1px var(--op-line);
+}
+
+/* Pricing Grid */
+.ui-pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.ui-price-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  padding: 26px;
+  background: var(--op-card);
+  box-shadow: inset 0 0 0 1px var(--op-line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+}
+.ui-price-card.is-featured {
+  box-shadow: inset 0 0 0 1.5px var(--op-ink), var(--ui-shadow-md);
+}
+.ui-price-card.is-featured::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .36) 50%, transparent 68%);
+  transform: translateX(-110%);
+  pointer-events: none;
+  animation: op-sheen 5.5s ease-in-out infinite;
+}
+:root[data-theme="dark"] .ui-price-card.is-featured::after {
+  background: linear-gradient(110deg, transparent 32%, rgba(255, 255, 255, .08) 50%, transparent 68%);
+}
+@keyframes op-sheen {
+  0% { transform: translateX(-110%); }
+  28%, 100% { transform: translateX(110%); }
+}
+
+.ui-price-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.ui-price-tier { font-size: 16px; font-weight: 600; }
+.ui-price-tag {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--op-deep);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--op-mute);
+}
+.ui-price-card.is-featured .ui-price-tag {
+  background: var(--op-ink);
+  color: var(--op-on-ink);
+}
+
+/* Odometer Rolling Digits */
+.ui-odometer {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: clamp(36px, 4.2vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ui-odo-currency {
+  font-size: .56em;
+  color: var(--op-mute);
+  align-self: flex-start;
+  margin-top: .22em;
+}
+.ui-odo-digits {
+  display: inline-flex;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+.ui-odo-col {
+  display: flex;
+  flex-direction: column;
+  height: 10em;
+  transform: translateY(calc(-1em * var(--digit, 0)));
+  transition: transform .56s cubic-bezier(.22, 1.15, .36, 1);
+  will-change: transform;
+}
+.ui-odo-col span {
+  height: 1em;
+  display: grid;
+  place-items: center;
+}
+.ui-odo-period {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--op-mute);
+  letter-spacing: 0;
+  margin-left: 4px;
+}
+
+.ui-price-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--op-mute);
+}
+.ui-price-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ui-price-list svg {
+  width: 15px;
+  height: 15px;
+  color: var(--op-ok);
+  flex: none;
+}
+
+.ui-price-cta {
+  height: 40px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  font-weight: 600;
+  background: var(--op-deep);
+  color: var(--op-ink);
+  transition: opacity .16s ease, transform .2s var(--ui-spring);
+}
+.ui-price-cta:hover { opacity: .88; }
+.ui-price-cta:active { transform: scale(.97); }
+.ui-price-card.is-featured .ui-price-cta {
+  background: var(--op-ink);
+  color: var(--op-on-ink);
+}
+
+/* CLI Package Manager Switcher Bar */
+.ui-cli-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--op-card);
+  box-shadow: inset 0 0 0 1px var(--op-line);
+}
+.ui-cli-label b { display: block; font-size: 14px; }
+.ui-cli-label span { font-size: 12.5px; color: var(--op-mute); }
+
+.ui-cli-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 6px 4px 4px;
+  border-radius: 11px;
+  background: var(--op-bg);
+  box-shadow: inset 0 0 0 1px var(--op-line);
+  max-width: 100%;
+  overflow-x: auto;
+}
+.ui-cli-pms {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: 8px;
+  background: var(--op-deep);
+}
+.ui-cli-pm {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--op-mute);
+  transition: all .15s ease;
+}
+.ui-cli-pm[aria-pressed="true"] {
+  background: var(--op-card);
+  color: var(--op-ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, .08);
+}
+.ui-cli-cmd {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  white-space: nowrap;
+  padding: 0 6px;
+}
+.ui-cli-copy {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 7px;
+  background: var(--op-ink);
+  color: var(--op-on-ink);
+  font-size: 11.5px;
+  font-weight: 550;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex: none;
+  transition: transform .2s var(--ui-spring), background-color .18s ease;
+}
+.ui-cli-copy:active { transform: scale(.94); }
+.ui-cli-copy.is-copied { background: var(--op-ok); color: #fff; }
+.ui-cli-copy.is-copied svg {
+  animation: op-mark-seat .36s var(--ui-ease-out);
+}
+@keyframes op-mark-seat {
+  0% { opacity: .3; transform: translateX(4px) scale(.85); }
+  60% { opacity: 1; transform: translateX(-1px) scale(1.06); }
+  100% { transform: none; }
+}
+
+/* Two-Column FAQ Accordion */
+.ui-faq-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr);
+  gap: 24px;
+  align-items: start;
+  padding: 24px;
+  border-radius: 18px;
+  background: var(--op-card);
+  box-shadow: inset 0 0 0 1px var(--op-line);
+}
+.ui-faq-head h3 {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ui-faq-head p {
+  margin-top: 6px;
+  font-size: 13.5px;
+  color: var(--op-mute);
+}
+.ui-faq-list {
+  border-top: 1px solid var(--op-line);
+}
+.ui-faq-item {
+  border-bottom: 1px solid var(--op-line);
+}
+.ui-faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 15px 0;
+  font-size: 14.5px;
+  font-weight: 550;
+}
+.ui-faq-item summary::-webkit-details-marker { display: none; }
+.ui-faq-plus {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  flex: none;
+  color: var(--op-mute);
+}
+.ui-faq-plus::before,
+.ui-faq-plus::after {
+  content: "";
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform .22s var(--ui-ease-out);
+}
+.ui-faq-plus::before { inset: 6px 0; }
+.ui-faq-plus::after { inset: 0 6px; }
+.ui-faq-item[open] .ui-faq-plus::after,
+.ui-faq-item[data-state="open"] .ui-faq-plus::after {
+  transform: scaleY(0);
+}
+.ui-faq-body {
+  overflow: clip;
+}
+.ui-faq-body p {
+  padding-bottom: 16px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--op-mute);
+}
+
+@media (width <= 820px) {
+  .ui-pricing-grid,
+  .ui-faq-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-price-card.is-featured::after,
+  .ui-cli-copy.is-copied svg { animation: none !important; }
+  .ui-odo-col, .ui-faq-plus::after { transition: none !important; }
+}

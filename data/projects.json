@@ -305,5 +305,230 @@
     "url": "demos/daily-widgets/index.html",
     "preview": null,
     "featured": true
+  },
+  {
+    "id": "slot-headline",
+    "title": "行内插槽展开标题",
+    "description": "行内图标插槽随标题序列平滑撑开与聚合间距，支持点击切换图标变体与重播。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "文字动效",
+      "首屏排版"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/slot-headline/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "prompt-trace-showcase",
+    "title": "智能体提示词与工具溯源展示",
+    "description": "工具槽悬浮显名与兄弟淡化、打字光标、微光流式提示及横向视图卡片联动。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "流式动效",
+      "工具联动"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/prompt-trace-showcase/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "story-marquee-deck",
+    "title": "双轨无缝跑马灯与故事卡组",
+    "description": "反向无限循环跑马灯（边缘遮罩、悬停暂停）与 Scroll-Snap 分页联动故事卡片。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "跑马灯",
+      "卡片轮播"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/story-marquee-deck/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "mode-bento-grid",
+    "title": "四象限工作模式卡片",
+    "description": "四栏自适应模式网格，包含 SVG pathLength 描边绘制、微循环动效与模式工具检视。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "Bento",
+      "SVG动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/mode-bento-grid/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "agent-state-console",
+    "title": "运行态切换与任务进度面板",
+    "description": "三态驱动的任务进度条（运行/休眠暂停/唤醒加速）、协作消息流与轮次检查点回溯。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "状态机",
+      "时间轴"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/agent-state-console/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "honeycomb-matrix",
+    "title": "蜂窝能力矩阵架构图",
+    "description": "交错六边形蜂窝布局、双环波纹高亮、SVG 微动效与交互式详情检视条。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "蜂窝布局",
+      "架构图"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/honeycomb-matrix/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "workspace-screen-tabs",
+    "title": "多态工作台屏幕切换器",
+    "description": "5 类产品屏与 5 种真实 UI 状态（就绪/流式/骨架/异常/空态）正交切换的展示容器。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "多态切换",
+      "工作台"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/workspace-screen-tabs/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "narrative-baseline-chart",
+    "title": "叙事型基准对比折线图",
+    "description": "任意数据点均可设为对比基准，实时更新正负双色面积与变化叙事文案。",
+    "category": "tool",
+    "tags": [
+      "交互组件",
+      "SVG图表",
+      "数据可视化"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/narrative-baseline-chart/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "odometer-pricing-faq",
+    "title": "滚轮计价卡与命令行切换器",
+    "description": "竖向滚轮数字价格切换、多包管理器命令行复制条与 WAAPI 平滑折叠问答列表。",
+    "category": "tool",
+    "tags": [
+      "交互组件",
+      "数字滚轮",
+      "手风琴"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/odometer-pricing-faq/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "library-bento-showcase",
+    "title": "六格交互式资源画廊网格",
+    "description": "3×2 自适应 Bento 网格，每格内置独立微动画（扇形叠卡、双视口视差、弹性滑块与开关）。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "Bento",
+      "微交互"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/library-bento-showcase/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "orbital-color-burst",
+    "title": "轨道图标聚散与色彩混合动效",
+    "description": "旋转色盘聚散弹簧、Screen/Multiply 混合模式切换与局部隔离景深拼贴。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "混合模式",
+      "弹簧动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/orbital-color-burst/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "layered-architecture-stack",
+    "title": "三层架构拓扑与契约代码联动",
+    "description": "跨层脉冲连线分层图，结合文件树标签与代码高亮行双向映射。",
+    "category": "tool",
+    "tags": [
+      "交互组件",
+      "架构图",
+      "代码联动"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/layered-architecture-stack/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "policy-gate-lanes",
+    "title": "权限闸门、故障自愈与版本轨道动效",
+    "description": "四象限系统状态微动画：原子阶段提交、多版本并存轨道、隔离重启与放行/拦截闸门。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "状态机",
+      "系统动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/policy-gate-lanes/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "stateful-diff-comparator",
+    "title": "双态效果对比器",
+    "description": "滑动胶囊单选、模糊缩放交叉淡入与「静态外观 vs 完整状态机」双版本对比。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "版本对比",
+      "状态机"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/stateful-diff-comparator/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "sticky-toc-folder-cards",
+    "title": "吸顶目录标尺与文件夹抽屉卡片",
+    "description": "滑动竖向目录标尺与纸质分层抽屉卡片（内页微倾抽拉 + Bloom 脉冲提示）。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "目录导航",
+      "卡片动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/sticky-toc-folder-cards/index.html",
+    "preview": null,
+    "featured": false
   }
 ]

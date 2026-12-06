@@ -1,0 +1,254 @@
+/* Mode Bento Grid — 4-Column Mode Cards with Path-Draw & Micro-Motion SVG Icons */
+.ui-modes-wrap {
+  --mb-bg: var(--ui-paper, #f6f6f7);
+  --mb-card: var(--ui-surface, #ffffff);
+  --mb-deep: var(--ui-surface-2, #f1f1f3);
+  --mb-ink: var(--ui-ink, #111214);
+  --mb-on-ink: var(--ui-on-ink, #ffffff);
+  --mb-mute: var(--ui-ink-3, #6e7178);
+  --mb-line: var(--ui-line, rgba(17, 18, 20, .09));
+  --mb-line-strong: var(--ui-line-strong, rgba(17, 18, 20, .18));
+  --mb-accent: var(--ui-accent, #2563eb);
+  --mb-sage: var(--ui-sage, #2d8a68);
+
+  padding: clamp(24px, 3.5vw, 44px);
+  border-radius: var(--ui-r-xl, 24px);
+  background: var(--mb-bg);
+  box-shadow: inset 0 0 0 1px var(--mb-line);
+  color: var(--mb-ink);
+}
+
+.ui-modes-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 640px;
+}
+.ui-modes-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--mb-sage);
+  font-weight: 600;
+}
+.ui-modes-title {
+  font-size: clamp(24px, 2.8vw, 34px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+.ui-modes-sub {
+  font-size: 14.5px;
+  color: var(--mb-mute);
+  line-height: 1.6;
+}
+
+.ui-modes-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 28px;
+}
+
+.ui-mode-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 22px;
+  border-radius: 18px;
+  background: var(--mb-card);
+  box-shadow: inset 0 0 0 1px var(--mb-line);
+  text-align: left;
+  transition:
+    transform .28s var(--ui-ease-out),
+    box-shadow .28s var(--ui-ease-out),
+    background-color .22s ease;
+}
+
+.ui-mode-card:hover {
+  transform: translateY(-4px);
+  box-shadow: inset 0 0 0 1px var(--mb-line-strong), 0 22px 44px -26px rgba(17, 18, 20, .25);
+}
+
+.ui-mode-card[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 1.5px var(--mb-ink), 0 18px 38px -24px rgba(17, 18, 20, .24);
+}
+.ui-mode-card:focus-visible { outline: 2px solid var(--mb-accent); outline-offset: 2px; }
+
+.ui-mode-ico {
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  background: var(--mb-deep);
+  color: var(--mb-ink);
+  display: grid;
+  place-items: center;
+  transition: background-color .26s var(--ui-ease-out), color .26s var(--ui-ease-out);
+}
+.ui-mode-card:hover .ui-mode-ico,
+.ui-mode-card[aria-pressed="true"] .ui-mode-ico {
+  background: var(--mb-ink);
+  color: var(--mb-on-ink);
+}
+
+.ui-mode-ico svg { width: 26px; height: 26px; }
+.ui-mode-ico [pathLength] { stroke-dasharray: 1; }
+.ui-mode-card:hover .ui-mode-ico [pathLength] {
+  animation: mb-draw .85s var(--ui-ease-out) both;
+}
+
+@keyframes mb-draw {
+  0% { stroke-dashoffset: 1px; }
+  100% { stroke-dashoffset: 0; }
+}
+
+/* Individual Icon Micro-Loops */
+.ui-mode-ico--code .a { animation: mb-code-a 4.8s var(--ui-ease-out) infinite; }
+.ui-mode-ico--code .b { animation: mb-code-b 4.8s var(--ui-ease-out) infinite; }
+@keyframes mb-code-a {
+  0%, 40%, 100% { transform: none; }
+  55%, 85% { transform: translate(1.2px, 1.2px); }
+}
+@keyframes mb-code-b {
+  0%, 40%, 100% { transform: none; }
+  55%, 85% { transform: translate(-1.2px, -1.2px); }
+}
+
+.ui-mode-ico--research .dot {
+  transform-origin: 12px 12px;
+  animation: mb-orbit 6.4s linear infinite;
+}
+@keyframes mb-orbit {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.ui-mode-ico--doc .ln {
+  transform-box: fill-box;
+  transform-origin: 0 50%;
+  animation: mb-write 4.2s var(--ui-ease-out) infinite;
+}
+.ui-mode-ico--doc .ln + .ln { animation-delay: .24s; }
+@keyframes mb-write {
+  0%, 12% { transform: scaleX(.22); }
+  36%, 100% { transform: scaleX(1); }
+}
+
+.ui-mode-ico--general .g-rot {
+  transform-origin: 12px 12px;
+  animation: mb-turn 7.5s var(--ui-ease-out) infinite;
+}
+@keyframes mb-turn {
+  0%, 40% { transform: none; }
+  55%, 100% { transform: rotate(90deg); }
+}
+
+.ui-mode-name {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.ui-mode-name span {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .08em;
+  color: var(--mb-mute);
+  font-weight: 500;
+}
+
+.ui-mode-tag {
+  font-size: 13px;
+  font-weight: 550;
+  color: var(--mb-sage);
+}
+
+.ui-mode-body {
+  font-size: 13.5px;
+  line-height: 1.58;
+  color: var(--mb-mute);
+  flex: 1;
+}
+
+.ui-mode-mates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px solid var(--mb-line);
+}
+.ui-mode-mate {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 6px;
+  border-radius: 999px;
+  background: var(--mb-deep);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--mb-ink);
+}
+.ui-mode-mate i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+/* Active Mode Inspector Strip */
+.ui-modes-detail {
+  margin-top: 16px;
+  padding: 16px 20px;
+  border-radius: 16px;
+  background: var(--mb-card);
+  box-shadow: inset 0 0 0 1px var(--mb-line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.ui-modes-detail__info b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-modes-detail__info p {
+  font-size: 13px;
+  color: var(--mb-mute);
+  margin-top: 2px;
+}
+.ui-modes-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ui-modes-tool {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--mb-deep);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--mb-ink);
+}
+
+@media (width <= 1040px) {
+  .ui-modes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (width <= 600px) {
+  .ui-modes-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-mode-card, .ui-mode-ico { transition: none !important; }
+  .ui-mode-card:hover .ui-mode-ico [pathLength],
+  .ui-mode-ico--code .a,
+  .ui-mode-ico--code .b,
+  .ui-mode-ico--research .dot,
+  .ui-mode-ico--doc .ln,
+  .ui-mode-ico--general .g-rot {
+    animation: none !important;
+  }
+}

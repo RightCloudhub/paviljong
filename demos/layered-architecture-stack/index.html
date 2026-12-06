@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>三层架构拓扑与契约代码联动 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineLayeredArchitectureStackElement();
+    const mount = document.getElementById('mount');
+    const arch = UIKit.mountLayeredArchitectureStack(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#layered-arch',
+      name: '三层架构拓扑与契约代码联动',
+      description: '跨层脉冲连线分层图，结合文件树标签与代码高亮行双向映射。',
+      apiSnippet: `import { mountLayeredArchitectureStack, defineLayeredArchitectureStackElement } from './demos/ui-kit/index.mjs';
+
+const arch = mountLayeredArchitectureStack(document.querySelector('#app'), {
+  initialTab: 'manifest', // 'manifest' | 'host'
+  initialGroup: 'entry',
+});
+
+arch.highlight('svc');
+// 或使用 Web Component：
+defineLayeredArchitectureStackElement();
+// <ui-layered-architecture></ui-layered-architecture>`,
+      extraControls: [
+        { label: '高亮 Identity', onClick: () => { arch.setTab('manifest'); arch.highlight('id'); } },
+        { label: '高亮 Services', onClick: () => { arch.setTab('manifest'); arch.highlight('svc'); } },
+        { label: '切换 host.js', onClick: () => { arch.setTab('host'); arch.highlight('host'); } },
+      ],
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>轨道图标聚散与色彩混合动效 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineOrbitalColorBurstElement();
+    const mount = document.getElementById('mount');
+    const orb = UIKit.mountOrbitalColorBurst(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#orbital-burst',
+      name: '轨道图标聚散与色彩混合动效',
+      description: '旋转色盘聚散弹簧、Screen/Multiply 混合模式切换与局部隔离景深拼贴。',
+      apiSnippet: `import { mountOrbitalColorBurst, defineOrbitalColorBurstElement } from './demos/ui-kit/index.mjs';
+
+const orb = mountOrbitalColorBurst(document.querySelector('#app'), {
+  initialPhase: 'cycle',  // 'cycle' | 'burst' | 'gather'
+  initialBlend: 'screen', // 'screen' | 'multiply'
+});
+
+orb.setPhase('burst');
+// 或使用 Web Component：
+defineOrbitalColorBurstElement();
+// <ui-orbital-color-burst></ui-orbital-color-burst>`,
+      extraControls: [
+        { label: '自动聚散', onClick: () => orb.setPhase('cycle') },
+        { label: '展开', onClick: () => orb.setPhase('burst') },
+        { label: '聚拢', onClick: () => orb.setPhase('gather') },
+        { label: 'Multiply 混合', onClick: () => orb.setBlend('multiply') },
+      ],
+    });
+  </script>
+</body>
+</html>

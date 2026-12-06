@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多态工作台屏幕切换器 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineWorkspaceScreenTabsElement();
+    const mount = document.getElementById('mount');
+    const ws = UIKit.mountWorkspaceScreenTabs(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#workspace-screens',
+      name: '多态工作台屏幕切换器',
+      description: '5 类产品屏与 5 种真实 UI 状态（就绪/流式/骨架/异常/空态）正交切换的展示容器。',
+      apiSnippet: `import { mountWorkspaceScreenTabs, defineWorkspaceScreenTabsElement } from './demos/ui-kit/index.mjs';
+
+const ws = mountWorkspaceScreenTabs(document.querySelector('#app'), {
+  initialScreen: 'chat',
+  initialState: 'ready',
+  onChange: ({ screen, state }) => console.log(screen, state),
+});
+
+ws.setState('streaming');
+// 或使用 Web Component：
+defineWorkspaceScreenTabsElement();
+// <ui-workspace-screens></ui-workspace-screens>`,
+      extraControls: [
+        { label: '就绪态', onClick: () => ws.setState('ready') },
+        { label: '流式输出', onClick: () => ws.setState('streaming') },
+        { label: '骨架加载', onClick: () => ws.setState('loading') },
+        { label: '异常恢复', onClick: () => ws.setState('error') },
+      ],
+    });
+  </script>
+</body>
+</html>

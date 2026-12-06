@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运行态切换与任务进度面板 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineAgentStateConsoleElement();
+    const mount = document.getElementById('mount');
+    const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+    const consoleUI = UIKit.mountAgentStateConsole(mount, {
+      initialState: 'active',
+      autoCycle: !isPreview,
+    });
+
+    UIKit.initShowcase({
+      id: 'ui#state-console',
+      name: '运行态切换与任务进度面板',
+      description: '三态驱动的任务进度条（运行/休眠暂停/唤醒加速）、协作消息流与轮次检查点回溯。',
+      apiSnippet: `import { mountAgentStateConsole, defineAgentStateConsoleElement } from './demos/ui-kit/index.mjs';
+
+const consoleUI = mountAgentStateConsole(document.querySelector('#app'), {
+  initialState: 'active', // 'active' | 'sleep' | 'wake'
+  autoCycle: true,
+});
+
+consoleUI.setState('wake');
+consoleUI.setTurn(4);
+// 或使用 Web Component：
+defineAgentStateConsoleElement();
+// <ui-agent-state-console></ui-agent-state-console>`,
+      extraControls: [
+        { label: '运行中', onClick: () => { consoleUI.setAutoCycle(false); consoleUI.setState('active'); } },
+        { label: '休眠暂停', onClick: () => { consoleUI.setAutoCycle(false); consoleUI.setState('sleep'); } },
+        { label: '唤醒提速', onClick: () => { consoleUI.setAutoCycle(false); consoleUI.setState('wake'); } },
+        { label: '回溯 Turn 3', onClick: () => consoleUI.setTurn(3) },
+      ],
+    });
+  </script>
+</body>
+</html>

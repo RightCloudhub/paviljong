@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双态效果对比器 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineStatefulDiffComparatorElement();
+    const mount = document.getElementById('mount');
+    const cmp = UIKit.mountStatefulDiffComparator(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#stateful-diff',
+      name: '双态效果对比器',
+      description: '滑动胶囊单选、模糊缩放交叉淡入与「静态外观 vs 完整状态机」双版本对比。',
+      apiSnippet: `import { mountStatefulDiffComparator, defineStatefulDiffComparatorElement } from './demos/ui-kit/index.mjs';
+
+const cmp = mountStatefulDiffComparator(document.querySelector('#app'), {
+  initialScreen: 'chat',     // 'chat' | 'inbox' | 'evals'
+  initialMode: 'stateful',   // 'static' | 'stateful'
+});
+
+cmp.setMode('static');
+// 或使用 Web Component：
+defineStatefulDiffComparatorElement();
+// <ui-stateful-comparator></ui-stateful-comparator>`,
+      extraControls: [
+        { label: '仅静态外观', onClick: () => cmp.setMode('static') },
+        { label: '完整状态机', onClick: () => cmp.setMode('stateful') },
+        { label: '切换评测场景', onClick: () => cmp.setScreen('evals') },
+      ],
+    });
+  </script>
+</body>
+</html>

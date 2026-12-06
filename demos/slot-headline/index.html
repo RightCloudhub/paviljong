@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>行内插槽展开标题 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineSlotHeadlineElement();
+    const mount = document.getElementById('mount');
+    const hero = UIKit.mountSlotHeadline(mount, { preset: 'design' });
+
+    let currentPreset = 'design';
+    UIKit.initShowcase({
+      id: 'ui#slot-headline',
+      name: '行内插槽展开标题',
+      description: '行内图标插槽随标题序列平滑撑开与聚合间距，支持点击切换图标层。',
+      apiSnippet: `import { mountSlotHeadline, defineSlotHeadlineElement } from './demos/ui-kit/index.mjs';
+
+const hero = mountSlotHeadline(document.querySelector('#app'), {
+  preset: 'design', // 'design' | 'engineering'
+  onSlotChange: (index, label) => console.log(index, label),
+});
+
+hero.replay();
+// 或使用 Web Component：
+defineSlotHeadlineElement();
+// <ui-slot-headline preset="design"></ui-slot-headline>`,
+      extraControls: [
+        { label: '重播动效', onClick: () => hero.replay() },
+        { label: '切换全部图标', onClick: () => hero.cycleAll() },
+        {
+          label: '切换文案主题',
+          onClick: btn => {
+            currentPreset = currentPreset === 'design' ? 'engineering' : 'design';
+            hero.setPreset(currentPreset);
+            btn.setAttribute('aria-pressed', String(currentPreset === 'engineering'));
+          },
+        },
+      ],
+    });
+  </script>
+</body>
+</html>
