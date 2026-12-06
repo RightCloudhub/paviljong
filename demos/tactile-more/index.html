@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>任务场景手机轮播 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaMoreElement();
+    
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const more = CommaKit.mountCommaMore(document.getElementById('mount'), {
+          activeTab: 0,
+          autoRotate: !isPreview,
+        });
+    
+        CommaKit.initShowcase({
+          id: 'chapter#more',
+          name: '任务场景手机轮播',
+          description: '按主题浏览五组日常场景，滑动、点按或用方向键翻看卡片。',
+          apiSnippet: `import { mountCommaMore, defineCommaMoreElement } from './demos/tactile-kit/index.mjs';
+
+const more = mountCommaMore(document.querySelector('#app'), {
+  activeTab: 0,
+  autoRotate: true,
+  onTabChange: index => console.log('tab:', index),
+});
+
+// 或使用 Web Component：
+defineCommaMoreElement();
+// <comma-more active-tab="0"></comma-more>`,
+          extraControls: [
+            { label: '上一张', onClick: () => more.prevCard() },
+            { label: '下一张', onClick: () => more.nextCard() },
+          ],
+        });
+  </script>
+</body>
+</html>

@@ -127,5 +127,155 @@
       "issue": 2,
       "author": "Right202209"
     }
+  },
+  {
+    "id": "tactile-live",
+    "title": "昼夜任务时间轴",
+    "description": "拖动时刻，在昼夜渐变和指针时钟中查看三轨任务进度。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "时间轴",
+      "任务进度"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-live/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "tactile-more",
+    "title": "任务场景手机轮播",
+    "description": "按主题浏览五组日常场景，滑动、点按或用方向键翻看卡片。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "卡片轮播",
+      "分段导航"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-more/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "tactile-week",
+    "title": "周报热敏小票",
+    "description": "看一周的任务统计滚动出纸，拖动进度查看数字和印章。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "小票",
+      "数据动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-week/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-both",
+    "title": "个人与团队场景切换",
+    "description": "在个人与团队之间切换，展开条目即可查看对应的对话和工作台。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "分段切换",
+      "手风琴"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-both/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-cases",
+    "title": "日常场景卡片网格",
+    "description": "翻看用餐偏好，试着切换报价、勾选待办，并从通话摘录确认行动项。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "卡片网格",
+      "待办清单"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-cases/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-handoff",
+    "title": "跨设备接力审批",
+    "description": "在手表、手机、平板和电脑之间切换，追踪同一笔预订从确认到完成。",
+    "category": "interaction",
+    "tags": [
+      "交互组件",
+      "设备切换",
+      "审批流程"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-handoff/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-privacy",
+    "title": "签名与权限设置",
+    "description": "试着签署一份确认单，再切换本地访问权限和应用连接。",
+    "category": "tool",
+    "tags": [
+      "交互组件",
+      "签名",
+      "权限设置"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-privacy/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-hero",
+    "title": "首屏任务短语切换",
+    "description": "点按标题中的任务短语，查看文字滚动、宽度变化与状态图标切换。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "首屏标题",
+      "文字动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-hero/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "tactile-faq",
+    "title": "双栏常见问题",
+    "description": "左栏保留问题区标题，右栏平滑展开答案，问答内容可自定义。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "常见问题",
+      "手风琴"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/tactile-faq/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "daily-widgets",
+    "title": "日常微组件合集",
+    "description": "包含日期日程、模拟时钟、语音录音波形、快递追踪、圆环待办与趋势折线组件。",
+    "category": "design",
+    "tags": [
+      "交互组件",
+      "Bento",
+      "UI"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/daily-widgets/index.html",
+    "preview": null,
+    "featured": true
   }
 ]

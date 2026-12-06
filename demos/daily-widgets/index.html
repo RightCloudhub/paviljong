@@ -1,0 +1,1083 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="一组包含日期日程、语音录音、快递追踪、实时时钟、进度圆环与趋势折线的轻量交互微组件合集。">
+  <title>日常微组件合集 — 日期 · 录音 · 快递 · 时钟</title>
+  <script>
+    if (new URLSearchParams(location.search).get('preview') === '1') document.documentElement.classList.add('preview');
+    if (window.self !== window.top) document.documentElement.classList.add('embedded');
+    try {
+      if (localStorage.getItem('daily-widgets-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+      color-scheme: light dark;
+      --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --R: clamp(20px, 1.95vw, 28px);
+      --page: #ffffff;
+      --ink: #111111;
+      --mute: #76767b;
+      --soft: #f4f4f5;
+      --grey: #efeff1;
+      --card-dark: #17171a;
+      --card-dark-2: #222327;
+      --blue: #205bff;
+      --red: #ff4b2b;
+      --green: #17b26a;
+      --amber: #f79009;
+      --hairline: rgba(17, 17, 17, .08);
+      --hairline-strong: rgba(17, 17, 17, .12);
+      --spring: cubic-bezier(.3, 1.35, .4, 1);
+      --ease-drawer: cubic-bezier(.32, .72, 0, 1);
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    :root[data-theme="dark"] {
+      --page: #000000;
+      --ink: #f2f2f5;
+      --mute: #9a9ba2;
+      --soft: #141519;
+      --grey: #1c1d22;
+      --card-dark: #18191e;
+      --card-dark-2: #24252c;
+      --blue: #3b7cff;
+      --hairline: rgba(255, 255, 255, .1);
+      --hairline-strong: rgba(255, 255, 255, .16);
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--page);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      font-weight: 450;
+      line-height: 1.45;
+      transition: background-color .28s ease, color .28s ease;
+    }
+
+    h1, h2, h3, p, ul, ol { margin: 0; }
+    button { font: inherit; color: inherit; cursor: pointer; background: none; border: 0; padding: 0; }
+    a { color: inherit; text-decoration: none; }
+    svg { display: block; }
+
+    /* Floating Frosted Showcase Bar */
+    .preview .bar-shell { display: none !important; }
+    .preview .page { padding-top: 26px; padding-bottom: 26px; }
+    .preview .page-head { margin-bottom: 24px; }
+
+    .bar-shell {
+      position: sticky;
+      top: 12px;
+      z-index: 50;
+      padding: 0 16px;
+      pointer-events: none;
+    }
+    .bar {
+      pointer-events: auto;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 6px 8px 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .82);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      backdrop-filter: blur(20px) saturate(160%);
+      box-shadow: 0 0 0 1px rgba(17, 17, 17, .07), 0 8px 24px -8px rgba(17, 17, 17, .12);
+      font-size: 13px;
+    }
+    :root[data-theme="dark"] .bar {
+      background: rgba(24, 25, 29, .82);
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, .1), 0 12px 28px -8px rgba(0, 0, 0, .55);
+    }
+    .bar-left, .bar-right { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .bar-back {
+      display: inline-flex; align-items: center; gap: 5px; height: 32px; padding: 0 11px 0 9px;
+      border-radius: 999px; background: rgba(17, 17, 17, .05); font-size: 12px; font-weight: 500;
+      transition: background-color .16s ease, transform .2s var(--spring);
+    }
+    .bar-back:hover { background: rgba(17, 17, 17, .09); }
+    .bar-back:active { transform: scale(.96); }
+    .embedded .bar-back, .embedded .bar-sep { display: none; }
+    .bar-sep { width: 1px; height: 16px; background: var(--hairline-strong); }
+    .bar-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--blue); box-shadow: 0 0 0 3px rgba(32, 91, 255, .16); flex: none; }
+    .bar-title { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-pill {
+      font-family: var(--font-mono); font-size: 11px; padding: 2px 8px; border-radius: 999px;
+      background: rgba(32, 91, 255, .09); color: var(--blue); white-space: nowrap;
+    }
+    .bar-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      height: 30px; padding: 0 12px; border-radius: 999px; font-size: 12px; font-weight: 500;
+      background: rgba(17, 17, 17, .05); color: var(--ink);
+      transition: background-color .16s ease, transform .2s var(--spring);
+    }
+    .bar-btn:hover { background: rgba(17, 17, 17, .1); }
+    .bar-btn:active { transform: scale(.96); }
+    .bar-icon-btn { width: 32px; height: 32px; padding: 0; }
+    .bar-icon-btn .ico-sun { display: none; }
+    :root[data-theme="dark"] .bar-icon-btn .ico-moon { display: none; }
+    :root[data-theme="dark"] .bar-icon-btn .ico-sun { display: block; }
+    :root[data-theme="dark"] .bar-back,
+    :root[data-theme="dark"] .bar-btn { background: rgba(255, 255, 255, .09); color: #f2f2f5; }
+    :root[data-theme="dark"] .bar-back:hover,
+    :root[data-theme="dark"] .bar-btn:hover { background: rgba(255, 255, 255, .15); }
+    :root[data-theme="dark"] .bar-pill { background: rgba(59, 124, 255, .2); color: #7ca9ff; }
+
+    /* Page & Bento Grid */
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: clamp(28px, 4vw, 52px) 24px 64px;
+    }
+    .page-head {
+      text-align: center;
+      margin-bottom: 34px;
+    }
+    .page-head h1 {
+      font-size: clamp(24px, 2.4vw, 32px);
+      font-weight: 500;
+      letter-spacing: -.025em;
+      line-height: 1.25;
+      margin-bottom: 8px;
+    }
+    .page-head p {
+      font-size: 15px;
+      color: var(--mute);
+      letter-spacing: -.008em;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    /* Proportional cqw Widget Tile */
+    .w-tile {
+      --bg: var(--soft);
+      --fg: var(--ink);
+      --dim: var(--mute);
+      --ac: var(--blue);
+      --ch: rgba(17, 17, 17, .055);
+      --line: rgba(17, 17, 17, .08);
+      --u: calc(100cqw / 380);
+      container-type: inline-size;
+      position: relative;
+      border-radius: var(--R);
+      background: var(--bg);
+      color: var(--fg);
+      aspect-ratio: 380 / 360;
+      overflow: hidden;
+      transition: background-color .28s ease, color .28s ease, transform .3s var(--spring);
+    }
+    :root[data-theme="dark"] .w-tile {
+      --ch: rgba(255, 255, 255, .07);
+      --line: rgba(255, 255, 255, .1);
+    }
+
+    .w-tile.is-dark {
+      --bg: var(--card-dark);
+      --fg: #f4f4f6;
+      --dim: rgba(244, 244, 246, .58);
+      --ac: #3b7cff;
+      --ch: rgba(255, 255, 255, .085);
+      --line: rgba(255, 255, 255, .1);
+    }
+    .w-tile.is-red {
+      --bg: #ff4b2b;
+      --fg: #ffffff;
+      --dim: rgba(255, 255, 255, .76);
+      --ac: #ffffff;
+      --ch: rgba(255, 255, 255, .16);
+      --line: rgba(255, 255, 255, .2);
+    }
+    .w-tile.is-blue {
+      --bg: #205bff;
+      --fg: #ffffff;
+      --dim: rgba(255, 255, 255, .75);
+      --ac: #ffffff;
+      --ch: rgba(255, 255, 255, .16);
+      --line: rgba(255, 255, 255, .2);
+    }
+
+    .w-tall {
+      grid-row: span 2;
+      aspect-ratio: auto;
+      min-height: 100%;
+    }
+    .w-wide {
+      grid-column: span 2;
+      aspect-ratio: 780 / 340;
+      --u: calc(100cqw / 780);
+    }
+
+    .wb {
+      position: absolute;
+      inset: calc(24 * var(--u));
+      display: flex;
+      flex-direction: column;
+      font-size: calc(15 * var(--u));
+    }
+    .w-wide .wb { inset: calc(26 * var(--u)) calc(30 * var(--u)); font-size: calc(15.5 * var(--u)); }
+
+    .row { display: flex; justify-content: space-between; align-items: flex-start; gap: calc(10 * var(--u)); }
+    .row.m { align-items: center; }
+    .sp { flex: 1; min-height: 0; }
+    .dim { color: var(--dim); font-size: calc(13 * var(--u)); }
+    .tnum { font-feature-settings: "tnum"; font-variant-numeric: tabular-nums; }
+    .title-lg { font-size: calc(25 * var(--u)); line-height: 1.15; letter-spacing: -.025em; font-weight: 500; }
+    .title-md { font-size: calc(18 * var(--u)); line-height: 1.25; letter-spacing: -.02em; font-weight: 500; }
+    .big-num { font-size: calc(36 * var(--u)); line-height: 1; letter-spacing: -.035em; font-weight: 500; }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: calc(5 * var(--u));
+      padding: calc(6 * var(--u)) calc(12 * var(--u));
+      border-radius: 999px;
+      background: var(--ch);
+      color: var(--fg);
+      font-size: calc(12.5 * var(--u));
+      font-weight: 500;
+      white-space: nowrap;
+      transition: transform .22s var(--spring), background-color .2s ease, color .2s ease;
+    }
+    button.pill:hover { filter: brightness(1.06); }
+    button.pill:active { transform: scale(.94); }
+    .pill.is-accent { background: var(--ac); color: #fff; }
+    .w-tile.is-red .pill.is-accent,
+    .w-tile.is-blue .pill.is-accent { background: #fff; color: #111; }
+
+    .sep { height: 1px; background: var(--line); width: 100%; }
+
+    /* 1. Date Calendar Widget */
+    .cal-head { display: flex; align-items: center; justify-content: space-between; gap: calc(8 * var(--u)); }
+    .cal-seg {
+      display: inline-grid; grid-template-columns: 1fr 1fr; padding: calc(3 * var(--u));
+      border-radius: 999px; background: var(--ch); position: relative;
+    }
+    .cal-seg i {
+      position: absolute; inset: calc(3 * var(--u)) 50% calc(3 * var(--u)) calc(3 * var(--u));
+      border-radius: 999px; background: var(--fg);
+      transition: translate .36s var(--ease-drawer);
+    }
+    .cal-seg[data-m="1"] i { translate: 100%; }
+    .cal-seg button {
+      position: relative; z-index: 1;
+      padding: calc(4 * var(--u)) calc(11 * var(--u));
+      font-size: calc(12 * var(--u)); font-weight: 500; color: var(--dim);
+      transition: color .2s ease;
+    }
+    .cal-seg button[aria-selected="true"] { color: var(--card-dark); }
+
+    .cal-weekdays {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(6 * var(--u));
+      margin-top: calc(18 * var(--u)); text-align: center;
+      font-size: calc(11 * var(--u)); color: var(--dim);
+    }
+    .cal-grid {
+      display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(6 * var(--u));
+      margin-top: calc(8 * var(--u));
+    }
+    .cal-day {
+      aspect-ratio: 1; border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: calc(13.5 * var(--u)); font-weight: 500;
+      background: var(--ch); color: var(--fg);
+      position: relative;
+      transition: transform .24s var(--spring), background-color .2s ease, color .2s ease;
+    }
+    .cal-day.is-out { background: transparent; color: var(--dim); opacity: .5; cursor: default; }
+    .cal-day:not(.is-out):hover { background: rgba(255, 255, 255, .16); transform: scale(1.06); }
+    .cal-day:not(.is-out):active { transform: scale(.92); }
+    .cal-day.is-event::after {
+      content: ""; position: absolute; bottom: calc(4 * var(--u)); width: calc(4 * var(--u)); height: calc(4 * var(--u));
+      border-radius: 50%; background: var(--ac);
+    }
+    .cal-day.is-today { background: #fff; color: #111; }
+    .cal-day.is-today.is-event::after { background: var(--blue); }
+    .cal-day.is-selected { background: var(--ac); color: #fff; transform: scale(1.06); }
+    .cal-day.is-selected.is-event::after { background: #fff; }
+
+    .cal-note {
+      margin-top: auto;
+      padding: calc(14 * var(--u)) calc(16 * var(--u));
+      border-radius: calc(16 * var(--u));
+      background: var(--ch);
+      display: flex; align-items: center; justify-content: space-between; gap: calc(12 * var(--u));
+    }
+    .cal-note b { display: block; font-size: calc(14.5 * var(--u)); font-weight: 500; }
+    .cal-note span { display: block; font-size: calc(12 * var(--u)); color: var(--dim); margin-top: calc(2 * var(--u)); }
+    .cal-tag {
+      padding: calc(4 * var(--u)) calc(10 * var(--u)); border-radius: 999px;
+      background: rgba(59, 124, 255, .2); color: #79a7ff; font-size: calc(11.5 * var(--u)); font-weight: 500; white-space: nowrap;
+    }
+
+    /* 2. Analog + Digital Clock Widget */
+    .ck-wrap {
+      display: grid; grid-template-columns: 1fr auto; align-items: center; gap: calc(16 * var(--u)); height: 100%;
+    }
+    .ck-dial {
+      width: calc(156 * var(--u)); height: calc(156 * var(--u));
+      border-radius: 50%; background: var(--ch); position: relative; flex: none;
+      box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .ck-dial svg { width: 100%; height: 100%; fill: none; stroke: var(--fg); stroke-linecap: round; }
+    .ck-dial text { fill: var(--fg); stroke: none; text-anchor: middle; font-size: 9.5px; font-weight: 500; }
+    .ck-dial .tk { stroke: var(--dim); stroke-width: 1.4; opacity: .55; }
+    .ck-dial g { transform-origin: 50px 50px; }
+    .ck-dial .hs path { stroke: var(--red); stroke-width: 1.5; }
+    .ck-info { display: flex; flex-direction: column; height: 100%; min-width: 0; }
+    .ck-tz-list { display: flex; flex-wrap: wrap; gap: calc(6 * var(--u)); margin-top: auto; }
+    .ck-tz {
+      padding: calc(5 * var(--u)) calc(10 * var(--u)); border-radius: 999px;
+      background: var(--ch); font-size: calc(12 * var(--u)); font-weight: 500; color: var(--dim);
+      transition: background-color .2s ease, color .2s ease, transform .2s var(--spring);
+    }
+    .ck-tz.on { background: var(--fg); color: var(--bg); }
+    .ck-tz:active { transform: scale(.94); }
+
+    /* 3. Audio Recording Widget */
+    .wv {
+      display: flex; align-items: center; justify-content: space-between;
+      height: calc(74 * var(--u)); position: relative; cursor: pointer;
+    }
+    .wv i {
+      width: calc(2.4 * var(--u));
+      height: calc(var(--a) * 100%);
+      background: rgba(255, 255, 255, .42);
+      border-radius: 999px;
+      transform-origin: center;
+      transition: background-color .15s ease;
+    }
+    .wv i.is-passed { background: #ffffff; }
+    .wv.is-playing i { animation: wv-pulse 1.05s ease-in-out calc(var(--k) * -.19s) infinite; }
+    @keyframes wv-pulse { 50% { transform: scaleY(.52); } }
+    .wv-head {
+      position: absolute; top: calc(-6 * var(--u)); bottom: calc(-6 * var(--u));
+      left: calc(var(--prog, .35) * 100%);
+      width: 2px; background: #fff; border-radius: 2px; pointer-events: none;
+      box-shadow: 0 0 8px rgba(0, 0, 0, .2);
+    }
+    .rec-btn {
+      width: calc(40 * var(--u)); height: calc(40 * var(--u)); border-radius: 50%;
+      background: #fff; color: #ff4b2b; display: grid; place-items: center; flex: none;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, .14);
+      transition: transform .22s var(--spring);
+    }
+    .rec-btn:active { transform: scale(.9); }
+    .rec-btn svg { width: calc(16 * var(--u)); height: calc(16 * var(--u)); }
+    .rec-dot {
+      display: inline-block; width: calc(7 * var(--u)); height: calc(7 * var(--u));
+      border-radius: 50%; background: #fff; margin-right: calc(4 * var(--u));
+      animation: rec-blink 1.2s ease-in-out infinite;
+    }
+    .rec-paused .rec-dot { animation: none; opacity: .45; }
+    @keyframes rec-blink { 50% { opacity: .28; } }
+
+    /* 4. Parcel Tracking Widget */
+    .pk-thumb {
+      width: calc(50 * var(--u)); height: calc(50 * var(--u)); border-radius: calc(12 * var(--u));
+      overflow: hidden; flex: none; box-shadow: inset 0 0 0 1px var(--line);
+    }
+    .pk-track {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: calc(6 * var(--u));
+      margin: calc(14 * var(--u)) 0;
+    }
+    .pk-bar {
+      height: calc(5 * var(--u)); border-radius: 999px; background: var(--ch); overflow: hidden;
+      position: relative;
+    }
+    .pk-bar i {
+      position: absolute; inset: 0; background: var(--blue); border-radius: inherit;
+      transform-origin: left; transform: scaleX(0); transition: transform .42s var(--ease-drawer);
+    }
+    .pk-bar.on i { transform: scaleX(1); }
+    .pk-meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: calc(8 * var(--u)); }
+    .pk-meta span { display: block; font-size: calc(12 * var(--u)); color: var(--dim); }
+    .pk-meta b { display: block; font-size: calc(14 * var(--u)); font-weight: 500; margin-top: calc(2 * var(--u)); }
+
+    /* 5. Checklist + Ring Gauge Widget */
+    .rg-wrap { position: relative; width: calc(54 * var(--u)); height: calc(54 * var(--u)); display: grid; place-items: center; }
+    .rg-wrap svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; }
+    .rg-wrap circle.t { stroke: var(--ch); stroke-width: 3.5; }
+    .rg-wrap circle.v { stroke: var(--ac); stroke-width: 3.5; stroke-linecap: round; transition: stroke-dashoffset .45s var(--ease-drawer); }
+    .rg-val { font-size: calc(14 * var(--u)); font-weight: 600; }
+    .todo-list { display: flex; flex-direction: column; gap: calc(4 * var(--u)); }
+    .todo-row {
+      display: flex; align-items: center; gap: calc(10 * var(--u));
+      padding: calc(8 * var(--u)) calc(10 * var(--u)); border-radius: calc(10 * var(--u));
+      background: transparent; text-align: left;
+      transition: background-color .16s ease;
+    }
+    .todo-row:hover { background: var(--ch); }
+    .todo-ck {
+      width: calc(18 * var(--u)); height: calc(18 * var(--u)); border-radius: 50%;
+      border: 1.5px solid var(--dim); display: grid; place-items: center; flex: none;
+      transition: background-color .2s ease, border-color .2s ease, transform .24s var(--spring);
+    }
+    .todo-ck svg { width: calc(10 * var(--u)); height: calc(10 * var(--u)); stroke: #fff; stroke-width: 2.2; fill: none; opacity: 0; transition: opacity .15s ease; }
+    .todo-row[aria-pressed="true"] .todo-ck { background: var(--blue); border-color: var(--blue); transform: scale(1.06); }
+    .todo-row[aria-pressed="true"] .todo-ck svg { opacity: 1; }
+    .todo-row[aria-pressed="true"] .todo-txt { color: var(--dim); text-decoration: line-through; }
+    .todo-txt { flex: 1; font-size: calc(13.5 * var(--u)); transition: color .18s ease; }
+    .todo-amt { font-size: calc(12.5 * var(--u)); color: var(--dim); }
+
+    /* 6. Trend Sparkline Wide Card */
+    .spark-wrap {
+      display: grid; grid-template-columns: 240fr 540fr; gap: calc(24 * var(--u)); align-items: stretch; height: 100%;
+    }
+    .spark-left { display: flex; flex-direction: column; }
+    .spark-chart {
+      position: relative; border-radius: calc(18 * var(--u)); background: var(--ch);
+      padding: calc(18 * var(--u)) calc(18 * var(--u)) calc(14 * var(--u));
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .spark-svg { width: 100%; height: calc(148 * var(--u)); overflow: visible; }
+    .spark-bars {
+      display: grid; grid-template-columns: repeat(6, 1fr); gap: calc(8 * var(--u));
+      margin-top: calc(10 * var(--u));
+    }
+    .spark-pt {
+      padding: calc(6 * var(--u)) calc(4 * var(--u)); border-radius: calc(10 * var(--u));
+      text-align: center; font-size: calc(11.5 * var(--u)); color: var(--dim);
+      transition: background-color .16s ease, color .16s ease;
+    }
+    .spark-pt:hover, .spark-pt.on { background: var(--blue); color: #fff; }
+
+    @media (width <= 960px) {
+      .bento { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .w-tall { grid-row: auto; aspect-ratio: 380 / 480; }
+      .w-wide { grid-column: span 2; }
+    }
+    @media (width <= 620px) {
+      .page { padding: 20px 16px 48px; }
+      .bento { grid-template-columns: 1fr; gap: 16px; }
+      .w-tall, .w-wide { grid-column: auto; grid-row: auto; }
+      .w-tile { aspect-ratio: 380 / 340; }
+      .w-tall { aspect-ratio: 380 / 460; }
+      .w-wide { aspect-ratio: 380 / 360; --u: calc(100cqw / 380); }
+      .spark-wrap { grid-template-columns: 1fr; gap: calc(12 * var(--u)); }
+      .spark-svg { height: calc(96 * var(--u)); }
+      .bar { border-radius: 18px; padding: 8px 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar-shell">
+    <header class="bar">
+      <div class="bar-left">
+        <a class="bar-back" href="../../index.html" aria-label="返回作品集">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+          <span>作品集</span>
+        </a>
+        <span class="bar-sep" aria-hidden="true"></span>
+        <span class="bar-dot" aria-hidden="true"></span>
+        <span class="bar-title">日常微组件合集</span>
+        <span class="bar-pill">日期 · 录音 · 快递 · 时钟</span>
+      </div>
+      <div class="bar-right">
+        <button type="button" class="bar-btn" id="btn-reset">重置状态</button>
+        <button type="button" class="bar-btn bar-icon-btn" id="btn-theme" aria-label="切换浅色或深色主题" aria-pressed="false" title="切换主题">
+          <svg class="ico-moon" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z"/></svg>
+          <svg class="ico-sun" width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.3v1.6m0 12.2v1.6M2.3 10h1.6m12.2 0h1.6M4.6 4.6l1.1 1.1m8.6 8.6 1.1 1.1m0-10.8-1.1 1.1m-8.6 8.6-1.1 1.1"/></svg>
+        </button>
+      </div>
+    </header>
+  </div>
+
+  <main class="page">
+    <header class="page-head">
+      <h1>日常微组件合集</h1>
+      <p>将日期日程、模拟时钟、语音录音、快递追踪、清单圆环与趋势折线收进同一套比例网格。</p>
+    </header>
+
+    <section class="bento" aria-label="交互微组件网格">
+      <!-- 1. 日期日程卡 (Tall) -->
+      <article class="w-tile is-dark w-tall" id="w-date">
+        <div class="wb">
+          <div class="cal-head">
+            <div>
+              <h2 class="title-lg">要记住的<br>日子</h2>
+            </div>
+            <div class="cal-seg" data-m="0" role="tablist" aria-label="月份切换">
+              <i aria-hidden="true"></i>
+              <button type="button" role="tab" aria-selected="true" data-month="0">12 月</button>
+              <button type="button" role="tab" aria-selected="false" data-month="1">1 月</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>日</span><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span>
+          </div>
+          <div class="cal-grid" id="cal-grid" role="grid" aria-label="月历日期"></div>
+          <div class="cal-note" id="cal-note" role="status" aria-live="polite">
+            <div>
+              <b id="cal-note-title">12 月 6 日 · 周日</b>
+              <span id="cal-note-desc">整理本周待办与收据归档</span>
+            </div>
+            <span class="cal-tag" id="cal-note-tag">今天</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. 时钟与时区卡 -->
+      <article class="w-tile" id="w-clock">
+        <div class="wb">
+          <div class="ck-wrap">
+            <div class="ck-dial" aria-hidden="true">
+              <svg viewBox="0 0 100 100">
+                <g id="ck-ticks"></g>
+                <text x="50" y="17">12</text>
+                <text x="87" y="53.5">3</text>
+                <text x="50" y="90">6</text>
+                <text x="13" y="53.5">9</text>
+                <g class="hh" id="ck-h"><path d="M50 50V30" stroke-width="3.6"/></g>
+                <g class="hm" id="ck-m"><path d="M50 50V19" stroke-width="2.4"/></g>
+                <g class="hs" id="ck-s"><path d="M50 57V15"/></g>
+                <circle cx="50" cy="50" r="2.7" style="fill:var(--red);stroke:none"/>
+              </svg>
+            </div>
+            <div class="ck-info">
+              <div class="row m">
+                <span class="dim" id="ck-city">本地时间</span>
+                <span class="pill" id="ck-phase">白昼</span>
+              </div>
+              <div class="sp"></div>
+              <p class="big-num tnum" id="ck-digital">12:00</p>
+              <p class="dim tnum" id="ck-sec" style="margin-top:calc(6 * var(--u))">00 秒 · UTC+8</p>
+              <div class="ck-tz-list" role="group" aria-label="城市时区切换">
+                <button type="button" class="ck-tz on" data-offset="8" data-city="本地 · 上海">上海</button>
+                <button type="button" class="ck-tz" data-offset="9" data-city="东京 +1h">东京</button>
+                <button type="button" class="ck-tz" data-offset="0" data-city="伦敦 -8h">伦敦</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. 语音录音卡 -->
+      <article class="w-tile is-red" id="w-record">
+        <div class="wb">
+          <div class="row m">
+            <div>
+              <h2 class="title-md">会议录音备忘</h2>
+              <p class="dim" id="rec-status"><i class="rec-dot" aria-hidden="true"></i>正在回听重点片段</p>
+            </div>
+            <button type="button" class="pill" id="rec-mode">转写 3 条</button>
+          </div>
+          <div class="sp"></div>
+          <div class="wv is-playing" id="rec-wave" role="slider" tabindex="0" aria-label="录音波形进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" style="--prog:.35">
+            <i class="wv-head" aria-hidden="true"></i>
+          </div>
+          <div class="sp"></div>
+          <div class="row m">
+            <div>
+              <p class="big-num tnum" id="rec-time">00:14:20</p>
+              <p class="dim tnum" id="rec-total">总时长 00:42:00</p>
+            </div>
+            <button type="button" class="rec-btn" id="rec-toggle" aria-label="暂停回听" aria-pressed="true">
+              <svg id="rec-icon-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="4" y="3.2" width="2.8" height="9.6" rx="1"/><rect x="9.2" y="3.2" width="2.8" height="9.6" rx="1"/></svg>
+              <svg id="rec-icon-play" viewBox="0 0 16 16" fill="currentColor" style="display:none"><path d="M5 3.4v9.2l7.5-4.6z"/></svg>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. 快递包裹追踪卡 -->
+      <article class="w-tile" id="w-parcel">
+        <div class="wb">
+          <div class="row m">
+            <div class="pk-thumb" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <path fill="#E8E8EC" d="M0 0h48v48H0z"/>
+                <path d="M10 17 24 10l14 7v15l-14 7-14-7z" fill="#C98F4A"/>
+                <path d="m10 17 14 7 14-7-14-7z" fill="#E0AC6B"/>
+                <path d="m17 13.5 14 7v5" fill="none" stroke="#fff" stroke-width="2.5"/>
+              </svg>
+            </div>
+            <div style="flex:1;min-width:0">
+              <h2 class="title-md">快递包裹</h2>
+              <p class="dim" id="pk-route">周二从杭州转运中心发出</p>
+            </div>
+            <button type="button" class="pill is-accent" id="pk-step-btn">派送中</button>
+          </div>
+
+          <div class="pk-track" id="pk-track" aria-label="物流节点进度">
+            <span class="pk-bar on"><i></i></span>
+            <span class="pk-bar on"><i></i></span>
+            <span class="pk-bar on"><i></i></span>
+            <span class="pk-bar"><i></i></span>
+          </div>
+
+          <div class="sp"></div>
+          <div class="sep"></div>
+          <div class="sp"></div>
+
+          <div class="pk-meta">
+            <div><span>通关 / 查验</span><b id="pk-m1">已放行</b></div>
+            <div><span>预计送达</span><b id="pk-m2">中午前</b></div>
+            <div><span>签收方式</span><b id="pk-m3">门卫代收</b></div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. 待办清单 + 圆环进度卡 -->
+      <article class="w-tile" id="w-tasks">
+        <div class="wb">
+          <div class="row m">
+            <div>
+              <h2 class="title-md">今日收尾</h2>
+              <p class="dim" id="td-sub">已完成 2 / 4 项</p>
+            </div>
+            <div class="rg-wrap" aria-hidden="true">
+              <svg viewBox="0 0 48 48">
+                <circle class="t" cx="24" cy="24" r="20"/>
+                <circle class="v" id="td-ring" cx="24" cy="24" r="20" stroke-dasharray="125.66" stroke-dashoffset="62.83"/>
+              </svg>
+              <span class="rg-val tnum" id="td-pct">50%</span>
+            </div>
+          </div>
+          <div class="sp"></div>
+          <div class="todo-list" id="todo-list">
+            <button type="button" class="todo-row" aria-pressed="true">
+              <span class="todo-ck"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+              <span class="todo-txt">收件箱归类整理</span>
+              <span class="todo-amt tnum">120 封</span>
+            </button>
+            <button type="button" class="todo-row" aria-pressed="true">
+              <span class="todo-ck"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+              <span class="todo-txt">核对机票最低价格</span>
+              <span class="todo-amt tnum">¥684</span>
+            </button>
+            <button type="button" class="todo-row" aria-pressed="false">
+              <span class="todo-ck"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+              <span class="todo-txt">核对下周日程冲突</span>
+              <span class="todo-amt tnum">2 项</span>
+            </button>
+            <button type="button" class="todo-row" aria-pressed="false">
+              <span class="todo-ck"><svg viewBox="0 0 16 16"><path d="m3.5 8.5 3 3 6-7"/></svg></span>
+              <span class="todo-txt">导出第四季度报销单</span>
+              <span class="todo-amt tnum">¥482</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. 价格监控阶梯折线卡 (Wide) -->
+      <article class="w-tile w-wide" id="w-spark">
+        <div class="wb">
+          <div class="spark-wrap">
+            <div class="spark-left">
+              <span class="pill" style="width:max-content">本月最低提醒</span>
+              <div class="sp"></div>
+              <h2 class="title-lg">往返机票走势</h2>
+              <p class="dim" style="margin-top:calc(6 * var(--u))" id="sp-date">周五 · 12 月 6 日观测点</p>
+              <div class="sp"></div>
+              <p class="big-num tnum" id="sp-price" style="color:var(--blue)">¥684</p>
+            </div>
+            <div class="spark-chart">
+              <svg class="spark-svg" viewBox="0 0 500 140" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="sp-fill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#205bff" stop-opacity=".22"/>
+                    <stop offset="100%" stop-color="#205bff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M0 30 H83.3 V52 H166.7 V42 H250 V84 H333.3 V74 H416.7 V118 H500 V140 H0 Z" fill="url(#sp-fill)"/>
+                <path d="M0 30 H83.3 V52 H166.7 V42 H250 V84 H333.3 V74 H416.7 V118 H500" fill="none" stroke="var(--blue)" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                <circle id="sp-dot" cx="458" cy="118" r="5" fill="var(--blue)" stroke="#fff" stroke-width="2"/>
+              </svg>
+              <div class="spark-bars" id="spark-bars">
+                <button type="button" class="spark-pt" data-i="0">11/24</button>
+                <button type="button" class="spark-pt" data-i="1">11/27</button>
+                <button type="button" class="spark-pt" data-i="2">11/30</button>
+                <button type="button" class="spark-pt" data-i="3">12/02</button>
+                <button type="button" class="spark-pt" data-i="4">12/04</button>
+                <button type="button" class="spark-pt on" data-i="5">12/06</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+      const isPreview = document.documentElement.classList.contains('preview');
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      // 0. Theme & Reset Bar
+      const themeBtn = document.getElementById('btn-theme');
+      const syncThemeBtn = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        themeBtn?.setAttribute('aria-pressed', String(dark));
+      };
+      syncThemeBtn();
+      themeBtn?.addEventListener('click', () => {
+        const nextDark = document.documentElement.dataset.theme !== 'dark';
+        if (nextDark) document.documentElement.dataset.theme = 'dark';
+        else delete document.documentElement.dataset.theme;
+        syncThemeBtn();
+        try { localStorage.setItem('daily-widgets-theme', nextDark ? 'dark' : 'light'); } catch {}
+      });
+
+      // 1. Date Calendar Widget
+      const MONTHS = [
+        {
+          label: '12 月',
+          lead: [30],
+          days: 31,
+          tail: [1, 2, 3],
+          today: 6,
+          events: {
+            6: { title: '12 月 6 日 · 周日', desc: '整理本周待办与收据归档', tag: '今天' },
+            12: { title: '12 月 12 日 · 周六', desc: '妈妈生日鲜花准时送达', tag: '提醒' },
+            14: { title: '12 月 14 日 · 周一', desc: '学校春游同意书签字截止', tag: '截止' },
+            21: { title: '12 月 21 日 · 周一', desc: '冬至晚饭靠窗座位预留', tag: '聚餐' },
+          },
+        },
+        {
+          label: '1 月',
+          lead: [28, 29, 30, 31],
+          days: 31,
+          tail: [],
+          today: null,
+          events: {
+            1: { title: '1 月 1 日 · 周五', desc: '新年假期出行航班值机', tag: '假期' },
+            8: { title: '1 月 8 日 · 周五', desc: '水电账单自动扣款核对', tag: '账单' },
+            15: { title: '1 月 15 日 · 周五', desc: '季度项目汇总演示彩排', tag: '工作' },
+          },
+        },
+      ];
+
+      const calGrid = document.getElementById('cal-grid');
+      const calSeg = document.querySelector('.cal-seg');
+      const calTabs = [...document.querySelectorAll('.cal-seg [role="tab"]')];
+      const calNoteTitle = document.getElementById('cal-note-title');
+      const calNoteDesc = document.getElementById('cal-note-desc');
+      const calNoteTag = document.getElementById('cal-note-tag');
+
+      let activeMonth = 0;
+      let selectedDay = 6;
+
+      function updateCalNote() {
+        const m = MONTHS[activeMonth];
+        const info = m.events[selectedDay];
+        if (info) {
+          calNoteTitle.textContent = info.title;
+          calNoteDesc.textContent = info.desc;
+          calNoteTag.textContent = info.tag;
+        } else {
+          calNoteTitle.textContent = `${m.label} ${selectedDay} 日`;
+          calNoteDesc.textContent = '当日暂无特殊日程，可安心安排工作';
+          calNoteTag.textContent = '空闲';
+        }
+      }
+
+      function renderCalendar() {
+        const m = MONTHS[activeMonth];
+        calSeg.dataset.m = String(activeMonth);
+        calTabs.forEach((t, i) => t.setAttribute('aria-selected', String(i === activeMonth)));
+        calGrid.innerHTML = '';
+
+        for (const d of m.lead) {
+          const span = document.createElement('span');
+          span.className = 'cal-day is-out';
+          span.textContent = String(d);
+          calGrid.append(span);
+        }
+        for (let d = 1; d <= m.days; d++) {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cal-day tnum';
+          if (d === m.today) btn.classList.add('is-today');
+          if (m.events[d]) btn.classList.add('is-event');
+          if (d === selectedDay) btn.classList.add('is-selected');
+          btn.textContent = String(d);
+          btn.setAttribute('aria-label', `${m.label}${d}日`);
+          btn.addEventListener('click', () => {
+            selectedDay = d;
+            renderCalendar();
+          });
+          calGrid.append(btn);
+        }
+        for (const d of m.tail) {
+          const span = document.createElement('span');
+          span.className = 'cal-day is-out';
+          span.textContent = String(d);
+          calGrid.append(span);
+        }
+        updateCalNote();
+      }
+
+      calTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeMonth = Number(tab.dataset.month);
+          selectedDay = activeMonth === 0 ? 6 : 1;
+          renderCalendar();
+        });
+      });
+      renderCalendar();
+
+      // 2. Clock Widget
+      const ticksG = document.getElementById('ck-ticks');
+      for (let i = 0; i < 12; i++) {
+        if (i % 3 === 0) continue;
+        const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('class', 'tk');
+        p.setAttribute('d', 'M50 9v4.5');
+        p.setAttribute('transform', `rotate(${i * 30} 50 50)`);
+        ticksG.append(p);
+      }
+
+      const handH = document.getElementById('ck-h');
+      const handM = document.getElementById('ck-m');
+      const handS = document.getElementById('ck-s');
+      const ckDigital = document.getElementById('ck-digital');
+      const ckSec = document.getElementById('ck-sec');
+      const ckCity = document.getElementById('ck-city');
+      const ckPhase = document.getElementById('ck-phase');
+      const tzBtns = [...document.querySelectorAll('.ck-tz')];
+
+      let tzOffset = 8;
+      let tzLabel = '本地 · 上海';
+
+      function updateClock() {
+        const now = new Date();
+        const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+        const local = new Date(utcMs + tzOffset * 3600000);
+        const h = local.getHours();
+        const m = local.getMinutes();
+        const s = local.getSeconds();
+        const ms = isPreview ? 0 : local.getMilliseconds();
+
+        const secDeg = (s + ms / 1000) * 6;
+        const minDeg = (m + s / 60) * 6;
+        const hourDeg = ((h % 12) + m / 60) * 30;
+
+        handH.style.transform = `rotate(${hourDeg.toFixed(2)}deg)`;
+        handM.style.transform = `rotate(${minDeg.toFixed(2)}deg)`;
+        handS.style.transform = `rotate(${secDeg.toFixed(2)}deg)`;
+
+        ckDigital.textContent = `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+        ckSec.textContent = `${String(s).padStart(2, '0')} 秒 · UTC${tzOffset >= 0 ? '+' + tzOffset : tzOffset}`;
+        ckCity.textContent = tzLabel;
+        ckPhase.textContent = h >= 6 && h < 18 ? '白昼' : '夜间';
+      }
+
+      tzBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tzOffset = Number(btn.dataset.offset);
+          tzLabel = btn.dataset.city;
+          tzBtns.forEach(b => b.classList.toggle('on', b === btn));
+          updateClock();
+        });
+      });
+      updateClock();
+      if (!isPreview && !reducedMotion) {
+        setInterval(updateClock, 100);
+      } else if (!isPreview) {
+        setInterval(updateClock, 1000);
+      }
+
+      // 3. Audio Recording Waveform Widget
+      const waveEl = document.getElementById('rec-wave');
+      const recTime = document.getElementById('rec-time');
+      const recStatus = document.getElementById('rec-status');
+      const recToggle = document.getElementById('rec-toggle');
+      const iconPause = document.getElementById('rec-icon-pause');
+      const iconPlay = document.getElementById('rec-icon-play');
+      const recMode = document.getElementById('rec-mode');
+      const recCard = document.getElementById('w-record');
+
+      const BAR_COUNT = 34;
+      const bars = [];
+      for (let i = 0; i < BAR_COUNT; i++) {
+        const rand = Math.abs(Math.sin((i + 4) * 12.9898) * 43758.5453) % 1;
+        const amp = (0.18 + 0.82 * rand * (0.35 + 0.65 * Math.abs(Math.sin(i / 4 + 0.4)))).toFixed(2);
+        const bar = document.createElement('i');
+        bar.style.setProperty('--a', amp);
+        bar.style.setProperty('--k', String((i * 3) % 6));
+        waveEl.append(bar);
+        bars.push(bar);
+      }
+
+      const TOTAL_SEC = 42 * 60;
+      let recProg = 0.35;
+      let recPlaying = !isPreview && !reducedMotion;
+
+      function renderWave() {
+        waveEl.style.setProperty('--prog', recProg.toFixed(4));
+        waveEl.setAttribute('aria-valuenow', String(Math.round(recProg * 100)));
+        const passed = Math.floor(recProg * BAR_COUNT);
+        bars.forEach((b, idx) => b.classList.toggle('is-passed', idx <= passed));
+
+        const sec = Math.round(recProg * TOTAL_SEC);
+        const mm = String(Math.floor(sec / 60)).padStart(2, '0');
+        const ss = String(sec % 60).padStart(2, '0');
+        recTime.textContent = `00:${mm}:${ss}`;
+
+        waveEl.classList.toggle('is-playing', recPlaying);
+        recCard.classList.toggle('rec-paused', !recPlaying);
+        recToggle.setAttribute('aria-pressed', String(recPlaying));
+        recToggle.setAttribute('aria-label', recPlaying ? '暂停回听' : '继续回听');
+        iconPause.style.display = recPlaying ? '' : 'none';
+        iconPlay.style.display = recPlaying ? 'none' : '';
+        recStatus.innerHTML = recPlaying
+          ? '<i class="rec-dot" aria-hidden="true"></i>正在回听重点片段'
+          : '<i class="rec-dot" aria-hidden="true"></i>已暂停回听 · 点击波形定位';
+      }
+
+      recToggle.addEventListener('click', () => {
+        recPlaying = !recPlaying;
+        renderWave();
+      });
+
+      const modeNotes = ['转写 3 条', '关键行动 2 项', '已生成摘要'];
+      let modeIdx = 0;
+      recMode.addEventListener('click', () => {
+        modeIdx = (modeIdx + 1) % modeNotes.length;
+        recMode.textContent = modeNotes[modeIdx];
+      });
+
+      waveEl.addEventListener('click', e => {
+        const rect = waveEl.getBoundingClientRect();
+        recProg = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        renderWave();
+      });
+      waveEl.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+          e.preventDefault();
+          recProg = Math.max(0, Math.min(1, recProg + (e.key === 'ArrowRight' ? 0.05 : -0.05)));
+          renderWave();
+        }
+      });
+
+      renderWave();
+      setInterval(() => {
+        if (!recPlaying || document.hidden) return;
+        recProg += 0.003;
+        if (recProg >= 1) recProg = 0;
+        renderWave();
+      }, 160);
+
+      // 4. Parcel Tracking Widget
+      const PARCEL_STAGES = [
+        { btn: '已揽收', route: '快件已在杭州余杭网点完成揽收', bars: 1, m1: '待发出', m2: '后天下午', m3: '快递员上门' },
+        { btn: '干线运输', route: '已离开杭州转运中心，发往上海', bars: 2, m1: '已安检', m2: '明日上午', m3: '送货上门' },
+        { btn: '派送中', route: '周二从杭州转运中心发出', bars: 3, m1: '已放行', m2: '中午前', m3: '门卫代收' },
+        { btn: '已签收', route: '快递已放入 3 号楼门卫架', bars: 4, m1: '已完成', m2: '10:42 签收', m3: '本人取件' },
+      ];
+      let parcelStage = 2;
+      const pkBtn = document.getElementById('pk-step-btn');
+      const pkRoute = document.getElementById('pk-route');
+      const pkBars = [...document.querySelectorAll('#pk-track .pk-bar')];
+      const pkM1 = document.getElementById('pk-m1');
+      const pkM2 = document.getElementById('pk-m2');
+      const pkM3 = document.getElementById('pk-m3');
+
+      function renderParcel() {
+        const s = PARCEL_STAGES[parcelStage];
+        pkBtn.textContent = s.btn;
+        pkRoute.textContent = s.route;
+        pkM1.textContent = s.m1;
+        pkM2.textContent = s.m2;
+        pkM3.textContent = s.m3;
+        pkBars.forEach((b, i) => b.classList.toggle('on', i < s.bars));
+      }
+      pkBtn.addEventListener('click', () => {
+        parcelStage = (parcelStage + 1) % PARCEL_STAGES.length;
+        renderParcel();
+      });
+
+      // 5. Todo Checklist + Ring Gauge
+      const todoRows = [...document.querySelectorAll('#todo-list .todo-row')];
+      const tdSub = document.getElementById('td-sub');
+      const tdRing = document.getElementById('td-ring');
+      const tdPct = document.getElementById('td-pct');
+      const CIRCUM = 2 * Math.PI * 20;
+
+      function renderTodos() {
+        const done = todoRows.filter(r => r.getAttribute('aria-pressed') === 'true').length;
+        const total = todoRows.length;
+        const ratio = done / total;
+        tdSub.textContent = `已完成 ${done} / ${total} 项`;
+        tdPct.textContent = `${Math.round(ratio * 100)}%`;
+        tdRing.style.strokeDashoffset = (CIRCUM * (1 - ratio)).toFixed(2);
+      }
+      todoRows.forEach(row => {
+        row.addEventListener('click', () => {
+          const next = row.getAttribute('aria-pressed') !== 'true';
+          row.setAttribute('aria-pressed', String(next));
+          renderTodos();
+        });
+      });
+
+      // 6. Sparkline Trend Card
+      const SPARK_POINTS = [
+        { date: '周二 · 11 月 24 日观测点', price: '¥912', cx: 41.6, cy: 30 },
+        { date: '周五 · 11 月 27 日观测点', price: '¥864', cx: 125, cy: 52 },
+        { date: '周一 · 11 月 30 日观测点', price: '¥880', cx: 208.3, cy: 42 },
+        { date: '周三 · 12 月 2 日观测点', price: '¥791', cx: 291.6, cy: 84 },
+        { date: '周五 · 12 月 4 日观测点', price: '¥806', cx: 375, cy: 74 },
+        { date: '周日 · 12 月 6 日观测点', price: '¥684', cx: 458.3, cy: 118 },
+      ];
+      const spDot = document.getElementById('sp-dot');
+      const spDate = document.getElementById('sp-date');
+      const spPrice = document.getElementById('sp-price');
+      const spBtns = [...document.querySelectorAll('#spark-bars .spark-pt')];
+
+      function selectSpark(idx) {
+        const pt = SPARK_POINTS[idx];
+        if (!pt) return;
+        spDot.setAttribute('cx', String(pt.cx));
+        spDot.setAttribute('cy', String(pt.cy));
+        spDate.textContent = pt.date;
+        spPrice.textContent = pt.price;
+        spBtns.forEach((b, i) => b.classList.toggle('on', i === idx));
+      }
+      spBtns.forEach(btn => {
+        btn.addEventListener('click', () => selectSpark(Number(btn.dataset.i)));
+      });
+
+      // Global Reset Button
+      document.getElementById('btn-reset')?.addEventListener('click', () => {
+        activeMonth = 0;
+        selectedDay = 6;
+        renderCalendar();
+
+        tzOffset = 8;
+        tzLabel = '本地 · 上海';
+        tzBtns.forEach((b, i) => b.classList.toggle('on', i === 0));
+        updateClock();
+
+        recProg = 0.35;
+        recPlaying = !reducedMotion;
+        modeIdx = 0;
+        recMode.textContent = modeNotes[0];
+        renderWave();
+
+        parcelStage = 2;
+        renderParcel();
+
+        todoRows.forEach((r, i) => r.setAttribute('aria-pressed', String(i < 2)));
+        renderTodos();
+
+        selectSpark(5);
+      });
+    })();
+  </script>
+</body>
+</html>

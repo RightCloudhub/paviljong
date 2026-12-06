@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跨设备接力审批 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaJarvisElement();
+    
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const handoff = CommaKit.mountCommaJarvis(document.getElementById('mount'), {
+          initialDevice: 'mac',
+          autoCycle: !isPreview,
+        });
+    
+        CommaKit.initShowcase({
+          id: '审批流程',
+          name: '跨设备接力审批',
+          description: '在手表、手机、平板和电脑之间切换，追踪同一笔预订从确认到完成。',
+          apiSnippet: `import { mountCommaJarvis, defineCommaJarvisElement } from './demos/tactile-kit/index.mjs';
+
+const handoff = mountCommaJarvis(document.querySelector('#app'), {
+  initialDevice: 'mac', // 'watch' | 'phone' | 'pad' | 'mac'
+  autoCycle: true,
+  onApprove: state => console.log('state:', state),
+});
+
+// 或使用 Web Component：
+defineCommaJarvisElement();
+// <comma-jarvis device="mac"></comma-jarvis>`,
+          extraControls: [
+            { label: '播放接力', onClick: () => handoff.playSequence(true) },
+            { label: '确认预订', onClick: () => handoff.approve() },
+            { label: '重置状态', onClick: () => handoff.reset() },
+          ],
+        });
+  </script>
+</body>
+</html>

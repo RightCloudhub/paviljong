@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>日常场景卡片网格 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaCasesElement();
+    
+        const cases = CommaKit.mountCommaCases(document.getElementById('mount'));
+    
+        CommaKit.initShowcase({
+          id: 'chapter#cases',
+          name: '日常场景卡片网格',
+          description: '翻看用餐偏好，试着切换报价、勾选待办，并从通话摘录确认行动项。',
+          apiSnippet: `import { mountCommaCases, defineCommaCasesElement } from './demos/tactile-kit/index.mjs';
+
+const cases = mountCommaCases(document.querySelector('#app'), {
+  storeConfig: { stores: [['直营店', '', '#CC5D33', 'A'], ['家电商城', '', '#3B658E', 'B']], best: '¥2,299', other: '¥2,499' },
+});
+
+// 或使用 Web Component：
+defineCommaCasesElement();
+// <comma-cases></comma-cases>`,
+          extraControls: [
+            { label: '重播入场动效', onClick: () => cases.replayAnimations() },
+          ],
+        });
+  </script>
+</body>
+</html>

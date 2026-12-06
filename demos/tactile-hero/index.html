@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>首屏任务短语切换 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaHeroElement();
+    
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const hero = CommaKit.mountCommaHero(document.getElementById('mount'), {
+          autoCycle: !isPreview,
+        });
+    
+        CommaKit.initShowcase({
+          id: 'section#hero',
+          name: '首屏任务短语切换',
+          description: '点按标题中的任务短语，查看文字滚动、宽度变化与状态图标切换。',
+          apiSnippet: `import { mountCommaHero, defineCommaHeroElement } from './demos/tactile-kit/index.mjs';
+
+const hero = mountCommaHero(document.querySelector('#app'), {
+  autoCycle: true,
+  onSlotChange: (slot, text, state) => console.log(slot, text, state),
+});
+
+// 或使用 Web Component：
+defineCommaHeroElement();
+// <comma-hero auto-cycle="true"></comma-hero>`,
+          extraControls: [
+            { label: '切换短语', onClick: () => hero.cycleAll() },
+          ],
+        });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>签名与权限设置 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaYoursElement();
+    
+        const yours = CommaKit.mountCommaYours(document.getElementById('mount'), {
+          initialAccess: 'read',
+        });
+    
+        CommaKit.initShowcase({
+          id: 'chapter#yours',
+          name: '签名与权限设置',
+          description: '试着签署一份确认单，再切换本地访问权限和应用连接。',
+          apiSnippet: `import { mountCommaYours, defineCommaYoursElement } from './demos/tactile-kit/index.mjs';
+
+const yours = mountCommaYours(document.querySelector('#app'), {
+  initialAccess: 'read', // 'off' | 'read' | 'full'
+  onSign: signed => console.log('signed:', signed),
+  onAccessChange: level => console.log('access:', level),
+});
+
+// 或使用 Web Component：
+defineCommaYoursElement();
+// <comma-yours access="read"></comma-yours>`,
+          extraControls: [
+            { label: '重置状态', onClick: () => yours.reset() },
+          ],
+        });
+  </script>
+</body>
+</html>

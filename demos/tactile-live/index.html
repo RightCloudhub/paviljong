@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>昼夜任务时间轴 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaLiveElement();
+    
+        const mount = document.getElementById('mount');
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const live = CommaKit.mountCommaLive(mount, {
+          initialHour: 11.166666666666666,
+          autoPlay: !isPreview,
+        });
+    
+        let paused = false;
+        CommaKit.initShowcase({
+          id: 'chapter#live',
+          name: '昼夜任务时间轴',
+          description: '拖动时刻，在昼夜渐变和指针时钟中查看三轨任务进度。',
+          apiSnippet: `import { mountCommaLive, defineCommaLiveElement } from './demos/tactile-kit/index.mjs';
+
+const live = mountCommaLive(document.querySelector('#app'), {
+  initialHour: 3.25,
+  autoPlay: true,
+  onTimeChange: (hour, label) => console.log(hour, label),
+});
+
+// 或使用 Web Component：
+defineCommaLiveElement();
+// <comma-live initial-hour="3.25" autoplay="true"></comma-live>`,
+          extraControls: [
+            { label: '凌晨 03:00', onClick: () => live.setHour(3) },
+            { label: '清晨 05:30', onClick: () => live.setHour(5.5) },
+            { label: '傍晚 18:30', onClick: () => live.setHour(18.5) },
+            {
+              label: '暂停播放',
+              pressed: false,
+              onClick: btn => {
+                paused = !paused;
+                live.setAutoPlay(!paused);
+                btn.setAttribute('aria-pressed', String(paused));
+                btn.textContent = paused ? '继续播放' : '暂停播放';
+              },
+            },
+          ],
+        });
+  </script>
+</body>
+</html>

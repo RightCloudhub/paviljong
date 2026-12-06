@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双栏常见问题 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaFaqElement();
+    
+        const faq = CommaKit.mountCommaFaq(document.getElementById('mount'), {
+          allowMultiple: true,
+        });
+    
+        CommaKit.initShowcase({
+          id: 'section#faq',
+          name: '双栏常见问题',
+          description: '左栏保留问题区标题，右栏平滑展开答案，问答内容可自定义。',
+          apiSnippet: `import { mountCommaFaq, defineCommaFaqElement } from './demos/tactile-kit/index.mjs';
+
+const faq = mountCommaFaq(document.querySelector('#app'), {
+  title: '常见问题',
+  allowMultiple: false,
+  items: [{ q: '如何重播小票？', a: '点击「重印小票」即可。', open: true }],
+});
+
+// 或使用 Web Component：
+defineCommaFaqElement();
+// <comma-faq allow-multiple="false"></comma-faq>`,
+          extraControls: [
+            { label: '全部展开', onClick: () => faq.openAll() },
+            { label: '全部收起', onClick: () => faq.closeAll() },
+          ],
+        });
+  </script>
+</body>
+</html>

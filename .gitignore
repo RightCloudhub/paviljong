@@ -3,6 +3,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 .idea/
+.agents/
 .vscode/
 
 # Browser checks, design reports and temporary output

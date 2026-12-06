@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>个人与团队场景切换 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaBothElement();
+    
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const both = CommaKit.mountCommaBoth(document.getElementById('mount'), {
+          initialMode: 0,
+          autoAdvance: !isPreview,
+        });
+    
+        let autoOn = !isPreview;
+        CommaKit.initShowcase({
+          id: 'chapter#both',
+          name: '个人与团队场景切换',
+          description: '在个人与团队之间切换，展开条目即可查看对应的对话和工作台。',
+          apiSnippet: `import { mountCommaBoth, defineCommaBothElement } from './demos/tactile-kit/index.mjs';
+
+const both = mountCommaBoth(document.querySelector('#app'), {
+  initialMode: 0, // 0: 个人, 1: 团队
+  autoAdvance: true,
+  onModeChange: mode => console.log('mode:', mode),
+});
+
+// 或使用 Web Component：
+defineCommaBothElement();
+// <comma-both mode="0"></comma-both>`,
+          extraControls: [
+            { label: '切到团队', onClick: () => both.setMode(1) },
+            { label: '切到个人', onClick: () => both.setMode(0) },
+            {
+              label: '暂停轮播',
+              pressed: false,
+              onClick: btn => {
+                autoOn = !autoOn;
+                both.setAutoAdvance(autoOn);
+                btn.setAttribute('aria-pressed', String(!autoOn));
+                btn.textContent = autoOn ? '暂停轮播' : '恢复轮播';
+              },
+            },
+          ],
+        });
+  </script>
+</body>
+</html>

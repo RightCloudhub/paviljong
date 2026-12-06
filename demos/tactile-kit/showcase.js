@@ -1,0 +1,127 @@
+(function (root) {
+  'use strict';
+  const kit = (root.CommaKit = root.CommaKit || {});
+
+  function escapeHtml(str) {
+    return String(str)
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+  }
+
+  function initShowcase({ id, name, description, apiSnippet, extraControls = [] }) {
+    const params = new URLSearchParams(location.search);
+    const isPreview = params.get('preview') === '1';
+    if (isPreview) document.documentElement.classList.add('preview');
+    if (window.self !== window.top) document.documentElement.classList.add('embedded');
+
+    const rootEl = document.documentElement;
+    const savedTheme = (() => {
+      try { return localStorage.getItem('comma-kit-theme'); } catch { return null; }
+    })();
+    if (savedTheme === 'dark') {
+      rootEl.dataset.theme = 'Dark mode';
+    }
+
+    if (isPreview) return { isPreview: true };
+
+    const shell = document.createElement('div');
+    shell.className = 'comma-showcase-shell';
+
+    const bar = document.createElement('header');
+    bar.className = 'comma-showcase-bar';
+    const isDarkInit = rootEl.dataset.theme === 'Dark mode';
+    bar.innerHTML = `
+      <div class="comma-showcase-left">
+        <a class="comma-showcase-back" href="../../index.html" aria-label="返回 Paviljong 作品集">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+          <span>作品集</span>
+        </a>
+        <span class="comma-showcase-sep" aria-hidden="true"></span>
+        <span class="comma-showcase-brand" aria-hidden="true">
+          <svg viewBox="0 0 288 288" fill="currentColor"><path d="M143.907 0C223.385 0 287.814 64.4293 287.814 143.907C287.814 223.385 223.385 287.814 143.907 287.814C64.4293 287.814 0 223.385 0 143.907C0 64.4293 64.4293 0 143.907 0ZM127.097 229.406C169.855 213.382 183.02 180.793 183.02 126.952C183.02 99.6476 169.364 81.9195 144.324 81.9195C119.29 81.9195 103.541 97.6908 103.541 122.404C103.541 142.369 114.666 155.146 130.579 159.461C144.716 163.307 146.968 178.902 135.724 189.181C127.326 196.86 113.861 200.903 105.002 200.903L127.097 229.406Z"/></svg>
+        </span>
+        <span class="comma-showcase-title">
+          <span class="comma-showcase-name">${escapeHtml(name)}</span>
+          <span class="comma-showcase-id">${escapeHtml(id)}</span>
+        </span>
+      </div>
+      <div class="comma-showcase-right">
+        <div class="comma-showcase-group" role="group" aria-label="组件演示控制"></div>
+        <button type="button" class="comma-showcase-btn comma-showcase-icon-btn" data-action="theme" aria-label="${isDarkInit ? '切换到浅色模式' : '切换到深色模式'}" aria-pressed="${isDarkInit}" title="切换浅色 / 深色模式">
+          <svg class="ico-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z"/></svg>
+          <svg class="ico-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.3v1.6m0 12.2v1.6M2.3 10h1.6m12.2 0h1.6M4.6 4.6l1.1 1.1m8.6 8.6 1.1 1.1m0-10.8-1.1 1.1m-8.6 8.6-1.1 1.1"/></svg>
+        </button>
+        <button type="button" class="comma-showcase-btn comma-showcase-api-btn" data-action="usage" aria-expanded="false">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3.5l-2 9"/></svg>
+          <span>复用代码</span>
+        </button>
+      </div>
+    `;
+
+    const group = bar.querySelector('.comma-showcase-group');
+    for (const ctrl of extraControls) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'comma-showcase-btn';
+      btn.textContent = ctrl.label;
+      if (ctrl.pressed !== undefined) btn.setAttribute('aria-pressed', String(ctrl.pressed));
+      btn.addEventListener('click', () => ctrl.onClick(btn));
+      group.append(btn);
+    }
+
+    const drawer = document.createElement('section');
+    drawer.className = 'comma-showcase-drawer';
+    drawer.hidden = true;
+    drawer.setAttribute('aria-label', '组件复用说明');
+    drawer.innerHTML = `
+      <div class="comma-showcase-drawer-head">
+        <div class="comma-showcase-drawer-desc"><strong>可复用组件说明</strong> · ${escapeHtml(description)}</div>
+        <button type="button" class="comma-showcase-btn comma-showcase-copy" data-action="copy">复制示例</button>
+      </div>
+      <pre><code>${escapeHtml(apiSnippet)}</code></pre>
+    `;
+
+    shell.append(bar, drawer);
+    document.body.prepend(shell);
+
+    const themeBtn = bar.querySelector('[data-action="theme"]');
+    themeBtn.addEventListener('click', () => {
+      const nextDark = rootEl.dataset.theme !== 'Dark mode';
+      if (nextDark) {
+        rootEl.dataset.theme = 'Dark mode';
+      } else {
+        delete rootEl.dataset.theme;
+      }
+      themeBtn.setAttribute('aria-pressed', String(nextDark));
+      themeBtn.setAttribute('aria-label', nextDark ? '切换到浅色模式' : '切换到深色模式');
+      try { localStorage.setItem('comma-kit-theme', nextDark ? 'dark' : 'light'); } catch {}
+    });
+
+    const usageBtn = bar.querySelector('[data-action="usage"]');
+    usageBtn.addEventListener('click', () => {
+      const open = drawer.hidden;
+      drawer.hidden = !open;
+      usageBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    const copyBtn = drawer.querySelector('[data-action="copy"]');
+    let copyTimer = 0;
+    copyBtn.addEventListener('click', () => {
+      navigator.clipboard?.writeText(apiSnippet).then(() => {
+        copyBtn.textContent = '✓ 已复制';
+        copyBtn.classList.add('is-copied');
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(() => {
+          copyBtn.textContent = '复制示例';
+          copyBtn.classList.remove('is-copied');
+        }, 1500);
+      }).catch(() => {});
+    });
+
+    return { isPreview: false, shell, bar, drawer };
+  }
+
+  kit.initShowcase = initShowcase;
+})(typeof globalThis !== 'undefined' ? globalThis : window);

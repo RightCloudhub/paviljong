@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>周报热敏小票 · 交互组件</title>
+  <link rel="stylesheet" href="../tactile-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="comma-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../tactile-kit/icons.js"></script>
+  <script src="../tactile-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+        CommaKit.defineCommaWeekElement();
+    
+        const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+        const week = CommaKit.mountCommaWeek(document.getElementById('mount'), {
+          initialProgress: isPreview ? 1 : 0,
+          autoPlay: !isPreview,
+          controls: true,
+        });
+    
+        CommaKit.initShowcase({
+          id: 'chapter#week',
+          name: '周报热敏小票',
+          description: '看一周的任务统计滚动出纸，拖动进度查看数字和印章。',
+          apiSnippet: `import { mountCommaWeek, defineCommaWeekElement } from './demos/tactile-kit/index.mjs';
+
+const week = mountCommaWeek(document.querySelector('#app'), {
+  stats: { received: 48210, perHour: 287, completed: 41876, perDay: 5982, slackCount: 0, savedHours: 9340, workWeeks: 234 },
+  autoPlay: true,
+});
+
+// 或使用 Web Component：
+defineCommaWeekElement();
+// <comma-week autoplay="true"></comma-week>`,
+          extraControls: [
+            { label: '重印小票', onClick: () => week.replay() },
+          ],
+        });
+  </script>
+</body>
+</html>
