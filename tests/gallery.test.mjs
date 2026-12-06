@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { normalizeProjects, safeWebURL, selectProjects } from '../assets/gallery.mjs';
+import { CATEGORY_LABELS, countByCategory, normalizeProjects, safeWebURL, selectProjects } from '../assets/gallery.mjs';
 
 const base = 'https://example.github.io/paviljong/';
 const project = (overrides = {}) => ({
@@ -42,6 +42,28 @@ test('search combines words, case-insensitive tags and categories', () => {
   assert.deepEqual(selectProjects(data, { category: 'tool', query: '配色 JAVASCRIPT' }).map(p => p.id), ['first']);
   assert.equal(selectProjects(data, { category: 'interaction', query: '配色' }).length, 0);
   assert.deepEqual(selectProjects(data, { query: '  交互实验 canvas  ' }).map(p => p.id), ['second']);
+});
+
+test('pelican category is distinct and counts stay aligned with index.html controls', async () => {
+  const data = normalizeProjects(
+    JSON.parse(await readFile(new URL('../data/projects.json', import.meta.url), 'utf8')),
+    base,
+  );
+  const counts = countByCategory(data);
+  assert.equal(CATEGORY_LABELS.pelican, '鹈鹕骑自行车');
+  assert.equal(counts.pelican, 4);
+  assert.deepEqual(
+    selectProjects(data, { category: 'pelican' }).map(p => p.id),
+    ['pelicans-gemini-4-hydrogen', 'pelican', 'pelicans-deepseek-v4-1-flash', 'pelicans-claude-haiku-5-5-high'],
+  );
+  assert.equal(selectProjects(data, { query: '鹈鹕骑自行车' }).length, 4);
+
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+  for (const [key, label] of Object.entries(CATEGORY_LABELS)) {
+    assert.match(html, new RegExp(`data-category="${key}"[^>]*>${label}\\s*<span`), `missing filter tab for ${key}`);
+    assert.match(html, new RegExp(`data-nav-category="${key}">${label}</a>`), `missing nav link for ${key}`);
+    assert.match(html, new RegExp(`data-footer-category="${key}">${label}</a>`), `missing footer link for ${key}`);
+  }
 });
 
 test('date sorting, featured ties and name sorting are stable and preserve source order', () => {

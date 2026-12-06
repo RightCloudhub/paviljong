@@ -22,6 +22,8 @@
     })();
     if (savedTheme === 'dark') {
       rootEl.dataset.theme = 'Dark mode';
+    } else if (savedTheme === 'light') {
+      rootEl.dataset.theme = 'Light mode';
     }
 
     if (isPreview) return { isPreview: true };
@@ -53,7 +55,7 @@
           <svg class="ico-moon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 11.8A7 7 0 0 1 8.2 3.5a7 7 0 1 0 8.3 8.3Z"/></svg>
           <svg class="ico-sun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.3v1.6m0 12.2v1.6M2.3 10h1.6m12.2 0h1.6M4.6 4.6l1.1 1.1m8.6 8.6 1.1 1.1m0-10.8-1.1 1.1m-8.6 8.6-1.1 1.1"/></svg>
         </button>
-        <button type="button" class="comma-showcase-btn comma-showcase-api-btn" data-action="usage" aria-expanded="false">
+        <button type="button" class="comma-showcase-btn comma-showcase-api-btn" data-action="usage" aria-expanded="false" aria-controls="comma-showcase-drawer">
           <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 3.5l-2 9"/></svg>
           <span>复用代码</span>
         </button>
@@ -72,6 +74,7 @@
     }
 
     const drawer = document.createElement('section');
+    drawer.id = 'comma-showcase-drawer';
     drawer.className = 'comma-showcase-drawer';
     drawer.hidden = true;
     drawer.setAttribute('aria-label', '组件复用说明');
@@ -86,38 +89,93 @@
     shell.append(bar, drawer);
     document.body.prepend(shell);
 
+    const reducedMotion = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches);
+
     const themeBtn = bar.querySelector('[data-action="theme"]');
+    let themeRaf1 = 0;
+    let themeRaf2 = 0;
     themeBtn.addEventListener('click', () => {
       const nextDark = rootEl.dataset.theme !== 'Dark mode';
-      if (nextDark) {
-        rootEl.dataset.theme = 'Dark mode';
-      } else {
-        delete rootEl.dataset.theme;
-      }
+      if (themeRaf1) cancelAnimationFrame(themeRaf1);
+      if (themeRaf2) cancelAnimationFrame(themeRaf2);
+      themeRaf1 = 0;
+      themeRaf2 = 0;
+
+      rootEl.setAttribute('data-theme-switching', '');
+      rootEl.dataset.theme = nextDark ? 'Dark mode' : 'Light mode';
+      rootEl.offsetWidth;
       themeBtn.setAttribute('aria-pressed', String(nextDark));
       themeBtn.setAttribute('aria-label', nextDark ? '切换到浅色模式' : '切换到深色模式');
       try { localStorage.setItem('comma-kit-theme', nextDark ? 'dark' : 'light'); } catch {}
+      themeRaf1 = requestAnimationFrame(() => {
+        themeRaf1 = 0;
+        themeRaf2 = requestAnimationFrame(() => {
+          themeRaf2 = 0;
+          rootEl.removeAttribute('data-theme-switching');
+        });
+      });
     });
 
     const usageBtn = bar.querySelector('[data-action="usage"]');
+    let drawerAnim;
+    let drawerOpen = false;
     usageBtn.addEventListener('click', () => {
-      const open = drawer.hidden;
-      drawer.hidden = !open;
-      usageBtn.setAttribute('aria-expanded', String(open));
+      drawerOpen = !drawerOpen;
+      usageBtn.setAttribute('aria-expanded', String(drawerOpen));
+      drawerAnim?.cancel();
+      drawerAnim = undefined;
+
+      if (reducedMotion() || typeof drawer.animate !== 'function') {
+        drawer.hidden = !drawerOpen;
+        return;
+      }
+
+      if (drawerOpen) {
+        drawer.hidden = false;
+        drawerAnim = drawer.animate(
+          [
+            { opacity: 0, transform: 'translateY(-8px) scale(.985)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 240, easing: 'cubic-bezier(.32, .72, 0, 1)' },
+        );
+      } else {
+        const closing = drawer.animate(
+          [
+            { opacity: 1, transform: 'none' },
+            { opacity: 0, transform: 'translateY(-6px) scale(.99)' },
+          ],
+          { duration: 160, easing: 'cubic-bezier(.23, 1, .32, 1)', fill: 'forwards' },
+        );
+        drawerAnim = closing;
+        closing.onfinish = () => {
+          if (!drawerOpen) drawer.hidden = true;
+          closing.cancel();
+          if (drawerAnim === closing) drawerAnim = undefined;
+        };
+      }
     });
 
     const copyBtn = drawer.querySelector('[data-action="copy"]');
     let copyTimer = 0;
+    const setCopyFeedback = (label, ok) => {
+      copyBtn.textContent = label;
+      copyBtn.classList.toggle('is-copied', ok);
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(() => {
+        copyBtn.textContent = '复制示例';
+        copyBtn.classList.remove('is-copied');
+      }, 1500);
+    };
     copyBtn.addEventListener('click', () => {
-      navigator.clipboard?.writeText(apiSnippet).then(() => {
-        copyBtn.textContent = '✓ 已复制';
-        copyBtn.classList.add('is-copied');
-        clearTimeout(copyTimer);
-        copyTimer = setTimeout(() => {
-          copyBtn.textContent = '复制示例';
-          copyBtn.classList.remove('is-copied');
-        }, 1500);
-      }).catch(() => {});
+      if (!navigator.clipboard?.writeText) {
+        setCopyFeedback('复制不可用', false);
+        return;
+      }
+      navigator.clipboard.writeText(apiSnippet).then(
+        () => setCopyFeedback('✓ 已复制', true),
+        () => setCopyFeedback('复制失败', false),
+      );
     });
 
     return { isPreview: false, shell, bar, drawer };

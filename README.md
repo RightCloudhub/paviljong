@@ -57,7 +57,7 @@ git push -u origin main
 | `id` | 唯一标识，建议与项目目录同名 |
 | `title` | 卡片上的项目名称 |
 | `description` | 项目的简短说明，也用于搜索 |
-| `category` | `design`（网页设计）、`interaction`（交互实验）或 `tool`（小工具） |
+| `category` | `design`（网页设计）、`interaction`（交互实验）、`tool`（日常工具）或 `pelican`（鹈鹕骑自行车） |
 | `tags` | 技术或主题标签数组 |
 | `date` | 项目日期，使用 `YYYY-MM-DD` 格式 |
 | `url` | 项目入口，相对于站点根目录的路径 |
@@ -91,12 +91,12 @@ git push -u origin main
 | `demos/reading/` | 阅读与杂志页面 | 网页设计 |
 | `demos/orbit/` | 轨道粒子交互 | 交互实验 |
 | `demos/kinetic/` | 可调文字排版实验 | 交互实验 |
-| `demos/palette/` | 配色生成与颜色复制 | 小工具 |
-| `demos/focus/` | 专注与休息计时器 | 小工具 |
+| `demos/palette/` | 配色生成与颜色复制 | 日常工具 |
+| `demos/focus/` | 专注与休息计时器 | 日常工具 |
 
 这些页面是随项目提供的演示作品，默认使用真实网页预览。展示自己的项目时，可删除对应数据记录和文件，或直接替换页面，并按需设置截图。
 
-作品集也已收录目录中提供的 `demos/Pelicans-fable-5.2-max/index.html`（鹈鹕骑自行车）。原页面保持原样，卡片使用从该页面初始画面生成的 `assets/previews/pelican.svg`，避免预览持续运行其动画。
+作品集也已收录目录中提供的 `demos/Pelicans-fable-5.2-max/index.html` 等「鹈鹕骑自行车」系列作品（归类于 `pelican` 分类）。原页面保持原样，卡片使用从该页面初始画面生成的 `assets/previews/pelican.svg`，避免预览持续运行其动画。
 
 ## Contributors 通过 Issue 添加作品
 

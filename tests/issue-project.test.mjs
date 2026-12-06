@@ -50,6 +50,7 @@ test('missing, repeated, renamed, reordered and appended fields are rejected', (
 
 test('classification, metadata and tags obey useful bounds and support empty form tags', () => {
   for (const category of ['__proto__', 'constructor', 'other', 'Design']) assert.throws(() => parseSubmission(form({ category })), /分类/);
+  assert.equal(parseSubmission(form({ category: 'pelican' })).category, 'pelican');
   assert.throws(() => parseSubmission(form({ title: 'a'.repeat(81) })), /项目名称/);
   assert.throws(() => parseSubmission(form({ title: '_No response_' })), /项目名称/);
   assert.throws(() => parseSubmission(form({ title: 'line\nline' })), /项目名称/);

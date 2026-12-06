@@ -36,11 +36,12 @@ body:
     id: project-category
     attributes:
       label: 分类
-      description: design 为网页设计，interaction 为交互实验，tool 为小工具。
+      description: design 为网页设计，interaction 为交互实验，tool 为日常工具，pelican 为鹈鹕骑自行车。
       options:
         - design
         - interaction
         - tool
+        - pelican
     validations:
       required: true
   - type: input

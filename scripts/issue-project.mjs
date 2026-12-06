@@ -1,4 +1,4 @@
-import { CATEGORY_LABELS, normalizeProjects } from '../assets/gallery.mjs';
+import { CATEGORY_KEYS, CATEGORY_LABELS, normalizeProjects } from '../assets/gallery.mjs';
 
 const MAX_BODY_BYTES = 64 * 1024;
 const MAX_HTML_BYTES = 55 * 1024;
@@ -162,7 +162,7 @@ function validateSubmission(submission) {
   const title = textValue(submission.title, '项目名称', 80);
   const description = textValue(submission.description, '项目简介', 240, { multiline: true });
   const category = textValue(submission.category, '分类', 24);
-  if (!Object.hasOwn(CATEGORY_LABELS, category)) throw new Error('分类需要是 design、interaction 或 tool。');
+  if (!Object.hasOwn(CATEGORY_LABELS, category)) throw new Error(`分类需要是 ${CATEGORY_KEYS.join('、')} 之一。`);
   if (!Array.isArray(submission.tags) || submission.tags.length > 6) throw new Error('标签需要是数组，最多 6 个。');
   const tags = submission.tags.map(tag => textValue(tag, '每个标签', 24));
   const html = validateHTML(submission.html);

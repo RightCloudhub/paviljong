@@ -4,6 +4,7 @@ node_modules/
 Thumbs.db
 .idea/
 .agents/
+.claude/
 .vscode/
 
 # Browser checks, design reports and temporary output

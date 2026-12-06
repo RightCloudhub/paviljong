@@ -1,84 +1,513 @@
 <!doctype html>
-<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid" data-motion>
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="description" content="个人 HTML 网页作品集，收集网页设计、交互实验和日常小工具。">
-  <meta name="theme-color" content="#fafaf8">
-  <meta name="page-type" content="software">
-  <meta name="site-kind" content="software">
-  <meta property="og:title" content="Paviljong · 我的网页作品集">
-  <meta property="og:description" content="网页设计、交互实验和日常小工具，每个想法都可以打开。">
-  <meta property="og:type" content="website">
-  <meta name="twitter:card" content="summary">
+  <meta name="description" content="个人 HTML 网页作品集，收集网页设计、交互实验、日常工具与鹈鹕骑自行车作品。">
+  <meta name="theme-color" content="#ffffff">
   <title>Paviljong · 我的网页作品集</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="assets/motion/motion.css">
   <script>
-    try { if (localStorage.getItem('paviljong-theme') === 'dark') document.documentElement.dataset.theme = 'dark'; } catch {}
-    document.documentElement.classList.add('m-enter');
-    setTimeout(() => document.documentElement.classList.add('m-enter-done'), 700);
+    try {
+      if (localStorage.getItem('paviljong-theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+      }
+    } catch {}
+    document.documentElement.classList.add('js');
   </script>
   <script type="module" src="main.js"></script>
-  <script type="module" src="assets/motion/motion.js"></script>
 </head>
 <body>
   <!-- User brief: a compact gallery with work visible on the first screen. -->
   <a class="skip-link" href="#projects">跳到项目列表</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
+
+  <!-- Shared SVG symbol definitions -->
+  <svg class="defs" width="0" height="0" aria-hidden="true">
+    <defs>
+      <symbol id="pv-logo" viewBox="0 0 288 288">
+        <path fill="currentColor" d="M143.907 0C223.385 0.000175924 287.813 64.4298 287.813 143.907C287.813 154.609 286.624 165.031 284.396 175.063C283.689 178.251 279.194 178.491 277.699 175.588C271.144 162.854 260.992 151.786 247.668 144.094C210.671 122.736 163.346 135.424 141.986 172.42C120.634 209.415 133.32 256.726 170.312 278.086C170.653 278.283 170.995 278.476 171.338 278.667C174.193 280.253 173.817 284.72 170.608 285.324C161.956 286.954 153.032 287.813 143.907 287.813C64.4305 287.813 0.00138314 223.384 0 143.907C0 64.4297 64.4297 0 143.907 0ZM169.068 184.737C183.324 160.046 214.898 151.585 239.59 165.841C263.27 179.513 272.021 209.112 260.124 233.294C260.153 233.323 260.183 233.351 260.212 233.38C259.804 234.135 259.34 234.936 258.82 235.776C258.711 235.972 258.599 236.168 258.486 236.363C255.817 240.987 252.54 245.041 248.815 248.483C236.786 261.1 216.844 275.118 189.21 279.016C188.135 279.167 187.527 277.864 188.331 277.136C193.368 272.579 199.279 267.179 205.128 261.459C199.245 260.46 193.435 258.417 187.964 255.259C163.272 241.003 154.813 209.429 169.068 184.737Z"/>
+      </symbol>
+      <symbol id="hero-work" viewBox="0 0 24 24">
+        <path d="M12.0003 3V6M12.0003 18V21M5.63634 5.63604L7.75766 7.75736M16.2429 16.2426L18.3643 18.364M3 12.0007H6M18 12.0007H21M5.63634 18.364L7.75766 16.2426M16.2429 7.75736L18.3643 5.63604"/>
+      </symbol>
+      <symbol id="hero-review" viewBox="0 0 24 24">
+        <path d="M12 8.5V10.5M12 13.49V13.5M12 20.5358L14.7377 18.2657C14.9171 18.1171 15.1427 18.0358 15.3757 18.0358H18.002C19.1065 18.0357 20.002 17.1403 20.002 16.0358V6C20.002 4.89543 19.1065 4 18.0019 4H6.00195C4.89738 4 4.00195 4.89545 4.00195 6V16.0358C4.00195 17.1403 4.89738 18.0358 6.00195 18.0358H8.65157C8.8865 18.0358 9.11393 18.1185 9.29398 18.2694Z"/>
+      </symbol>
+      <symbol id="hero-done" viewBox="0 0 24 24">
+        <path d="M15 9.5L10.5 15L8.5 13M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z"/>
+      </symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24" fill="none">
+        <path d="M12 4V12M12 12V20M12 12H4M12 12H20" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-arrow-tr" viewBox="0 0 20 20" fill="none">
+        <path d="M6 14 14 6M7 6h7v7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <header class="nav" data-nav>
+    <nav class="wrap nav-inner" aria-label="主导航">
       <a class="brand" href="./index.html" aria-label="Paviljong 首页">
-        <svg class="brand-mark" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M3 11 14 4l11 7H3Z" fill="currentColor"/><path d="M7 14v9m7-9v9m7-9v9M4 24h20" stroke="currentColor" stroke-width="2"/></svg>
-        <span>paviljong<span class="brand-period">.</span></span>
+        <span class="brand-badge" aria-hidden="true">
+          <svg viewBox="0 0 288 288"><use href="#pv-logo"/></svg>
+        </span>
+        <span class="brand-word">paviljong<span class="comma">.</span></span>
       </a>
-      <nav class="header-nav" aria-label="主导航">
+
+      <div class="nav-links" id="site-nav-links">
         <a class="nav-link is-current" href="#projects" aria-current="page">作品集</a>
+        <div class="nav-group" data-nav-group>
+          <button class="nav-group-trigger" type="button" aria-expanded="false" aria-controls="nav-categories">
+            <span>分类</span>
+            <svg class="nav-caret" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg>
+          </button>
+          <div class="nav-group-menu" id="nav-categories">
+            <a href="#projects" data-nav-category="all">全部作品</a>
+            <a href="#projects" data-nav-category="design">网页设计</a>
+            <a href="#projects" data-nav-category="interaction">交互实验</a>
+            <a href="#projects" data-nav-category="tool">日常工具</a>
+            <a href="#projects" data-nav-category="pelican">鹈鹕骑自行车</a>
+          </div>
+        </div>
+        <a class="nav-link" href="#bento">精选编排</a>
+        <a class="nav-link" href="#spotlight">实验台</a>
+        <a class="nav-link" href="#faq">常见问题</a>
         <button class="nav-link" type="button" data-open-about>关于</button>
-        <span class="nav-divider" aria-hidden="true"></span>
-        <button class="theme-toggle btn" id="theme-toggle" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换主题">
-          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20.2 14.1A8.5 8.5 0 0 1 9.9 3.8 8.5 8.5 0 1 0 20.2 14.1Z"/></svg>
-          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4m0-14.2-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
-        </button>
-      </nav>
-    </div>
-  </header>
-  <main class="wrap" id="top">
-    <section class="hero" data-enter aria-labelledby="hero-title">
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>个人项目收藏夹 <span class="eyebrow-separator">/</span> HTML & MORE</p>
-        <h1 id="hero-title">我的网页作品集<span class="heading-period">.</span></h1>
-        <p class="hero__lead">把设计、交互和日常的小想法，写成网页。点击作品，就在这里体验。</p>
       </div>
-      <div class="collection-note" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><rect x="5" y="7" width="25" height="30" rx="3" stroke="currentColor" stroke-width="1.5"/><rect x="15" y="13" width="27" height="30" rx="3" fill="var(--bg)" stroke="currentColor" stroke-width="1.5"/><path d="m23 27 5-4m-5 4 5 4m7-8-5 8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span>A collection of<br>things I've made.</span></div>
+
+      <div class="nav-actions">
+        <button class="nav-icon-btn" id="theme-toggle" type="button" aria-label="切换到深色主题" aria-pressed="false" title="切换浅色 / 深色模式">
+          <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 14.1A8.5 8.5 0 0 1 9.9 3.8 8.5 8.5 0 1 0 20.2 14.1Z"/></svg>
+          <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v1.8m0 15.4v1.8M2.5 12h1.8m15.4 0h1.8M5.2 5.2l1.3 1.3m11 11 1.3 1.3m0-13.6-1.3 1.3m-11 11-1.3 1.3"/></svg>
+        </button>
+        <button class="nav-pill-btn" id="random-project" data-open-random type="button">随机打开</button>
+        <button class="nav-menu-button" type="button" data-nav-menu aria-expanded="false" aria-controls="site-nav-links" aria-label="切换导航菜单">
+          <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="1" y="7.25" width="14" height="1.5" rx=".75"/>
+            <rect x="1" y="7.25" width="14" height="1.5" rx=".75"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+    <div class="nav-progress" id="nav-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top" class="home-toc">
+    <!-- 1. Comma Editorial Hero -->
+    <section class="hero wrap" id="hero" data-scene aria-labelledby="hero-title">
+      <p class="eyebrow">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="hero-count">HTML 个人网页作品集</span>
+        <span class="eyebrow-separator">/</span>
+        <span>ZERO-DEPENDENCY LAB</span>
+      </p>
+      <h1 id="hero-title" class="hero-line">
+        把<button class="hero-chip" data-slot="a" data-s="done" type="button" aria-label="切换第一个灵感短语"><i class="hero-ico" aria-hidden="true"><svg class="is-work" viewBox="0 0 24 24"><use href="#hero-work"/></svg><svg class="is-review" viewBox="0 0 24 24"><use href="#hero-review"/></svg><svg class="is-done" viewBox="0 0 24 24"><use href="#hero-done"/></svg></i><span class="hero-cw"><span class="hero-w">网页设计</span></span></button>、<button class="hero-chip" data-slot="b" data-s="review" type="button" aria-label="切换第二个灵感短语"><i class="hero-ico" aria-hidden="true"><svg class="is-work" viewBox="0 0 24 24"><use href="#hero-work"/></svg><svg class="is-review" viewBox="0 0 24 24"><use href="#hero-review"/></svg><svg class="is-done" viewBox="0 0 24 24"><use href="#hero-done"/></svg></i><span class="hero-cw"><span class="hero-w">交互实验</span></span></button><br class="hero-m">与<button class="hero-chip" data-slot="c" data-s="work" type="button" aria-label="切换第三个灵感短语"><i class="hero-ico" aria-hidden="true"><svg class="is-work" viewBox="0 0 24 24"><use href="#hero-work"/></svg><svg class="is-review" viewBox="0 0 24 24"><use href="#hero-review"/></svg><svg class="is-done" viewBox="0 0 24 24"><use href="#hero-done"/></svg></i><span class="hero-cw"><span class="hero-w">日常工具</span></span></button>，写成点开即玩的<span class="nowrap">网页作品<b class="comma hero-comma">。</b></span>
+      </h1>
+      <p class="hero__lead">点击标题胶囊切换状态与短语，点击任意作品卡片，即可在安全沙箱中直接展开完整交互。</p>
+      <div class="cta cta-row">
+        <a class="btn dark" href="#projects">浏览全部作品</a>
+        <button class="btn tx-go" type="button" data-open-about>
+          <span>了解收藏夹</span>
+          <span class="cta-dots" aria-hidden="true">
+            <i class="dot-blue"></i>
+            <i class="dot-green"></i>
+            <i class="dot-yellow"></i>
+          </span>
+        </button>
+      </div>
     </section>
-    <section class="collection" id="projects" aria-labelledby="projects-title">
+
+    <!-- 2. Portfolio Collection (immediately accessible on first screen) -->
+    <section class="collection wrap" id="projects" aria-labelledby="projects-title">
       <h2 class="sr-only" id="projects-title">网页项目</h2>
       <div class="collection-toolbar">
-        <div class="filters" role="group" aria-label="按项目分类筛选">
-          <button class="filter-button btn is-active" type="button" data-category="all" aria-pressed="true">全部作品 <span class="filter-count" data-count="all">0</span></button>
-          <button class="filter-button btn" type="button" data-category="design" aria-pressed="false">网页设计 <span class="filter-count" data-count="design">0</span></button>
-          <button class="filter-button btn" type="button" data-category="interaction" aria-pressed="false">交互实验 <span class="filter-count" data-count="interaction">0</span></button>
-          <button class="filter-button btn" type="button" data-category="tool" aria-pressed="false">小工具 <span class="filter-count" data-count="tool">0</span></button>
+        <div class="pv-tabs-wrap">
+          <div class="filters pv-tabs" id="filter-tabs" role="group" aria-label="按项目分类筛选">
+            <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">全部作品 <span class="filter-count" data-count="all">0</span></button>
+            <button class="filter-button" type="button" data-category="design" aria-pressed="false">网页设计 <span class="filter-count" data-count="design">0</span></button>
+            <button class="filter-button" type="button" data-category="interaction" aria-pressed="false">交互实验 <span class="filter-count" data-count="interaction">0</span></button>
+            <button class="filter-button" type="button" data-category="tool" aria-pressed="false">日常工具 <span class="filter-count" data-count="tool">0</span></button>
+            <button class="filter-button" type="button" data-category="pelican" aria-pressed="false">鹈鹕骑自行车 <span class="filter-count" data-count="pelican">0</span></button>
+          </div>
         </div>
         <div class="search-field">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/></svg>
           <label for="project-search" class="sr-only">搜索项目名称、简介或标签</label>
-          <input type="search" id="project-search" placeholder="搜索项目…" autocomplete="off" maxlength="100">
+          <input type="search" id="project-search" placeholder="搜索项目或标签…" autocomplete="off" maxlength="100">
           <kbd aria-hidden="true">/</kbd>
         </div>
       </div>
+
       <div class="collection-meta">
         <p id="results-count" role="status" aria-live="polite" aria-atomic="true">正在整理项目…</p>
-        <div class="sort-field"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 4h12M4 9h8M4 14h4"/></svg><label class="sr-only" for="project-sort">项目排序</label><select id="project-sort"><option value="newest">最新添加</option><option value="oldest">最早添加</option><option value="name">名称排序</option></select></div>
+        <div class="sort-field">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h12M4 9h8M4 14h4"/></svg>
+          <label class="sr-only" for="project-sort">项目排序</label>
+          <select id="project-sort">
+            <option value="newest">最新添加</option>
+            <option value="oldest">最早添加</option>
+            <option value="name">名称排序</option>
+          </select>
+        </div>
       </div>
-      <div class="project-grid" id="card-grid" aria-busy="true"><div class="state-panel" id="loading-state"><span class="loading-symbol" aria-hidden="true">⌘</span><p>正在加载作品…</p></div></div>
-      <div class="state-panel" id="empty-state" hidden><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M17 21h8"/></svg><h3>没有找到匹配的项目</h3><p>换个关键词，或看看全部作品。</p><button class="btn reset-button" id="reset-filters" type="button">查看全部作品</button></div>
-      <div class="state-panel" id="error-state" hidden role="alert"><h3>项目列表暂时无法读取</h3><p id="error-message">请稍后重新加载。</p><button class="btn reset-button" id="retry-load" type="button">重新加载项目</button></div>
-      <noscript><div class="noscript-message"><p>开启 JavaScript 可以筛选和预览项目，也可以直接打开：</p><a href="demos/Pelicans-fable-5.2-max/index.html">鹈鹕骑自行车</a><a href="demos/studio/index.html">空间工作室</a><a href="demos/reading/index.html">纸间阅读</a><a href="demos/orbit/index.html">轨道实验</a><a href="demos/palette/index.html">配色工坊</a><a href="demos/focus/index.html">专注时钟</a><a href="demos/kinetic/index.html">字形实验</a></div></noscript>
+
+      <div class="project-grid" id="card-grid" aria-busy="true">
+        <div class="state-panel" id="loading-state">
+          <span class="loading-symbol" aria-hidden="true">⌘</span>
+          <p>正在加载作品…</p>
+        </div>
+      </div>
+
+      <div class="state-panel" id="empty-state" hidden>
+        <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="m30 30 10 10M17 21h8"/></svg>
+        <h3>没有找到匹配的项目</h3>
+        <p>换个关键词，或重置筛选查看全部作品。</p>
+        <button class="btn reset-button" id="reset-filters" type="button">查看全部作品</button>
+      </div>
+
+      <div class="state-panel" id="error-state" hidden role="alert">
+        <h3>项目列表暂时无法读取</h3>
+        <p id="error-message">请稍后重新加载。</p>
+        <button class="btn reset-button" id="retry-load" type="button">重新加载项目</button>
+      </div>
+
+      <noscript>
+        <div class="noscript-message">
+          <p>开启 JavaScript 可以筛选和预览项目，也可以直接打开：</p>
+          <a href="demos/Pelicans-fable-5.2-max/index.html">鹈鹕骑自行车</a>
+          <a href="demos/studio/index.html">空间工作室</a>
+          <a href="demos/reading/index.html">纸间阅读</a>
+          <a href="demos/orbit/index.html">轨道实验</a>
+          <a href="demos/palette/index.html">配色工坊</a>
+          <a href="demos/focus/index.html">专注时钟</a>
+          <a href="demos/kinetic/index.html">字形实验</a>
+        </div>
+      </noscript>
+    </section>
+
+    <!-- 3. Asymmetric Comma Bento Showcase with proportional cqw art -->
+    <section class="chapter" id="bento" data-scene aria-labelledby="bento-title">
+      <h2 id="bento-title">精选触感实验与微组件</h2>
+      <p class="sub">使用容器查询单位按比例缩放卡片画面，点击任意色块即可直接展开对应交互作品。</p>
+      <div class="bento">
+        <a class="cell t-tint b-usual" href="demos/tactile-live/index.html" data-open-project="tactile-live" aria-label="体验作品：昼夜任务时间轴">
+          <div class="cell-head">
+            <p class="cap"><b>昼夜任务时间轴</b>拖动时刻观察昼夜天空渐变与三轨进度。</p>
+            <span class="cell-open" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-arrow-tr"/></svg></span>
+          </div>
+          <div class="tile">
+            <div class="art art-live" aria-hidden="true">
+              <div class="mini-sky">
+                <div class="mini-sky-head">
+                  <span class="mini-time">14:20</span>
+                  <span class="mini-sky-pill">晴朗午后</span>
+                </div>
+                <div class="mini-lanes">
+                  <div class="mini-lane"><span>设计定稿</span><i><b style="width:82%"></b></i></div>
+                  <div class="mini-lane"><span>动效校准</span><i><b style="width:58%"></b></i></div>
+                  <div class="mini-lane"><span>沙箱验证</span><i><b style="width:36%"></b></i></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="cell t-peach b-pay" href="demos/tactile-week/index.html" data-open-project="tactile-week" aria-label="体验作品：周报热敏小票">
+          <div class="cell-head">
+            <p class="cap"><b>周报热敏小票</b>滚动出纸、等宽数字累加与红章落印。</p>
+            <span class="cell-open" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-arrow-tr"/></svg></span>
+          </div>
+          <div class="tile">
+            <div class="art art-receipt" aria-hidden="true">
+              <div class="mini-paper">
+                <div class="mini-paper-top">WEEKLY · PAVILJONG</div>
+                <div class="mini-paper-row"><span>页面构建</span><b>19</b></div>
+                <div class="mini-paper-row"><span>动效帧率</span><b>60 FPS</b></div>
+                <div class="mini-paper-row"><span>外部依赖</span><b>0 KB</b></div>
+                <div class="mini-stamp">已核验</div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="cell t-blue b-list" href="demos/daily-widgets/index.html" data-open-project="daily-widgets" aria-label="体验作品：日常微组件合集">
+          <div class="cell-head">
+            <p class="cap"><b>日常微组件合集</b>日程、时钟、录音波形、进度圆环与趋势折线一屏汇聚。</p>
+            <span class="cell-open" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-arrow-tr"/></svg></span>
+          </div>
+          <div class="tile">
+            <div class="art art-widgets" aria-hidden="true">
+              <div class="mini-stack">
+                <div class="mini-wcard mini-wcard--date">
+                  <span class="mini-wlabel">DEC · SUN</span>
+                  <strong>06</strong>
+                  <span class="mini-wpill">3 项待办</span>
+                </div>
+                <div class="mini-wcard mini-wcard--wave">
+                  <span class="mini-wlabel">VOICE NOTE</span>
+                  <div class="mini-bars">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                </div>
+                <div class="mini-wcard mini-wcard--ring">
+                  <div class="mini-ring"><span>84%</span></div>
+                  <div class="mini-ring-copy">
+                    <b>今日专注</b>
+                    <span>已完成 5 / 6 组</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+
+        <a class="cell t-navy b-call" href="demos/tactile-more/index.html" data-open-project="tactile-more" aria-label="体验作品：任务场景手机轮播">
+          <div class="cell-head">
+            <p class="cap"><b>任务场景手机轮播</b>Clip-Path 滑动胶囊与层叠式卡片切换，支持手势拖拽与方向键翻阅。</p>
+            <span class="cell-open" aria-hidden="true"><svg viewBox="0 0 20 20"><use href="#i-arrow-tr"/></svg></span>
+          </div>
+          <div class="tile">
+            <div class="art art-deck" aria-hidden="true">
+              <div class="mini-deck-pills">
+                <span class="is-on">设计系统</span>
+                <span>交互手势</span>
+                <span>日常工具</span>
+                <span>实验动效</span>
+              </div>
+              <div class="mini-phones">
+                <div class="mini-phone is-left">
+                  <div class="mini-phone-bar"></div>
+                  <div class="mini-phone-card"></div>
+                  <div class="mini-phone-card is-short"></div>
+                </div>
+                <div class="mini-phone is-center">
+                  <div class="mini-phone-bar"></div>
+                  <div class="mini-phone-hero"><span>LIVE PREVIEW</span><b>60fps Tactile UI</b></div>
+                  <div class="mini-phone-card"></div>
+                </div>
+                <div class="mini-phone is-right">
+                  <div class="mini-phone-bar"></div>
+                  <div class="mini-phone-card"></div>
+                  <div class="mini-phone-card is-short"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- 4. Scroll-Linked Expanding Spotlight Stage + Single-DOM Device Shell Morph -->
+    <section class="chapter spotlight-chapter" id="spotlight" data-scene aria-labelledby="spotlight-heading">
+      <div class="rcp-track" id="spotlight-track">
+        <div class="rcp-stage" id="spotlight-stage" style="--edge: 1;">
+          <div class="spotlight-inner wrap">
+            <div class="spotlight-header">
+              <p class="spotlight-kicker">SCROLL-LINKED STAGE · DEVICE MORPH</p>
+              <h2 id="spotlight-heading">同一套作品，适配每一种屏幕尺幅</h2>
+              <p class="sub">随滚动舒展的全幅实验台；切换设备形态，观察单一硬件外壳如何连续形变并承载不同作品。</p>
+              <div class="pv-tabs-wrap spotlight-tabs-wrap">
+                <div class="pv-tabs spotlight-tabs" id="spotlight-tabs" role="group" aria-label="切换设备形态预览">
+                  <button class="spotlight-tab" type="button" data-spotlight="watch" aria-pressed="false">腕表</button>
+                  <button class="spotlight-tab is-active" type="button" data-spotlight="phone" aria-pressed="true">手机</button>
+                  <button class="spotlight-tab" type="button" data-spotlight="pad" aria-pressed="false">平板</button>
+                  <button class="spotlight-tab" type="button" data-spotlight="mac" aria-pressed="false">桌面</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="morph-arena">
+              <div class="morph-dev morph-set" id="morph-dev" data-d="phone">
+                <i class="sh-strap sh-strap--top" aria-hidden="true"></i>
+                <i class="sh-strap sh-strap--bottom" aria-hidden="true"></i>
+                <i class="sh-crown" aria-hidden="true"></i>
+                <i class="sh-side" aria-hidden="true"></i>
+                <i class="sh-cam" aria-hidden="true"></i>
+                <i class="sh-btn sh-btn--mute" aria-hidden="true"></i>
+                <i class="sh-btn sh-btn--vol-up" aria-hidden="true"></i>
+                <i class="sh-btn sh-btn--vol-down" aria-hidden="true"></i>
+                <i class="sh-btn sh-btn--power" aria-hidden="true"></i>
+                <svg class="sh-base" viewBox="0 0 1214 34" aria-hidden="true">
+                  <path d="M2 2h1210v8c0 12-16 22-36 22H38C18 32 2 22 2 10V2Z"/>
+                  <path d="M518 2h178v6a6 6 0 0 1-6 6H524a6 6 0 0 1-6-6V2Z"/>
+                </svg>
+                <div class="morph-scr" id="morph-scr" data-d="phone" data-s="review">
+                  <span class="sh-isl" aria-hidden="true"></span>
+                  <div class="morph-bar">
+                    <span class="morph-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <button class="morph-badge" id="spotlight-badge" type="button" data-s="review" data-spotlight-action aria-label="切换设备运行状态">
+                      <i class="morph-badge-ico" aria-hidden="true">
+                        <svg class="is-work" viewBox="0 0 24 24"><use href="#hero-work"/></svg>
+                        <svg class="is-review" viewBox="0 0 24 24"><use href="#hero-review"/></svg>
+                        <svg class="is-done" viewBox="0 0 24 24"><use href="#hero-done"/></svg>
+                      </i>
+                      <span class="morph-badge-text">待确认</span>
+                    </button>
+                  </div>
+                  <div class="morph-body">
+                    <div class="morph-view morph-view--watch">
+                      <div class="mv-ring"><span>25:00</span></div>
+                      <small>专注时钟</small>
+                    </div>
+                    <div class="morph-view morph-view--phone">
+                      <div class="mv-pill">跨设备接力 · 审批流</div>
+                      <div class="mv-card">
+                        <strong>预订已同步至手机</strong>
+                        <span>点击下方按钮体验审批状态流转</span>
+                        <div class="mv-actions">
+                          <button type="button" class="mv-action-btn is-primary" data-spotlight-action>确认交付</button>
+                          <span class="mv-action-ghost" aria-hidden="true"></span>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="morph-view morph-view--pad">
+                      <div class="mv-grid">
+                        <div class="mv-col-l"><strong>空间工作室</strong><span>材料 · 网格 · 留白</span></div>
+                        <div class="mv-col-r"><i></i><i></i></div>
+                      </div>
+                    </div>
+                    <div class="morph-view morph-view--mac">
+                      <div class="mv-swatches">
+                        <i style="background:#1040f2"></i>
+                        <i style="background:#17c964"></i>
+                        <i style="background:#ffd12e"></i>
+                        <i style="background:#ff4b2b"></i>
+                        <i style="background:#16397f"></i>
+                      </div>
+                      <div class="mv-mac-row"><strong>配色工坊</strong><span>#1040F2 · #17C964 · #FFD12E</span></div>
+                    </div>
+                  </div>
+                  <span class="sh-home" aria-hidden="true"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spotlight-footer">
+              <div class="spotlight-caption" id="spotlight-caption" aria-live="off" aria-atomic="true">
+                <h3 id="spotlight-title">跨设备接力审批</h3>
+                <p id="spotlight-summary">单一容器平滑形变，在手表、手机、平板与电脑之间连续完成确认与交付。</p>
+              </div>
+              <button class="btn dark spotlight-cta" id="spotlight-launch" type="button" data-launch-project="tactile-handoff">
+                <span>在预览器中打开</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-arrow-tr"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Closing Display CTA -->
+    <section id="yours-end" class="wrap" aria-labelledby="closing-title">
+      <h2 id="closing-title">下一件作品，<span class="nowrap">随时点开<span class="comma">。</span></span></h2>
+      <div class="cta cta-row">
+        <button class="btn dark" type="button" data-open-random>随机打开一件作品</button>
+        <button class="btn tx-go" type="button" data-open-about>
+          <span>关于收藏夹</span>
+          <span class="cta-dots" aria-hidden="true">
+            <i class="dot-blue"></i>
+            <i class="dot-green"></i>
+            <i class="dot-yellow"></i>
+          </span>
+        </button>
+      </div>
+      <p>纯 HTML、CSS 与原生 JavaScript 构建，圆角画布向上收起即可露出底部导航。</p>
+    </section>
+
+    <!-- 6. Sticky 2-Column FAQ -->
+    <section class="section wrap" id="faq" aria-labelledby="faq-title">
+      <div class="faq">
+        <div class="faq-head">
+          <h2 id="faq-title" class="section-title">常见问题</h2>
+          <p class="faq-sub">关于沙箱预览、视口切换与本地运行方式的简要说明。</p>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item" data-disclosure>
+            <summary><span>为什么卡片缩略图和页内预览互不干扰？</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-disclosure-body>
+              <div><p>列表中的缩略图会附带 <span class="nowrap"><code>?preview=1</code></span> 并运行在只读沙箱中；点击卡片后，弹窗会以完整 URL 挂载独立交互实例，切换电脑与手机视图时不会重载当前状态。</p></div>
+            </div>
+          </details>
+          <details class="faq-item" data-disclosure>
+            <summary><span>如何快速筛选与定位作品？</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-disclosure-body>
+              <div><p>在页面任意位置按 <kbd>/</kbd> 可直接聚焦搜索框；顶部分类胶囊与排序条件会同步写入 URL 参数，并在切换时以 FLIP 物理过渡平滑重排卡片。</p></div>
+            </div>
+          </details>
+          <details class="faq-item" data-disclosure>
+            <summary><span>在本地直接双击 HTML 打开可以吗？</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-disclosure-body>
+              <div><p>项目列表通过读取 <code>data/projects.json</code> 渲染，建议在仓库根目录运行 <code>python3 -m http.server 8000</code> 后访问本地地址，即可完整加载所有作品与沙箱预览。</p></div>
+            </div>
+          </details>
+          <details class="faq-item" data-disclosure>
+            <summary><span>主题切换和动效偏好如何生效？</span><svg aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <div class="faq-body" data-disclosure-body>
+              <div><p>浅色与深色模式会保存在本地存储中，并在切换瞬间通过双帧屏蔽非同步过渡以避免色差闪烁；若系统开启了减少动态效果，所有位移动画会自动降级为即时状态切换。</p></div>
+            </div>
+          </details>
+        </div>
+      </div>
     </section>
   </main>
-  <footer class="site-footer"><div class="wrap footer-inner"><p><span class="footer-name">paviljong.</span><span class="footer-separator" aria-hidden="true">/</span>个人 HTML 项目集</p><div class="footer-right"><span>© <span id="copyright-year">2026</span></span><button class="footer-link" type="button" data-open-about>关于这个收藏夹 <span aria-hidden="true">↗</span></button></div></div></footer>
+
+  <!-- Sticky Brand-Blue Curtain Footer -->
+  <footer class="site-footer footer" data-footer>
+    <div class="wrap">
+      <nav class="footer-nav" aria-label="页脚导航">
+        <div class="footer-group">
+          <h2 class="footer-heading">作品集</h2>
+          <ul class="footer-list">
+            <li><a href="#projects" data-footer-category="all">全部作品</a></li>
+            <li><a href="#projects" data-footer-category="design">网页设计</a></li>
+            <li><a href="#projects" data-footer-category="interaction">交互实验</a></li>
+            <li><a href="#projects" data-footer-category="tool">日常工具</a></li>
+            <li><a href="#projects" data-footer-category="pelican">鹈鹕骑自行车</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">精选入口</h2>
+          <ul class="footer-list">
+            <li><a href="demos/tactile-live/index.html" data-open-project="tactile-live">昼夜时间轴</a></li>
+            <li><a href="demos/tactile-week/index.html" data-open-project="tactile-week">周报热敏小票</a></li>
+            <li><a href="demos/tactile-handoff/index.html" data-open-project="tactile-handoff">跨设备接力</a></li>
+            <li><a href="demos/daily-widgets/index.html" data-open-project="daily-widgets">日常微组件</a></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">页面导览</h2>
+          <ul class="footer-list">
+            <li><a href="#bento">精选编排</a></li>
+            <li><a href="#spotlight">视口实验台</a></li>
+            <li><a href="#faq">常见问题</a></li>
+            <li><button type="button" data-open-random>随机体验</button></li>
+          </ul>
+        </div>
+        <div class="footer-group">
+          <h2 class="footer-heading">规范与环境</h2>
+          <ul class="footer-list">
+            <li><button type="button" data-open-about>关于收藏夹</button></li>
+            <li><span>零外部构建依赖</span></li>
+            <li><span>Sandbox 隔离预览</span></li>
+            <li><span>支持深浅色主题</span></li>
+          </ul>
+        </div>
+      </nav>
+      <div class="footer-bottom">
+        <p class="footer-legal"><span class="footer-name">paviljong.</span> · © <span id="copyright-year">2026</span> 个人 HTML 作品集</p>
+        <div class="footer-prefs">
+          <div class="theme-switch" id="footer-theme-switch" role="group" aria-label="主题切换">
+            <button type="button" class="theme-switch-option" data-theme-choice="light" aria-pressed="true">浅色</button>
+            <button type="button" class="theme-switch-option" data-theme-choice="dark" aria-pressed="false">深色</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive Project Viewer Dialog (all #viewer-* IDs preserved for tests) -->
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="viewer-title" aria-describedby="viewer-description">
     <div class="viewer-layout">
       <header class="viewer-toolbar">
@@ -90,7 +519,7 @@
           </div>
           <a class="viewer-external btn" id="viewer-external" href="./index.html" target="_blank" rel="noopener noreferrer">新标签页打开<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10"/></svg></a>
         </div>
-        <button class="viewer-close btn" id="viewer-close" type="button" aria-label="关闭项目预览" title="关闭预览（Esc）" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        <button class="viewer-close btn" id="viewer-close" type="button" aria-label="关闭项目预览" title="关闭预览（Esc）" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </header>
       <div class="viewer-stage">
         <div class="viewer-canvas" id="viewer-canvas" data-device="desktop">
@@ -106,6 +535,53 @@
       </footer>
     </div>
   </dialog>
-  <dialog id="about-dialog" aria-labelledby="about-title"><div class="dialog-content"><button class="dialog-close btn" id="close-about" type="button" aria-label="关闭关于窗口"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><span class="dialog-mark" aria-hidden="true">p.</span><h2 id="about-title">关于这个收藏夹</h2><p>这里收集用 HTML 制作的网页设计、交互实验和小工具。点击一张卡片，就能在当前页面展开完整项目。</p><p>切换电脑或手机视图，试试配色、计时和字形实验；也可以在新标签页打开项目。关闭预览，就回到刚才的作品列表。</p><div class="dialog-facts"><span>网页设计</span><span>交互实验</span><span>日常工具</span></div></div></dialog>
+
+  <!-- Multi-Step Comma .txd About Dialog -->
+  <dialog class="txd" id="about-dialog" data-k="intro" aria-labelledby="about-title">
+    <div class="tx-bar">
+      <button class="tx-b" type="button" aria-label="上一步">
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8 10 12.5"/></svg>
+        <span>返回</span>
+      </button>
+      <div class="tx-dots" role="group" aria-label="介绍步骤">
+        <button type="button" class="tx-dot is-active" data-tx-dot="intro" aria-label="第 1 步：简介" aria-current="step"></button>
+        <button type="button" class="tx-dot" data-tx-dot="tips" aria-label="第 2 步：快捷操作" aria-current="false"></button>
+        <button type="button" class="tx-dot" data-tx-dot="arch" aria-label="第 3 步：实现原则" aria-current="false"></button>
+      </div>
+      <button class="tx-x" id="close-about" type="button" aria-label="关闭关于窗口">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tx-in">
+      <section data-k="intro" class="on">
+        <span class="tx-badge" aria-hidden="true"><svg viewBox="0 0 288 288"><use href="#pv-logo"/></svg></span>
+        <h2 id="about-title">关于 Paviljong</h2>
+        <p>这里收集用纯 HTML、CSS 与原生 JavaScript 制作的网页设计、交互实验、日常工具与鹈鹕骑自行车系列作品。点开任意卡片，即可在安全沙箱中直接体验。</p>
+        <div class="tx-facts"><span>网页设计</span><span>交互实验</span><span>日常工具</span><span>鹈鹕骑自行车</span></div>
+        <div class="tx-acts">
+          <button type="button" class="btn dark" data-tx-next="tips">浏览提示 →</button>
+        </div>
+      </section>
+      <section data-k="tips">
+        <h2>快速浏览与视口切换</h2>
+        <p>预览弹窗支持在「电脑」与「手机」尺寸间即时切换且保留当前交互进度，也支持使用上/下项目按钮连续浏览当前筛选结果。</p>
+        <ul class="tx-tips">
+          <li><b>按 <kbd>/</kbd></b><span>随时聚焦顶部搜索框</span></li>
+          <li><b>按 <kbd>Esc</kbd></b><span>关闭当前弹窗并恢复原焦点</span></li>
+          <li><b>顶部短语</b><span>点击 Hero 彩色胶囊切换主题词</span></li>
+        </ul>
+        <div class="tx-acts">
+          <button type="button" class="btn dark" data-tx-next="arch">实现原则 →</button>
+        </div>
+      </section>
+      <section data-k="arch">
+        <h2>零依赖与隔离沙箱</h2>
+        <p>所有作品均独立打包在 <code>demos/</code> 下，缩略图以 <code>?preview=1</code> 只读呈现，完整体验通过隔离沙箱运行，确保在静态托管与本地服务下稳定可用。</p>
+        <div class="tx-acts">
+          <button type="button" class="btn dark" data-tx-close>回到作品集</button>
+        </div>
+      </section>
+    </div>
+  </dialog>
 </body>
 </html>

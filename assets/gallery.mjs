@@ -1,4 +1,21 @@
-export const CATEGORY_LABELS = Object.freeze({ design: '网页设计', interaction: '交互实验', tool: '小工具' });
+export const CATEGORY_LABELS = Object.freeze({
+  design: '网页设计',
+  interaction: '交互实验',
+  tool: '日常工具',
+  pelican: '鹈鹕骑自行车',
+});
+
+export const CATEGORY_KEYS = Object.freeze(Object.keys(CATEGORY_LABELS));
+
+/** Count projects per category key plus total (`all`). */
+export function countByCategory(projects) {
+  const counts = { all: projects.length };
+  for (const key of CATEGORY_KEYS) counts[key] = 0;
+  for (const project of projects) {
+    if (Object.hasOwn(counts, project.category)) counts[project.category] += 1;
+  }
+  return counts;
+}
 
 /** Only web URLs can become links or media sources; resolve relative to the gallery. */
 export function safeWebURL(value, baseURL) {
@@ -23,7 +40,9 @@ export function normalizeProjects(data, baseURL) {
     for (const field of ['title', 'description']) {
       if (typeof item[field] !== 'string' || !item[field].trim()) throw new Error(`${prefix}${field} 不能为空。`);
     }
-    if (!Object.hasOwn(CATEGORY_LABELS, item.category)) throw new Error(`${prefix}category 需要是 design、interaction 或 tool。`);
+    if (!Object.hasOwn(CATEGORY_LABELS, item.category)) {
+      throw new Error(`${prefix}category 需要是 ${CATEGORY_KEYS.join('、')} 之一。`);
+    }
     if (!Array.isArray(item.tags) || item.tags.some(tag => typeof tag !== 'string' || !tag.trim())) {
       throw new Error(`${prefix}tags 需要是文字数组。`);
     }

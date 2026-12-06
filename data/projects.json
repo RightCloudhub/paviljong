@@ -1,9 +1,37 @@
 [
   {
+    "id": "gpt-6-2-sol",
+    "title": "GPT-6.2-sol",
+    "description": "鹈鹕骑着珊瑚红自行车沿海岸前行，支持暂停和调速。",
+    "category": "pelican",
+    "tags": [
+      "Canvas",
+      "Animation"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/gpt-6-2-sol/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "pelicans-gemini-4-hydrogen",
+    "title": "Gemini 4 Hydrogen",
+    "description": "一只戴着护目镜与头盔的鹈鹕沿海岸公路骑行，支持调速、鸣铃与昼夜切换的 SVG 动画。",
+    "category": "pelican",
+    "tags": [
+      "SVG",
+      "Animation"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/pelicans-gemini-4-hydrogen/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
     "id": "pelican",
     "title": "鹈鹕骑自行车",
     "description": "一只戴着头盔的鹈鹕，骑进 SVG 的风景里。",
-    "category": "interaction",
+    "category": "pelican",
     "tags": [
       "SVG",
       "Animation"
@@ -100,7 +128,7 @@
     "id": "pelicans-deepseek-v4-1-flash",
     "title": "鹈鹕骑自行车-Deepseek-v4-1-flash",
     "description": "鹈鹕骑自行车-Deepseek-v4-1-flash",
-    "category": "interaction",
+    "category": "pelican",
     "tags": [],
     "date": "2026-11-13",
     "url": "demos/pelicans-deepseek-v4-1-flash/index.html",
@@ -115,7 +143,7 @@
     "id": "pelicans-claude-haiku-5-5-high",
     "title": "鹈鹕骑自行车",
     "description": "claude-haiku-5.5-high",
-    "category": "interaction",
+    "category": "pelican",
     "tags": [
       "SVG"
     ],
