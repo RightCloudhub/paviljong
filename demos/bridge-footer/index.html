@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>常见问题与品牌蓝底收尾面板 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div id="mount"></div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeFooterElement();
+
+    const footer = BridgeKit.mountBridgeFooter(document.getElementById('mount'), {
+      faqLayout: 'split',
+    });
+
+    BridgeKit.initShowcase({
+      id: 'bridge-footer',
+      name: '问答手风琴与蓝底收尾面板',
+      description: '支持双栏/单栏切换的 Grid 平滑折叠问答，以及 #006FE6 圆角候补 CTA 面板与底部巨幅暗纹字标。',
+      apiSnippet: `import { mountBridgeFooter, defineBridgeFooterElement } from './demos/bridge-kit/index.mjs';
+
+const footer = mountBridgeFooter(document.querySelector('#footer'), {
+  faqLayout: 'split', // 'split' | 'stacked'
+  onWaitlistSubmit: (email) => console.log('Waitlist:', email),
+});
+
+footer.toggleLayout();
+
+// 或使用 Web Component：
+defineBridgeFooterElement();
+// <bridge-footer faq-layout="split"></bridge-footer>`,
+      extraControls: [
+        {
+          label: '切换双栏 / 堆叠',
+          onClick() {
+            footer.toggleLayout();
+          },
+        },
+        {
+          label: '收起全部问答',
+          onClick: () => footer.setOpenIndex(null),
+        },
+      ],
+    });
+  </script>
+</body>
+</html>

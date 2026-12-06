@@ -1,0 +1,361 @@
+/* Bridge Adaptive Difference Header & Progressive Blur Mask */
+.bh-root {
+  position: relative;
+  width: 100%;
+  display: contents;
+}
+
+.bh-root [hidden] {
+  display: none !important;
+}
+
+.bh-root--contained {
+  position: relative;
+  border-radius: 20px;
+  overflow: clip;
+  border: 1px solid var(--bridge-border);
+}
+
+/* 3-layer progressive top blur mask (mirrors HeaderMask on bridge.surf) */
+.bh-mask {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  height: 102px;
+  margin-bottom: -102px;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bh-root--fixed .bh-mask {
+  position: fixed;
+  margin-bottom: 0;
+}
+
+.bh-mask-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.bh-mask-layer--1 {
+  -webkit-backdrop-filter: blur(1px);
+  backdrop-filter: blur(1px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 30%, transparent 100%);
+}
+
+.bh-mask-layer--2 {
+  -webkit-backdrop-filter: blur(4px);
+  backdrop-filter: blur(4px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 18%, transparent 72%);
+}
+
+.bh-mask-layer--3 {
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 10%, transparent 48%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 10%, transparent 48%);
+}
+
+/* Two sibling sticky/fixed layers with NO isolated stacking wrapper so mix-blend-mode: difference blends with page bands */
+.bh-layer {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  width: 100%;
+  height: 60px;
+  margin-bottom: -60px;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+
+.bh-root--fixed .bh-layer {
+  position: fixed;
+  margin-bottom: 0;
+}
+
+.bh-root[data-hidden="true"] .bh-layer {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Difference-blended layer: white ink automatically inverts over light and dark surfaces */
+.bh-layer--blend {
+  color: #ffffff;
+  mix-blend-mode: difference;
+}
+
+.bh-layer--overlay {
+  z-index: 41;
+}
+
+.bh-inner {
+  max-width: var(--bridge-max-width);
+  height: 60px;
+  margin-inline: auto;
+  padding-inline: clamp(16px, 3vw, 40px);
+  display: grid;
+  grid-template-columns: 160px 1fr 160px;
+  align-items: center;
+}
+
+.bh-logo {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  color: inherit;
+  transition: opacity 0.18s ease;
+}
+
+.bh-logo:hover { opacity: 0.72; }
+.bh-logo svg { width: 30px; height: 30px; }
+.bh-logo-text {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bh-nav {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.bh-nav-link {
+  padding: 8px 16px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  color: inherit;
+  transition: opacity 0.18s ease, background-color 0.18s ease;
+}
+
+.bh-nav-link:hover { opacity: 0.7; }
+.bh-nav-link[aria-current="page"] { font-weight: 600; }
+
+.bh-actions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+}
+
+.bh-cta {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 8px;
+  background: var(--bridge-accent);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 20px;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, transform 0.2s var(--bridge-ease-out);
+}
+
+.bh-cta:hover { background: var(--bridge-accent-hover); }
+.bh-cta:active { transform: scale(0.97); }
+
+/* Mobile menu button (morphing burger -> X) */
+.bh-menu-btn {
+  display: none;
+  pointer-events: auto;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.bh-menu-btn--open-state {
+  background: var(--bridge-pill);
+  color: var(--bridge-fg);
+}
+
+.bh-menu-btn svg { width: 22px; height: 22px; }
+.bh-menu-btn path {
+  transition: opacity 300ms ease, transform 300ms var(--bridge-ease-out);
+  transform-origin: center;
+}
+
+/* Mobile overlay & floating sheet */
+.bh-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 44;
+  background: color-mix(in srgb, var(--bridge-bg) 72%, transparent);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 300ms ease, visibility 300ms ease;
+}
+
+.bh-root[data-menu-open="true"] .bh-scrim {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.bh-sheet {
+  position: fixed;
+  top: 76px;
+  left: 16px;
+  right: 16px;
+  z-index: 48;
+  border-radius: 20px;
+  border: 1px solid var(--bridge-border-strong);
+  background: color-mix(in srgb, var(--bridge-surface) 96%, transparent);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+  padding: 8px;
+  box-shadow:
+    0 4px 6px -1px rgba(0, 0, 0, 0.05),
+    0 16px 40px -8px rgba(0, 0, 0, 0.14);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(-16px);
+  pointer-events: none;
+  transition: opacity 300ms var(--bridge-ease-out), transform 300ms var(--bridge-ease-out), visibility 300ms ease;
+}
+
+.bh-root[data-menu-open="true"] .bh-sheet {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.bh-sheet-nav {
+  display: flex;
+  flex-direction: column;
+  padding: 4px;
+  gap: 2px;
+}
+
+.bh-sheet-link {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 20px;
+  letter-spacing: -0.02em;
+  color: var(--bridge-muted);
+  transition: color 0.18s ease, background-color 0.18s ease;
+}
+
+.bh-sheet-link:hover {
+  background: var(--bridge-surface-subtle);
+  color: var(--bridge-fg);
+}
+
+.bh-sheet-link[aria-current="page"] {
+  background: var(--bridge-pill);
+  color: var(--bridge-fg);
+}
+
+.bh-sheet-cta-wrap {
+  padding: 4px;
+  padding-top: 2px;
+}
+
+.bh-sheet-cta {
+  width: 100%;
+  height: 44px;
+  border-radius: 10px;
+  font-size: 15px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* Force mobile preview mode or narrow viewports */
+@media (max-width: 767px) {
+  .bh-inner { grid-template-columns: 1fr auto; }
+  .bh-nav, .bh-cta-desktop { display: none; }
+  .bh-menu-btn { display: inline-flex; }
+}
+
+.bh-root[data-force-mobile="true"] .bh-inner { grid-template-columns: 1fr auto; }
+.bh-root[data-force-mobile="true"] .bh-nav,
+.bh-root[data-force-mobile="true"] .bh-cta-desktop { display: none; }
+.bh-root[data-force-mobile="true"] .bh-menu-btn { display: inline-flex; }
+.bh-root[data-force-mobile="true"] .bh-scrim,
+.bh-root[data-force-mobile="true"] .bh-sheet {
+  position: absolute;
+}
+
+.bh-layer :is(a, button):focus-visible,
+.bh-sheet :is(a, button):focus-visible {
+  outline: 2px solid var(--bridge-accent);
+  outline-offset: 2px;
+}
+
+/* Demo surface bands inside standalone showcase */
+.bh-demo-bands {
+  display: flex;
+  flex-direction: column;
+}
+
+.bh-band {
+  min-height: 52vh;
+  padding: clamp(92px, 11vw, 132px) clamp(20px, 4vw, 48px) clamp(56px, 7vw, 84px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.bh-band--light { background: #fbfbfa; color: #0a0a0a; }
+.bh-band--dark { background: #000000; color: #ffffff; }
+.bh-band--accent { background: #006fe6; color: #ffffff; }
+
+.bh-band-kicker {
+  font-family: var(--bridge-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.65;
+}
+
+.bh-band-title {
+  font-size: clamp(28px, 4vw, 46px);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  max-width: 18ch;
+}
+
+.bh-band-desc {
+  font-size: 16px;
+  line-height: 1.5;
+  max-width: 48ch;
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bh-layer,
+  .bh-scrim,
+  .bh-sheet,
+  .bh-menu-btn path {
+    transition: none !important;
+  }
+}

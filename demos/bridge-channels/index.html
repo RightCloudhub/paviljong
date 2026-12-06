@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>多渠道智能横向轮播 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div id="mount"></div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeChannelsElement();
+
+    const channels = BridgeKit.mountBridgeChannels(document.getElementById('mount'));
+
+    BridgeKit.initShowcase({
+      id: 'bridge-channels',
+      name: '多渠道智能横向轮播',
+      description: '全宽左对齐容器轨道、50ms 递增缩放滑入动效与 Slack / iMessage / Telegram / WhatsApp / Discord 卡片。',
+      apiSnippet: `import { mountBridgeChannels, defineBridgeChannelsElement } from './demos/bridge-kit/index.mjs';
+
+const rail = mountBridgeChannels(document.querySelector('#channels'), {
+  title: 'Bridge all the intelligence',
+  cardGapPx: 24,
+});
+
+rail.scrollNext();
+rail.replayEntrance();
+
+// 或使用 Web Component：
+defineBridgeChannelsElement();
+// <bridge-channels></bridge-channels>`,
+      extraControls: [
+        { label: '上一张', onClick: () => channels.scrollPrev() },
+        { label: '下一张', onClick: () => channels.scrollNext() },
+        { label: '重播入场', onClick: () => channels.replayEntrance() },
+      ],
+    });
+  </script>
+</body>
+</html>

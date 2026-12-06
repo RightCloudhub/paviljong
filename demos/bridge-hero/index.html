@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>意图气泡首屏与三栏飞入画廊 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div id="mount"></div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeHeroElement();
+
+    const isPreview = new URLSearchParams(location.search).get('preview') === '1';
+    const hero = BridgeKit.mountBridgeHero(document.getElementById('mount'), {
+      autoCycle: !isPreview,
+    });
+
+    BridgeKit.initShowcase({
+      id: 'bridge-hero',
+      name: '意图气泡首屏与飞入画廊',
+      description: '动态测宽语音气泡短语、TopSink 顶部透视位移标题、响应式候补表单与三栏交错飞入任务卡画廊。',
+      apiSnippet: `import { mountBridgeHero, defineBridgeHeroElement } from './demos/bridge-kit/index.mjs';
+
+const hero = mountBridgeHero(document.querySelector('#hero'), {
+  autoCycle: true,
+  cycleMs: 3600,
+  onWaitlistSubmit: (email) => console.log('Waitlist:', email),
+});
+
+hero.replayEntrance();
+
+// 或使用 Web Component：
+defineBridgeHeroElement();
+// <bridge-hero auto-cycle="true"></bridge-hero>`,
+      extraControls: [
+        { label: '切换气泡短语', onClick: () => hero.nextPrompt() },
+        { label: '重播三栏飞入', onClick: () => hero.replayEntrance() },
+      ],
+    });
+  </script>
+</body>
+</html>

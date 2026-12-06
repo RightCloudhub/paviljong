@@ -305,5 +305,110 @@
     "url": "demos/daily-widgets/index.html",
     "preview": null,
     "featured": true
+  },
+  {
+    "id": "bridge-header",
+    "title": "自适应混合导航栏",
+    "description": "三层渐进模糊遮罩、mix-blend-difference 自动反色导航与移动端悬浮毛玻璃抽屉。",
+    "category": "design",
+    "tags": [
+      "Bridge UI",
+      "导航栏",
+      "混合模式"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-header/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "bridge-hero",
+    "title": "意图气泡首屏与飞入画廊",
+    "description": "动态测宽语音气泡短语、TopSink 透视位移标题、候补表单与三栏交错飞入任务卡画廊。",
+    "category": "interaction",
+    "tags": [
+      "Bridge UI",
+      "首屏动效",
+      "飞入画廊"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-hero/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "bridge-compute",
+    "title": "跨终端舞台与灵动刘海",
+    "description": "3D 翻转终端导航、Browser/Phone/Desktop 切换，以及可展开勾选待办的流光灵动刘海。",
+    "category": "interaction",
+    "tags": [
+      "Bridge UI",
+      "灵动刘海",
+      "终端切换"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-compute/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "bridge-channels",
+    "title": "多渠道智能横向轮播",
+    "description": "全宽容器左对齐轨道、50ms 递增缩放滑入动效与五大消息渠道交互卡片。",
+    "category": "design",
+    "tags": [
+      "Bridge UI",
+      "横向轮播",
+      "入场动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-channels/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "bridge-execution",
+    "title": "执行能力三联动效卡片",
+    "description": "Calendar 拖拽建日程、Files 八宫格环形轮转、Browser 呼吸骨架与自主光标巡航。",
+    "category": "interaction",
+    "tags": [
+      "Bridge UI",
+      "Bento",
+      "微动效"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-execution/index.html",
+    "preview": null,
+    "featured": false
+  },
+  {
+    "id": "bridge-milestones",
+    "title": "3D 里程碑时间轴与隐私转场",
+    "description": "Canvas 透视仿射 3D 倾斜里程碑卡片轨、上下渐隐蒙版与暗浅主题平滑转场。",
+    "category": "interaction",
+    "tags": [
+      "Bridge UI",
+      "Canvas",
+      "主题转场"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-milestones/index.html",
+    "preview": null,
+    "featured": true
+  },
+  {
+    "id": "bridge-footer",
+    "title": "问答手风琴与蓝底收尾面板",
+    "description": "双栏/堆叠可切换的 Grid 折叠问答，搭配品牌蓝圆角候补面板与底部巨幅暗纹字标。",
+    "category": "design",
+    "tags": [
+      "Bridge UI",
+      "常见问题",
+      "页脚面板"
+    ],
+    "date": "2026-12-06",
+    "url": "demos/bridge-footer/index.html",
+    "preview": null,
+    "featured": false
   }
 ]

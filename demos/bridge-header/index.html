@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>自适应混合导航与渐进模糊遮罩 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div class="bridge-container">
+      <div class="bh-root--contained" id="demo-canvas">
+        <div id="mount" style="display:contents"></div>
+        <div class="bh-demo-bands">
+          <section class="bh-band bh-band--light" id="top">
+            <span class="bh-band-kicker">01 · Light Surface (#FBFBFA)</span>
+            <h1 class="bh-band-title">三层渐进模糊与反色混合导航</h1>
+            <p class="bh-band-desc">向下滚动，观察顶部三层 1px / 4px / 10px 渐进模糊遮罩，以及 Logo 与导航文字通过 mix-blend-mode: difference 在浅色与纯黑背景间的无缝反色，同时 Join Waitlist 保持纯正品牌蓝。</p>
+          </section>
+          <section class="bh-band bh-band--dark" id="blog">
+            <span class="bh-band-kicker">02 · Dark Surface (#000000)</span>
+            <h2 class="bh-band-title">深色画布自动翻转为纯白</h2>
+            <p class="bh-band-desc">无需监听滚动切换主题类名：品牌标识与链接层使用 difference 混合模式，在纯黑区块上自动呈现锐利白色；独立的覆盖层确保按钮色彩不受反色干扰。</p>
+          </section>
+          <section class="bh-band bh-band--light" id="pricing">
+            <span class="bh-band-kicker">03 · Responsive Sheet</span>
+            <h2 class="bh-band-title">点击顶栏「模拟移动端」试看抽屉</h2>
+            <p class="bh-band-desc">移动端汉堡图标以 300ms 过渡变形为关闭叉号，悬浮毛玻璃菜单卡片以 -16px 向下滑入并附带半透明背景遮罩。</p>
+          </section>
+          <section class="bh-band bh-band--accent" id="final">
+            <span class="bh-band-kicker">04 · Final CTA Zone (#006FE6)</span>
+            <h2 class="bh-band-title">进入底部 CTA 时自动淡出</h2>
+            <p class="bh-band-desc">当底部品牌蓝区块可见比例超过 35% 时，导航栏以 200ms 自动隐藏，把视觉焦点完整让给最终候补表单。</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeHeaderElement();
+
+    const header = BridgeKit.mountBridgeHeader(document.getElementById('mount'), {
+      hideOnSelector: '#final',
+      links: [
+        { label: 'Blog', href: '#blog', active: false },
+        { label: 'Pricing', href: '#pricing', active: false },
+      ],
+      onNavigate(item) {
+        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+      },
+      onCtaClick() {
+        document.querySelector('#final')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    });
+
+    let mobilePreview = false;
+    BridgeKit.initShowcase({
+      id: 'bridge-header',
+      name: '自适应混合导航',
+      description: '三层渐进模糊遮罩 + mix-blend-difference 自动反色导航 + 移动端悬浮毛玻璃抽屉。',
+      apiSnippet: `import { mountBridgeHeader, defineBridgeHeaderElement } from './demos/bridge-kit/index.mjs';
+
+const header = mountBridgeHeader(document.querySelector('#nav'), {
+  brandName: 'Bridge',
+  hideOnSelector: '#final',
+  links: [
+    { label: 'Blog', href: '#blog' },
+    { label: 'Pricing', href: '#pricing' },
+  ],
+  onCtaClick: () => document.querySelector('#waitlist')?.focus(),
+});
+
+// 或使用 Web Component：
+defineBridgeHeaderElement();
+// <bridge-header brand-name="Bridge" cta-label="Join Waitlist"></bridge-header>`,
+      extraControls: [
+        {
+          label: '模拟移动端',
+          pressed: false,
+          onClick(btn) {
+            mobilePreview = !mobilePreview;
+            btn.setAttribute('aria-pressed', String(mobilePreview));
+            header.setForceMobile(mobilePreview);
+            if (!mobilePreview) header.setMenuOpen(false);
+          },
+        },
+        {
+          label: '切换抽屉',
+          onClick() {
+            if (!mobilePreview) {
+              mobilePreview = true;
+              header.setForceMobile(true);
+            }
+            header.toggleMenu();
+          },
+        },
+      ],
+    });
+  </script>
+</body>
+</html>

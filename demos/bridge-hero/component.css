@@ -1,0 +1,392 @@
+/* Bridge Hero: Rotating Speech Bubble + TopSink Display + 3-Column Fan-In Masonry */
+.bhero-section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: clamp(24px, 4vw, 56px);
+  overflow-x: clip;
+}
+
+/* Rotating speech-bubble prompt pill */
+.bhero-prompt-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+}
+
+.bhero-prompt {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 9999px;
+  padding: 8px 14px;
+  background: var(--bridge-pill);
+  color: var(--bridge-fg-secondary);
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 22px;
+  width: min(92vw, 20rem, calc(var(--bhero-prompt-width, 196px) + 28px));
+  transition: width 280ms var(--bridge-ease-out), background-color 0.2s ease, transform 0.2s var(--bridge-ease-out);
+  cursor: pointer;
+}
+
+.bhero-prompt:hover {
+  transform: translateY(-1px);
+}
+
+.bhero-prompt:active {
+  transform: scale(0.985);
+}
+
+.bhero-prompt:focus-visible {
+  outline: 2px solid var(--bridge-accent);
+  outline-offset: 3px;
+}
+
+.bhero-prompt-measure {
+  position: fixed;
+  left: -10000px;
+  top: 0;
+  z-index: -1;
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bhero-prompt-track {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-height: 22px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.bhero-prompt-item {
+  position: absolute;
+  inset-inline: 0;
+  top: 50%;
+  display: block;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0;
+  z-index: 0;
+  transform: translate3d(0, calc(-50% + 0.42rem), 0) scale(0.985);
+  transition: opacity 0ms var(--bridge-ease-out), transform 0ms var(--bridge-ease-out);
+}
+
+.bhero-prompt-item[data-state="active"] {
+  z-index: 2;
+  opacity: 1;
+  transform: translate3d(0, -50%, 0) scale(1);
+  transition-duration: 340ms;
+}
+
+.bhero-prompt-item[data-state="exiting"] {
+  z-index: 1;
+  opacity: 0;
+  transform: translate3d(0, calc(-50% - 0.42rem), 0) scale(0.985);
+  transition-duration: 220ms;
+}
+
+.bhero-prompt-tail {
+  position: absolute;
+  right: -5px;
+  bottom: -4px;
+  width: 23px;
+  height: 19px;
+  color: var(--bridge-pill);
+  pointer-events: none;
+  transition: color 0.25s ease;
+}
+
+/* Display headline */
+.bhero-title-wrap {
+  width: 100%;
+  margin-top: 28px;
+}
+
+.bhero-title {
+  text-align: center;
+  font-size: clamp(44px, 6.4vw, 72px);
+  font-weight: 600;
+  letter-spacing: -0.06em;
+  line-height: 1.1;
+  color: var(--bridge-fg);
+}
+
+.bhero-title span { display: block; }
+
+.bhero-sub {
+  margin-top: 18px;
+  text-align: center;
+  font-size: clamp(16px, 1.5vw, 18px);
+  line-height: 1.55;
+  color: var(--bridge-muted);
+  max-width: 44ch;
+}
+
+.bhero-form-wrap {
+  margin-top: 28px;
+  width: 100%;
+}
+
+.bhero-invite {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--bridge-muted);
+  transition: color 0.18s ease;
+}
+
+.bhero-invite:hover {
+  color: var(--bridge-fg);
+}
+
+/* 3-Column Staggered Fan-In Showcase Masonry */
+@keyframes bhero-showcase-enter {
+  0% {
+    opacity: 0;
+    transform: translate3d(
+        var(--bhero-enter-x, 0px),
+        var(--bhero-enter-y, 300px),
+        0
+      )
+      rotate(calc(var(--bhero-enter-rotate, 0deg) + var(--bhero-enter-jitter, 0deg)))
+      scale(var(--bhero-enter-scale, 2.8));
+  }
+  100% {
+    opacity: 0.88;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.bhero-gallery-wrap {
+  position: relative;
+  width: 100%;
+  margin-top: 44px;
+  overflow: hidden;
+  padding-top: 28px;
+  padding-bottom: 12px;
+}
+
+.bhero-gallery-mask {
+  --bhero-card-w: min(410px, 64vw);
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(var(--bhero-card-w) * 3 + 16px);
+  padding-inline: 40px;
+  box-sizing: content-box;
+}
+
+.bhero-gallery-mask::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 100vw;
+  height: clamp(140px, 24vw, 280px);
+  background: linear-gradient(to bottom, transparent 0%, var(--bridge-bg) 96%);
+  pointer-events: none;
+  z-index: 4;
+}
+
+.bhero-grid {
+  display: grid;
+  grid-template-columns: repeat(3, var(--bhero-card-w));
+  column-gap: 10px;
+}
+
+.bhero-col {
+  display: grid;
+  align-content: start;
+  row-gap: 10px;
+}
+
+.bhero-card {
+  width: 100%;
+  border-radius: min(24px, 3vw);
+  border: 1px solid var(--bridge-border-strong);
+  background: var(--bridge-surface);
+  overflow: hidden;
+  opacity: 0.88;
+  will-change: transform, opacity, box-shadow;
+  transition: transform 400ms var(--bridge-ease-out), box-shadow 400ms var(--bridge-ease-out), opacity 400ms var(--bridge-ease-out);
+  animation-name: bhero-showcase-enter;
+  animation-timing-function: var(--bridge-ease-enter);
+  animation-fill-mode: both;
+}
+
+.bhero-card--col-1 {
+  --bhero-enter-x: calc(0px - clamp(320px, 28vw, 620px));
+  --bhero-enter-y: clamp(280px, 24vw, 420px);
+  --bhero-enter-scale: 2.55;
+  --bhero-enter-rotate: -8deg;
+  transform-origin: 100% 0%;
+}
+
+.bhero-card--col-2 {
+  --bhero-enter-x: 0px;
+  --bhero-enter-y: clamp(320px, 26vw, 460px);
+  --bhero-enter-scale: 2.9;
+  --bhero-enter-rotate: 0deg;
+  transform-origin: 50% 0%;
+}
+
+.bhero-card--col-3 {
+  --bhero-enter-x: clamp(360px, 32vw, 680px);
+  --bhero-enter-y: clamp(280px, 24vw, 420px);
+  --bhero-enter-scale: 2.55;
+  --bhero-enter-rotate: 8deg;
+  transform-origin: 0% 0%;
+}
+
+.bhero-card--interactive:hover {
+  opacity: 1;
+  transform: scale(1.015) translateY(-2px);
+  box-shadow: var(--bridge-shadow-hover);
+  z-index: 3;
+}
+
+/* Rich self-contained UI workflow mockups inside cards */
+.bhero-card-ui {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--bridge-fg);
+}
+
+.bhero-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.bhero-card-app {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.bhero-card-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--card-accent, var(--bridge-accent));
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--card-accent, var(--bridge-accent)) 18%, transparent);
+}
+
+.bhero-card-pill {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--bridge-surface-subtle);
+  color: var(--bridge-muted);
+}
+
+.bhero-card-pill--done {
+  background: rgba(22, 163, 74, 0.12);
+  color: #16a34a;
+}
+
+.bhero-card-pill--live {
+  background: rgba(0, 111, 230, 0.12);
+  color: var(--bridge-accent);
+}
+
+.bhero-card-prompt {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--bridge-muted);
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: var(--bridge-surface-subtle);
+}
+
+.bhero-card-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bhero-card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--bridge-border);
+  font-size: 12.5px;
+}
+
+.bhero-card-row strong {
+  font-weight: 500;
+}
+
+.bhero-card-row span {
+  font-size: 11.5px;
+  color: var(--bridge-muted);
+  white-space: nowrap;
+}
+
+.bhero-card-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.bhero-card-metric {
+  padding: 10px;
+  border-radius: 10px;
+  background: var(--bridge-surface-subtle);
+  text-align: left;
+}
+
+.bhero-card-metric b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.bhero-card-metric span {
+  font-size: 11px;
+  color: var(--bridge-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bhero-prompt,
+  .bhero-prompt-item,
+  .bhero-card {
+    animation: none !important;
+    transition: none !important;
+  }
+  .bhero-card {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .bhero-prompt-item[data-state="active"] {
+    opacity: 1 !important;
+    transform: translate3d(0, -50%, 0) !important;
+  }
+  .bhero-prompt-item:not([data-state="active"]) {
+    opacity: 0 !important;
+  }
+}

@@ -1,0 +1,211 @@
+/* Bridge Section 3: Omnichannel Horizontal Rail with Staggered Cascade Entrance */
+.bchan-section {
+  width: 100%;
+  padding-top: clamp(20px, 3vw, 40px);
+  overflow-x: clip;
+}
+
+.bchan-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.bchan-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--bridge-border-strong);
+  background: var(--bridge-surface-subtle);
+  color: var(--bridge-fg-secondary);
+  transition: background-color 160ms ease, color 160ms ease, opacity 160ms ease, transform 180ms var(--bridge-ease-out);
+}
+
+.bchan-arrow:hover:not(:disabled) {
+  background: var(--bridge-border-strong);
+  color: var(--bridge-fg);
+}
+
+.bchan-arrow:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.bchan-arrow:disabled {
+  background: transparent;
+  color: var(--bridge-muted);
+  opacity: 0.4;
+  cursor: default;
+}
+
+.bchan-arrow:focus-visible {
+  outline: 2px solid var(--bridge-accent);
+  outline-offset: 2px;
+}
+
+.bchan-arrow svg { width: 18px; height: 18px; }
+
+.bchan-rail-wrap {
+  margin-top: 32px;
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+}
+
+.bchan-rail-wrap::-webkit-scrollbar { display: none; }
+
+.bchan-rail {
+  display: flex;
+  width: max-content;
+  gap: 24px;
+  padding-left: max(var(--bridge-gutter), calc((100vw - var(--bridge-inner-max-width)) / 2));
+  padding-right: clamp(48px, 8vw, 120px);
+  padding-block: 8px 20px;
+}
+
+.bchan-card-slot {
+  width: min(74vw, 350px);
+  flex: none;
+  scroll-snap-align: start;
+}
+
+.bchan-card {
+  position: relative;
+  height: 440px;
+  border-radius: 24px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  color: #ffffff;
+  background: var(--chan-bg, #141418);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translate3d(var(--bchan-enter-x, 100px), 0, 0) scale(var(--bchan-enter-scale, 1.1));
+  transition:
+    opacity 700ms var(--bridge-ease-out),
+    transform 700ms var(--bridge-ease-out),
+    box-shadow 260ms var(--bridge-ease-out);
+  will-change: transform, opacity;
+}
+
+.bchan-rail[data-entered="true"] .bchan-card {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.bchan-card:hover {
+  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.34);
+}
+
+.bchan-card-glow {
+  position: absolute;
+  top: -36%;
+  right: -24%;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--chan-glow, rgba(255, 255, 255, 0.22)) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.bchan-card-top {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.bchan-channel-id {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.bchan-channel-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.bchan-channel-icon svg { width: 22px; height: 22px; }
+
+.bchan-chat-preview {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-block: auto;
+  padding-block: 16px;
+}
+
+.bchan-msg {
+  padding: 11px 13px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.bchan-msg--reply {
+  background: rgba(0, 0, 0, 0.26);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.bchan-msg-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.62);
+  margin-bottom: 4px;
+}
+
+.bchan-card-foot {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.bchan-card-caption {
+  font-size: 13px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.72);
+  max-width: 22ch;
+}
+
+.bchan-badge {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.66);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bchan-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
