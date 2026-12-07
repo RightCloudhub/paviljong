@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>跨终端计算舞台与灵动刘海 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div id="mount"></div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeComputeElement();
+
+    const compute = BridgeKit.mountBridgeCompute(document.getElementById('mount'), {
+      initialSurface: 'desktop',
+      initialNotchExpanded: true,
+    });
+
+    BridgeKit.initShowcase({
+      id: 'bridge-compute',
+      name: '跨终端舞台与灵动刘海',
+      description: '3D 翻转终端导航、Browser/Phone/Desktop 平滑切换，以及可展开并勾选待办的流光灵动刘海。',
+      apiSnippet: `import { mountBridgeCompute, defineBridgeComputeElement } from './demos/bridge-kit/index.mjs';
+
+const stage = mountBridgeCompute(document.querySelector('#compute'), {
+  initialSurface: 'desktop', // 'browser' | 'phone' | 'desktop'
+  initialNotchExpanded: true,
+  onSurfaceChange: (surface) => console.log('Active:', surface),
+});
+
+stage.setSurface('phone');
+stage.toggleNotch();
+
+// 或使用 Web Component：
+defineBridgeComputeElement();
+// <bridge-compute surface="desktop" notch-expanded="true"></bridge-compute>`,
+      extraControls: [
+        { label: 'Browser', onClick: () => compute.setSurface('browser') },
+        { label: 'Phone', onClick: () => compute.setSurface('phone') },
+        { label: 'Desktop', onClick: () => compute.setSurface('desktop') },
+        { label: '展开 / 收起刘海', onClick: () => compute.toggleNotch() },
+      ],
+    });
+  </script>
+</body>
+</html>

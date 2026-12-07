@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D 倾斜里程碑时间轴与隐私暗色转场 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div class="bridge-container">
+      <div id="mount"></div>
+    </div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeMilestonesElement();
+
+    const milestones = BridgeKit.mountBridgeMilestones(document.getElementById('mount'), {
+      initialThemeMode: 'dark',
+      initialIndex: 4,
+    });
+
+    BridgeKit.initShowcase({
+      id: 'bridge-milestones',
+      name: '3D 里程碑时间轴与隐私转场',
+      description: 'Canvas 透视仿射 3D 倾斜里程碑卡片轨、上下渐隐蒙版，以及暗/浅色主题过渡与星纹隐私安全区块。',
+      initialTheme: 'dark',
+      onThemeChange: (mode) => milestones.setThemeMode(mode),
+      apiSnippet: `import { mountBridgeMilestones, defineBridgeMilestonesElement } from './demos/bridge-kit/index.mjs';
+
+const timeline = mountBridgeMilestones(document.querySelector('#milestones'), {
+  initialThemeMode: 'dark', // 'dark' | 'light'
+  initialIndex: 4,
+});
+
+timeline.setPosition(2); // 跳转到 Transformer 2017
+timeline.toggleThemeMode();
+
+// 或使用 Web Component：
+defineBridgeMilestonesElement();
+// <bridge-milestones theme-mode="dark"></bridge-milestones>`,
+      extraControls: [
+        { label: '切换明暗场景', onClick: () => milestones.toggleThemeMode() },
+        { label: '1957 起点', onClick: () => milestones.setPosition(0) },
+        { label: 'Today 终点', onClick: () => milestones.setPosition(4) },
+      ],
+    });
+  </script>
+</body>
+</html>

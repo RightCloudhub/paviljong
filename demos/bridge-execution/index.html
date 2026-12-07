@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>执行能力三联动效卡片 · Bridge UI</title>
+  <link rel="stylesheet" href="../bridge-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="bridge-showcase-stage">
+    <div id="mount"></div>
+  </main>
+
+  <script src="../bridge-kit/motion.js"></script>
+  <script src="../bridge-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    BridgeKit.defineBridgeExecutionElement();
+
+    const exec = BridgeKit.mountBridgeExecution(document.getElementById('mount'));
+    let isPlaying = exec.isPlaying();
+
+    BridgeKit.initShowcase({
+      id: 'bridge-execution',
+      name: '执行能力三联动效卡片',
+      description: 'Calendar 拖拽建日程、Files 八宫格环形轮转、Browser 呼吸骨架与自主光标巡航三张自适应卡片。',
+      apiSnippet: `import { mountBridgeExecution, defineBridgeExecutionElement } from './demos/bridge-kit/index.mjs';
+
+const bento = mountBridgeExecution(document.querySelector('#execution'), {
+  autoPlay: true,
+});
+
+bento.stepFilesRing();
+bento.togglePlaying();
+
+// 或使用 Web Component：
+defineBridgeExecutionElement();
+// <bridge-execution></bridge-execution>`,
+      extraControls: [
+        {
+          label: '暂停 / 播放',
+          pressed: isPlaying,
+          onClick(btn) {
+            isPlaying = exec.togglePlaying();
+            btn.setAttribute('aria-pressed', String(isPlaying));
+          },
+        },
+        {
+          label: '步进文件环',
+          onClick: () => exec.stepFilesRing(),
+        },
+      ],
+    });
+  </script>
+</body>
+</html>

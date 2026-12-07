@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bridge UI 组件全集 · 组合预览</title>
+  <link rel="stylesheet" href="./tokens.css">
+  <link rel="stylesheet" href="../bridge-header/component.css">
+  <link rel="stylesheet" href="../bridge-hero/component.css">
+  <link rel="stylesheet" href="../bridge-compute/component.css">
+  <link rel="stylesheet" href="../bridge-channels/component.css">
+  <link rel="stylesheet" href="../bridge-execution/component.css">
+  <link rel="stylesheet" href="../bridge-milestones/component.css">
+  <link rel="stylesheet" href="../bridge-footer/component.css">
+  <style>
+    .bkit-index-band {
+      padding: clamp(20px, 3vw, 36px) 0 12px;
+    }
+    .bkit-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+    .bkit-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--bridge-border);
+      background: var(--bridge-surface);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--bridge-fg-secondary);
+      transition: border-color 160ms ease, color 160ms ease, transform 180ms var(--bridge-ease-out);
+    }
+    .bkit-chip:hover {
+      border-color: var(--bridge-accent);
+      color: var(--bridge-accent);
+      transform: translateY(-1px);
+    }
+    .bkit-stack {
+      display: flex;
+      flex-direction: column;
+      gap: clamp(56px, 8vw, 108px);
+    }
+  </style>
+</head>
+<body>
+  <div id="mount-header"></div>
+
+  <main>
+    <div class="bkit-index-band">
+      <div class="bridge-container">
+        <nav class="bkit-chips" aria-label="独立组件页入口">
+          <a class="bkit-chip" href="../bridge-header/index.html">01 · 自适应混合导航</a>
+          <a class="bkit-chip" href="../bridge-hero/index.html">02 · 意图气泡首屏</a>
+          <a class="bkit-chip" href="../bridge-compute/index.html">03 · 跨终端与灵动刘海</a>
+          <a class="bkit-chip" href="../bridge-channels/index.html">04 · 多渠道横向轮播</a>
+          <a class="bkit-chip" href="../bridge-execution/index.html">05 · 执行能力三联卡</a>
+          <a class="bkit-chip" href="../bridge-milestones/index.html">06 · 3D 里程碑与隐私</a>
+          <a class="bkit-chip" href="../bridge-footer/index.html">07 · 问答与蓝底收尾</a>
+        </nav>
+      </div>
+    </div>
+
+    <div class="bkit-stack">
+      <div id="mount-hero"></div>
+      <div id="mount-compute"></div>
+      <div id="mount-channels"></div>
+      <div id="mount-execution"></div>
+      <div class="bridge-container"><div id="mount-milestones"></div></div>
+      <div id="mount-footer"></div>
+    </div>
+  </main>
+
+  <script src="./motion.js"></script>
+  <script src="../bridge-header/component.js"></script>
+  <script src="../bridge-hero/component.js"></script>
+  <script src="../bridge-compute/component.js"></script>
+  <script src="../bridge-channels/component.js"></script>
+  <script src="../bridge-execution/component.js"></script>
+  <script src="../bridge-milestones/component.js"></script>
+  <script src="../bridge-footer/component.js"></script>
+  <script src="./index.js"></script>
+  <script>
+    BridgeKit.defineAllBridgeElements();
+    BridgeKit.mountBridgeHeader(document.getElementById('mount-header'), {
+      hideOnSelector: '.bfoot-s7-panel',
+      links: [
+        { label: 'Compute', href: '#mount-compute' },
+        { label: 'Channels', href: '#mount-channels' },
+        { label: 'Execution', href: '#mount-execution' },
+        { label: 'FAQ', href: '#mount-footer' },
+      ],
+      onNavigate(item) {
+        document.querySelector(item.href)?.scrollIntoView({ behavior: 'smooth' });
+      },
+      onCtaClick() {
+        document.querySelector('#bridge-hero-waitlist input')?.focus();
+      },
+    });
+    BridgeKit.mountBridgeHero(document.getElementById('mount-hero'));
+    BridgeKit.mountBridgeCompute(document.getElementById('mount-compute'));
+    BridgeKit.mountBridgeChannels(document.getElementById('mount-channels'));
+    BridgeKit.mountBridgeExecution(document.getElementById('mount-execution'));
+    BridgeKit.mountBridgeMilestones(document.getElementById('mount-milestones'));
+    BridgeKit.mountBridgeFooter(document.getElementById('mount-footer'));
+  </script>
+</body>
+</html>

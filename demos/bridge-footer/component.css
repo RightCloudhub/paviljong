@@ -1,0 +1,266 @@
+/* Bridge FAQ Accordion (Split / Stacked) + Section 7 Cobalt CTA Panel & Oversized Wordmark Footer */
+.bfoot-root {
+  width: 100%;
+}
+
+/* FAQ Section */
+.bfoot-faq {
+  padding: clamp(32px, 5vw, 72px) 0 clamp(40px, 6vw, 72px);
+}
+
+.bfoot-faq-inner {
+  width: 100%;
+  max-width: var(--bridge-max-width);
+  padding-inline: var(--bridge-gutter);
+  margin-inline: auto;
+}
+
+.bfoot-faq[data-layout="stacked"] .bfoot-faq-inner {
+  max-width: 1040px;
+}
+
+.bfoot-faq[data-layout="split"] .bfoot-faq-inner {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, min(680px, 56vw));
+  align-items: start;
+  gap: clamp(32px, 6vw, 110px);
+}
+
+.bfoot-faq-title {
+  font-size: clamp(26px, 3vw, 38px);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: var(--bridge-fg);
+  margin-bottom: 28px;
+}
+
+.bfoot-faq[data-layout="split"] .bfoot-faq-title {
+  font-size: clamp(28px, 2.6vw, 34px);
+  font-weight: 500;
+  position: sticky;
+  top: 84px;
+  margin-bottom: 0;
+}
+
+.bfoot-faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.bfoot-faq-item {
+  border-bottom: 1px solid var(--bridge-border);
+  padding-bottom: 14px;
+}
+
+.bfoot-faq-trigger {
+  width: 100%;
+  min-height: 46px;
+  padding: 6px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  text-align: left;
+  color: var(--bridge-fg);
+  transition: color 180ms ease;
+}
+
+.bfoot-faq-trigger:hover {
+  opacity: 0.78;
+}
+
+.bfoot-faq-trigger:focus-visible {
+  outline: 2px solid var(--bridge-accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
+.bfoot-faq-q {
+  font-size: clamp(16px, 1.45vw, 19px);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.bfoot-faq-plus {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  color: var(--bridge-muted);
+  transition: transform 300ms var(--bridge-ease-out), color 200ms ease;
+}
+
+.bfoot-faq-item[data-open="true"] .bfoot-faq-plus {
+  transform: rotate(45deg);
+  color: var(--bridge-fg);
+}
+
+.bfoot-faq-answer-grid {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  margin-top: 0;
+  transition:
+    grid-template-rows 300ms ease-in-out,
+    opacity 300ms ease-in-out,
+    margin-top 300ms ease-in-out,
+    visibility 300ms ease-in-out;
+}
+
+.bfoot-faq-item[data-open="true"] .bfoot-faq-answer-grid {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  margin-top: 10px;
+}
+
+.bfoot-faq-answer-clip {
+  overflow: hidden;
+}
+
+.bfoot-faq-answer {
+  max-width: 60ch;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--bridge-muted);
+}
+
+/* Section 7: Cobalt Blue Rounded CTA Panel + Footer + Oversized Wordmark */
+.bfoot-s7-wrap {
+  padding: 0 clamp(12px, 2vw, 24px) clamp(12px, 2vw, 24px);
+}
+
+.bfoot-s7-panel {
+  position: relative;
+  border-radius: 24px;
+  background: var(--bridge-accent);
+  color: #ffffff;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.bfoot-s7-cta {
+  padding: clamp(56px, 7vw, 92px) var(--bridge-gutter) clamp(32px, 4vw, 48px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.bfoot-s7-heading {
+  font-size: clamp(38px, 4.6vw, 52px);
+  font-weight: 500;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: #ffffff;
+}
+
+.bfoot-s7-heading span { display: block; }
+
+.bfoot-s7-form {
+  margin-top: 24px;
+  width: 100%;
+}
+
+.bfoot-s7-footer {
+  padding: 20px var(--bridge-gutter) clamp(24px, 3vw, 36px);
+  max-width: var(--bridge-max-width);
+  width: 100%;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+@media (min-width: 768px) {
+  .bfoot-s7-footer {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+}
+
+.bfoot-s7-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  opacity: 0.95;
+  transition: opacity 180ms ease;
+}
+
+.bfoot-s7-logo:hover { opacity: 0.7; }
+.bfoot-s7-logo svg { width: 32px; height: 32px; }
+.bfoot-s7-logo span { font-size: 17px; font-weight: 600; letter-spacing: -0.03em; }
+
+.bfoot-s7-nav {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(96px, auto));
+  gap: 24px 48px;
+}
+
+@media (min-width: 640px) {
+  .bfoot-s7-nav {
+    grid-template-columns: repeat(3, minmax(96px, auto));
+    gap: 24px clamp(44px, 6vw, 80px);
+  }
+}
+
+.bfoot-s7-col h3 {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bfoot-s7-col ul {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.bfoot-s7-col a {
+  font-size: 15px;
+  color: #ffffff;
+  opacity: 0.94;
+  transition: opacity 160ms ease;
+}
+
+.bfoot-s7-col a:hover { opacity: 0.7; }
+
+/* Oversized decorative wordmark anchored at bottom */
+.bfoot-wordmark {
+  width: 100%;
+  padding: 0 clamp(12px, 2vw, 28px);
+  margin-top: clamp(8px, 2vw, 24px);
+  margin-bottom: -1.6%;
+  color: var(--bridge-accent-deco);
+  user-select: none;
+  pointer-events: none;
+}
+
+.bfoot-wordmark svg {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 960px) {
+  .bfoot-faq[data-layout="split"] .bfoot-faq-inner {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .bfoot-faq[data-layout="split"] .bfoot-faq-title {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bfoot-faq-plus,
+  .bfoot-faq-answer-grid {
+    transition: none !important;
+  }
+}
