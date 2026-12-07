@@ -236,3 +236,66 @@ test('unsafe URLs are rejected and browsers without dialogs retain ordinary link
   assert.equal(f.viewer.open(projects[0]), false);
   assert.equal(f.frame, undefined);
 });
+
+test('viewer prompt button toggles generic prompt panel, resets on step, and copies to clipboard', async () => {
+  const timers = new Map();
+  let timerID = 0;
+  const copied = [];
+  const window = new EventTarget();
+  window.setTimeout = cb => { const id = ++timerID; timers.set(id, cb); return id; };
+  window.clearTimeout = id => timers.delete(id);
+  window.matchMedia = () => ({ matches: false });
+  window.navigator = { clipboard: { writeText: async text => { copied.push(text); } } };
+
+  const classNames = new Set();
+  const document = {
+    baseURI: baseURL,
+    defaultView: window,
+    documentElement: { classList: { add: v => classNames.add(v), remove: v => classNames.delete(v) } },
+    createElement: () => new NodeStub(document),
+  };
+  const nodeIds = [
+    'title', 'description', 'canvas', 'frame-host', 'loading', 'error', 'error-message',
+    'external', 'previous', 'next', 'position', 'close', 'retry',
+    'prompt', 'prompt-panel', 'prompt-code', 'prompt-copy',
+  ];
+  const nodes = Object.fromEntries(nodeIds.map(id => [`#viewer-${id}`, new NodeStub(document)]));
+  nodes['#viewer-prompt-copy'].classList = { toggle: () => {}, remove: () => {} };
+  nodes['#viewer-canvas'].clientWidth = 1200;
+  nodes['#viewer-canvas'].clientHeight = 600;
+  const devices = ['desktop', 'mobile'].map(device => {
+    const node = new NodeStub(document);
+    node.dataset.viewerDevice = device;
+    return node;
+  });
+  const dialog = new NodeStub(document);
+  dialog.open = false;
+  dialog.showModal = () => { dialog.open = true; };
+  dialog.close = () => { dialog.open = false; dialog.dispatchEvent(new Event('close')); };
+  dialog.querySelector = selector => nodes[selector];
+  dialog.querySelectorAll = () => devices;
+
+  const prompts = new Map([[projects[0].id, 'Prompt A'], [projects[1].id, '']]);
+  const viewer = createProjectViewer(dialog, {
+    getProjects: () => projects,
+    getPrompt: project => prompts.get(project.id) || '',
+  });
+
+  viewer.open(projects[0]);
+  assert.equal(nodes['#viewer-prompt'].hidden, false);
+  assert.equal(nodes['#viewer-prompt-panel'].hidden, true);
+  assert.equal(nodes['#viewer-prompt-code'].textContent, 'Prompt A');
+
+  nodes['#viewer-prompt'].click();
+  assert.equal(nodes['#viewer-prompt-panel'].hidden, false);
+  assert.equal(nodes['#viewer-prompt'].getAttribute('aria-expanded'), 'true');
+
+  nodes['#viewer-prompt-copy'].click();
+  await Promise.resolve();
+  assert.deepEqual(copied, ['Prompt A']);
+
+  nodes['#viewer-next'].click();
+  assert.equal(nodes['#viewer-prompt'].hidden, true);
+  assert.equal(nodes['#viewer-prompt-panel'].hidden, true);
+  viewer.close();
+});

@@ -1,7 +1,7 @@
 import { safeWebURL } from './gallery.mjs';
 
 /** A single interactive project frame; thumbnails remain separate and read-only. */
-export function createProjectViewer(dialog, { getProjects }) {
+export function createProjectViewer(dialog, { getProjects, getPrompt = () => '' }) {
   const document = dialog.ownerDocument;
   const window = document.defaultView;
   const title = dialog.querySelector('#viewer-title');
@@ -16,16 +16,41 @@ export function createProjectViewer(dialog, { getProjects }) {
   const next = dialog.querySelector('#viewer-next');
   const position = dialog.querySelector('#viewer-position');
   const closeButton = dialog.querySelector('#viewer-close');
+  const promptButton = dialog.querySelector('#viewer-prompt');
+  const promptPanel = dialog.querySelector('#viewer-prompt-panel');
+  const promptCode = dialog.querySelector('#viewer-prompt-code');
+  const promptCopy = dialog.querySelector('#viewer-prompt-copy');
   const devices = [...dialog.querySelectorAll('[data-viewer-device]')];
   let projects = [];
   let index = -1;
   let frame = null;
   let timer = null;
+  let copyTimer = null;
+  let currentPrompt = '';
+  let promptOpen = false;
   let opener = null;
 
   function clearTimer() {
     if (timer !== null) window.clearTimeout(timer);
     timer = null;
+  }
+
+  function setPromptOpen(open) {
+    promptOpen = Boolean(open) && Boolean(currentPrompt);
+    if (promptPanel) promptPanel.hidden = !promptOpen;
+    promptButton?.setAttribute('aria-expanded', String(promptOpen));
+  }
+
+  function setCopyFeedback(label, ok) {
+    if (!promptCopy) return;
+    promptCopy.textContent = label;
+    promptCopy.classList?.toggle('is-copied', ok);
+    if (copyTimer !== null) window.clearTimeout(copyTimer);
+    copyTimer = window.setTimeout(() => {
+      copyTimer = null;
+      promptCopy.textContent = '复制 Prompt';
+      promptCopy.classList?.remove('is-copied');
+    }, 1500);
   }
 
   function sizeFrame() {
@@ -65,6 +90,16 @@ export function createProjectViewer(dialog, { getProjects }) {
     position.setAttribute('aria-label', `第 ${index + 1} 个项目，共 ${projects.length} 个`);
     previous.disabled = index <= 0;
     next.disabled = index >= projects.length - 1;
+    currentPrompt = getPrompt(project) || '';
+    if (promptCode) promptCode.textContent = currentPrompt;
+    if (promptButton) promptButton.hidden = !currentPrompt;
+    if (promptCopy) {
+      if (copyTimer !== null) window.clearTimeout(copyTimer);
+      copyTimer = null;
+      promptCopy.textContent = '复制 Prompt';
+      promptCopy.classList?.remove('is-copied');
+    }
+    setPromptOpen(false);
     loading.hidden = false;
     error.hidden = true;
     host.setAttribute('aria-busy', 'true');
@@ -116,6 +151,11 @@ export function createProjectViewer(dialog, { getProjects }) {
 
   function dispose() {
     clearTimer();
+    if (copyTimer !== null) window.clearTimeout(copyTimer);
+    copyTimer = null;
+    currentPrompt = '';
+    setPromptOpen(false);
+    if (promptButton) promptButton.hidden = true;
     frame = null;
     host.replaceChildren();
     host.setAttribute('aria-busy', 'false');
@@ -142,6 +182,18 @@ export function createProjectViewer(dialog, { getProjects }) {
     if (document.activeElement === next && next.disabled) previous.focus({ preventScroll: true });
   }
 
+  promptButton?.addEventListener('click', () => setPromptOpen(!promptOpen));
+  promptCopy?.addEventListener('click', () => {
+    const clipboard = window.navigator?.clipboard || globalThis.navigator?.clipboard;
+    if (!clipboard?.writeText) {
+      setCopyFeedback('复制不可用', false);
+      return;
+    }
+    clipboard.writeText(currentPrompt).then(
+      () => setCopyFeedback('✓ 已复制', true),
+      () => setCopyFeedback('复制失败', false),
+    );
+  });
   previous.addEventListener('click', () => step(-1));
   next.addEventListener('click', () => step(1));
   closeButton.addEventListener('click', close);
