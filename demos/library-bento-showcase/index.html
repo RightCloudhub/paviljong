@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>六格交互式资源画廊网格 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineLibraryBentoShowcaseElement();
+    const mount = document.getElementById('mount');
+    const bento = UIKit.mountLibraryBentoShowcase(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#library-bento',
+      name: '六格交互式资源画廊网格',
+      description: '3×2 自适应 Bento 网格，每格内置独立微动画与可操作小组件。',
+      apiSnippet: `import { mountLibraryBentoShowcase, defineLibraryBentoShowcaseElement } from './demos/ui-kit/index.mjs';
+
+const bento = mountLibraryBentoShowcase(document.querySelector('#app'));
+bento.rotateApps();
+
+// 或使用 Web Component：
+defineLibraryBentoShowcaseElement();
+// <ui-library-bento></ui-library-bento>`,
+      extraControls: [
+        { label: '轮换应用卡片', onClick: () => bento.rotateApps() },
+      ],
+    });
+  </script>
+</body>
+</html>

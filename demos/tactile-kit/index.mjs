@@ -1,4 +1,5 @@
 import './icons.js';
+import './prompts.js';
 import '../tactile-live/component.js';
 import '../tactile-more/component.js';
 import '../tactile-week/component.js';
@@ -11,6 +12,8 @@ import '../tactile-faq/component.js';
 import './index.js';
 
 export const {
+  COMPONENT_PROMPTS,
+  getComponentPrompt,
   COMMA_SYMBOLS,
   LIVE_ICONS,
   ensureCommaSymbols,

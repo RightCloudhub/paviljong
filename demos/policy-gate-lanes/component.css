@@ -1,0 +1,316 @@
+/* Policy Gate & Resilience Lanes — 4-Panel System Transition Micro-Animations */
+.ui-resilience-wrap {
+  --pg-bg: var(--ui-paper, #f6f6f7);
+  --pg-card: var(--ui-surface, #ffffff);
+  --pg-deep: var(--ui-surface-2, #f1f1f3);
+  --pg-ink: var(--ui-ink, #111214);
+  --pg-on-ink: var(--ui-on-ink, #ffffff);
+  --pg-mute: var(--ui-ink-3, #6e7178);
+  --pg-line: var(--ui-line, rgba(17, 18, 20, .09));
+  --pg-sage: var(--ui-sage, #2d8a68);
+  --pg-ok: var(--ui-ok, #16a34a);
+  --pg-warn: var(--ui-warn, #d97706);
+  --pg-err: var(--ui-danger, #dc2626);
+
+  padding: clamp(22px, 3.5vw, 40px);
+  border-radius: var(--ui-r-xl, 24px);
+  background: var(--pg-bg);
+  box-shadow: inset 0 0 0 1px var(--pg-line);
+  color: var(--pg-ink);
+}
+
+.ui-res-head h2 {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.ui-res-head p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--pg-mute);
+  max-width: 56ch;
+}
+
+.ui-res-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.ui-res-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px;
+  border-radius: 18px;
+  background: var(--pg-card);
+  box-shadow: inset 0 0 0 1px var(--pg-line);
+}
+
+.ui-res-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ui-res-top h3 { font-size: 15.5px; font-weight: 600; }
+.ui-res-btn {
+  height: 28px;
+  padding: 0 11px;
+  border-radius: 999px;
+  background: var(--pg-deep);
+  font-size: 11.5px;
+  font-weight: 550;
+  color: var(--pg-ink);
+  transition: transform .2s var(--ui-spring), background-color .15s ease;
+}
+.ui-res-btn:hover { background: var(--ui-surface-3); }
+.ui-res-btn:active { transform: scale(.95); }
+.ui-res-btn[aria-pressed="true"] {
+  background: var(--pg-ink);
+  color: var(--pg-on-ink);
+}
+
+.ui-res-stage {
+  position: relative;
+  height: 118px;
+  border-radius: 13px;
+  background: var(--pg-bg);
+  box-shadow: inset 0 0 0 1px var(--pg-line);
+  overflow: hidden;
+  container-type: inline-size;
+}
+.ui-res-desc {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--pg-mute);
+}
+
+/* 1. Atomic 3-Stage Commit */
+.ui-atomic {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.ui-atomic i {
+  width: 58px;
+  height: 38px;
+  border-radius: 10px;
+  animation: pg-stage1 5.6s var(--ui-ease-out) infinite;
+}
+.ui-atomic i:nth-child(2) { animation-name: pg-stage2; }
+.ui-atomic i:nth-child(3) { animation-name: pg-stage3; }
+
+@keyframes pg-stage1 {
+  0% { opacity: 0; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: translateY(8px); }
+  8%, 52% { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: none; }
+  58%, 90% { opacity: 1; background: var(--pg-ink); box-shadow: inset 0 0 0 1.5px var(--pg-ink); }
+  100% { opacity: 0; }
+}
+@keyframes pg-stage2 {
+  0%, 14% { opacity: 0; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: translateY(8px); }
+  22%, 52% { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: none; }
+  58%, 90% { opacity: 1; background: var(--pg-ink); box-shadow: inset 0 0 0 1.5px var(--pg-ink); }
+  100% { opacity: 0; }
+}
+@keyframes pg-stage3 {
+  0%, 28% { opacity: 0; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: translateY(8px); }
+  36%, 52% { opacity: 1; box-shadow: inset 0 0 0 1.5px var(--pg-sage); background: transparent; transform: none; }
+  58%, 90% { opacity: 1; background: var(--pg-ink); box-shadow: inset 0 0 0 1.5px var(--pg-ink); }
+  100% { opacity: 0; }
+}
+
+/* 2. Multi-Version Concurrent Lanes */
+.ui-lanes {
+  position: absolute;
+  inset: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--pg-mute);
+}
+.ui-lane {
+  position: relative;
+  height: 1px;
+  margin-left: 28px;
+  background: var(--ui-line-strong);
+}
+.ui-lane::before {
+  content: attr(data-v);
+  position: absolute;
+  left: -28px;
+  top: -8px;
+}
+.ui-lane i {
+  position: absolute;
+  top: -4.5px;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pg-ink);
+  animation: pg-run-long 5.4s linear infinite;
+}
+.ui-lane.is-v2 i {
+  background: var(--pg-sage);
+  animation-name: pg-run-new;
+}
+.ui-lane.is-v2 i + i { animation-delay: .9s; }
+
+@keyframes pg-run-long {
+  0% { opacity: 1; left: 0; }
+  84% { opacity: 1; left: calc(100% - 9px); }
+  92%, 100% { opacity: 0; left: calc(100% - 9px); }
+}
+@keyframes pg-run-new {
+  0%, 26% { opacity: 0; left: 0; }
+  30% { opacity: 1; }
+  70% { opacity: 1; left: calc(100% - 9px); }
+  76%, 100% { opacity: 0; left: calc(100% - 9px); }
+}
+
+/* 3. Process Isolation & Crash Recovery */
+.ui-procs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+.ui-proc-node {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  background: var(--pg-card);
+  box-shadow: inset 0 0 0 1px var(--ui-line-strong);
+  display: grid;
+  place-items: center;
+}
+.ui-proc-node::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--pg-ok);
+}
+.ui-proc-node.is-crash {
+  animation: pg-crash 4.8s var(--ui-ease-out) infinite;
+}
+.ui-proc-node.is-crash::after {
+  animation: pg-crash-dot 4.8s step-end infinite;
+}
+@keyframes pg-crash {
+  0%, 28% { opacity: 1; transform: none; }
+  32% { transform: translateX(-3px); }
+  36% { transform: translateX(3px); }
+  40% { opacity: .4; transform: none; }
+  70% { opacity: .4; transform: scale(.86); }
+  80%, 100% { opacity: 1; transform: none; }
+}
+@keyframes pg-crash-dot {
+  0%, 32% { background: var(--pg-ok); }
+  33%, 75% { background: var(--pg-err); }
+  76%, 100% { background: var(--pg-ok); }
+}
+
+/* 4. Policy Gate (Allow / Deny Spark) */
+.ui-gate-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+}
+.ui-gate-track {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  background: var(--ui-line-strong);
+}
+.ui-gate-barrier {
+  position: absolute;
+  left: 56%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  padding: 6px 12px;
+  border-radius: 9px;
+  background: var(--pg-card);
+  box-shadow: inset 0 0 0 1.5px var(--pg-ink);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  z-index: 2;
+}
+.ui-gate-packet {
+  position: absolute;
+  top: -5px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--pg-ok);
+  animation: pg-allow 2.8s linear infinite;
+}
+.ui-gate-spark {
+  position: absolute;
+  left: 56%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border-radius: 50%;
+  border: 2px solid var(--pg-err);
+  opacity: 0;
+}
+
+.ui-res-stage[data-policy="deny"] .ui-gate-barrier {
+  box-shadow: inset 0 0 0 1.5px var(--pg-err);
+  color: var(--pg-err);
+}
+.ui-res-stage[data-policy="deny"] .ui-gate-packet {
+  background: var(--pg-err);
+  animation-name: pg-deny;
+}
+.ui-res-stage[data-policy="deny"] .ui-gate-spark {
+  animation: pg-spark 2.8s ease-out infinite;
+}
+
+@keyframes pg-allow {
+  0% { opacity: 0; transform: translateX(0); }
+  8%, 90% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(calc(100cqw - 60px)); }
+}
+@keyframes pg-deny {
+  0% { opacity: 0; transform: translateX(0); }
+  8% { opacity: 1; }
+  54% { opacity: 1; transform: translateX(calc(56cqw - 42px)); }
+  62%, 100% { opacity: 0; transform: translateX(calc(56cqw - 42px)); }
+}
+@keyframes pg-spark {
+  0%, 50% { opacity: 0; transform: scale(.4); }
+  58% { opacity: 1; transform: scale(1); }
+  78%, 100% { opacity: 0; transform: scale(1.7); }
+}
+
+@media (width <= 800px) {
+  .ui-res-grid { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-atomic i,
+  .ui-lane i,
+  .ui-proc-node.is-crash,
+  .ui-proc-node.is-crash::after,
+  .ui-gate-packet,
+  .ui-gate-spark {
+    animation: none !important;
+  }
+}

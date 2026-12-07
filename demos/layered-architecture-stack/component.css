@@ -1,0 +1,262 @@
+/* Layered Architecture Stack — 3-Layer Packet Wire + Interactive Manifest Code Linkage */
+.ui-arch-wrap {
+  --la-bg: var(--ui-paper, #f6f6f7);
+  --la-card: var(--ui-surface, #ffffff);
+  --la-deep: var(--ui-surface-2, #f1f1f3);
+  --la-ink: var(--ui-ink, #111214);
+  --la-on-ink: var(--ui-on-ink, #ffffff);
+  --la-mute: var(--ui-ink-3, #6e7178);
+  --la-line: var(--ui-line, rgba(17, 18, 20, .09));
+  --la-sage: var(--ui-sage, #2d8a68);
+  --la-code-bg: #141518;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: clamp(22px, 3.5vw, 38px);
+  border-radius: var(--ui-r-xl, 24px);
+  background: var(--la-bg);
+  box-shadow: inset 0 0 0 1px var(--la-line);
+  color: var(--la-ink);
+}
+
+.ui-arch-head h2 {
+  font-size: clamp(22px, 2.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+.ui-arch-head p {
+  margin-top: 6px;
+  font-size: 14px;
+  color: var(--la-mute);
+  max-width: 58ch;
+}
+
+/* 3-Layer Stack with Animated Packet Wire */
+.ui-realms-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  border-radius: 18px;
+  background: var(--la-card);
+  box-shadow: inset 0 0 0 1px var(--la-line);
+}
+
+.ui-realms-wire {
+  position: absolute;
+  left: 84px;
+  top: 42px;
+  bottom: 42px;
+  width: 1px;
+  background: var(--ui-line-strong);
+}
+.ui-realms-wire i {
+  position: absolute;
+  left: -3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--la-sage);
+  animation: la-packet 4.6s var(--ui-ease-out) infinite;
+}
+.ui-realms-wire i + i { animation-delay: 2.3s; }
+
+@keyframes la-packet {
+  0% { opacity: 0; top: 0; }
+  8% { opacity: 1; }
+  45% { opacity: 1; top: 100%; }
+  52%, 100% { opacity: 0; top: 100%; }
+}
+
+.ui-realm-row {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 148px minmax(0, 1fr);
+  gap: 16px;
+  padding: 15px 18px;
+  border-radius: 14px;
+  background: var(--la-bg);
+  box-shadow: inset 0 0 0 1px var(--la-line);
+  transition: box-shadow .2s ease, background-color .2s ease;
+}
+.ui-realm-row:hover {
+  box-shadow: inset 0 0 0 1px var(--la-sage);
+}
+.ui-realm-row h4 {
+  font-size: 14px;
+  font-weight: 600;
+}
+.ui-realm-row h4 small {
+  display: block;
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: .06em;
+  color: var(--la-sage);
+  font-weight: 500;
+}
+.ui-realm-row p {
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--la-mute);
+}
+.ui-realm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.ui-realm-chips span {
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--la-card);
+  box-shadow: inset 0 0 0 1px var(--la-line);
+  font-size: 11px;
+}
+
+/* File Tree + Highlighted Code Anatomy */
+.ui-anatomy-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .86fr) minmax(0, 1.14fr);
+  gap: 16px;
+}
+
+.ui-file-tree {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--la-card);
+  box-shadow: inset 0 0 0 1px var(--la-line);
+}
+.ui-tree-root {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--la-mute);
+  padding: 2px 8px 8px;
+}
+
+.ui-tree-item {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px;
+  border-radius: 12px;
+  transition: background-color .16s ease;
+}
+.ui-tree-item:hover,
+.ui-tree-item.is-active {
+  background: var(--la-bg);
+}
+.ui-tree-item svg {
+  width: 17px;
+  height: 17px;
+  stroke: var(--la-mute);
+  fill: none;
+  stroke-width: 1.6;
+  margin-top: 2px;
+}
+.ui-tree-item code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+.ui-tree-item p {
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--la-mute);
+  margin-top: 3px;
+}
+
+.ui-key-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 8px;
+}
+.ui-key-chip {
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--la-deep);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--la-ink);
+  transition: all .15s ease;
+}
+.ui-key-chip:hover,
+.ui-key-chip[aria-pressed="true"] {
+  background: var(--la-ink);
+  color: var(--la-on-ink);
+}
+
+/* Dark Code Card */
+.ui-code-card {
+  border-radius: 18px;
+  background: var(--la-code-bg);
+  color: #e6e7eb;
+  box-shadow: 0 22px 48px -24px rgba(0, 0, 0, .45);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.ui-code-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 10px 12px;
+  background: rgba(255, 255, 255, .04);
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+.ui-code-tab {
+  padding: 5px 10px;
+  border-radius: 7px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: #9ca0a8;
+  transition: all .15s ease;
+}
+.ui-code-tab:hover { color: #fff; }
+.ui-code-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+
+.ui-code-pre {
+  margin: 0;
+  padding: 14px 0;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.72;
+  overflow-x: auto;
+}
+.ui-code-line {
+  display: block;
+  padding: 0 18px;
+  border-left: 2px solid transparent;
+  white-space: pre;
+  transition: background-color .16s ease, border-color .16s ease;
+}
+.ui-code-line.is-hl {
+  background: rgba(78, 184, 144, .14);
+  border-left-color: #4eb890;
+}
+.ui-tk-k { color: #74c991; }
+.ui-tk-s { color: #e29485; }
+.ui-tk-v { color: #e5c07b; }
+.ui-tk-c { color: #7f8794; }
+
+@media (width <= 900px) {
+  .ui-anatomy-grid { grid-template-columns: 1fr; }
+}
+@media (width <= 680px) {
+  .ui-realm-row { grid-template-columns: 1fr; gap: 6px; }
+  .ui-realms-wire { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-realms-wire i { animation: none !important; }
+  .ui-realm-row, .ui-tree-item, .ui-key-chip, .ui-code-line { transition: none !important; }
+}

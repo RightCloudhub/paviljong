@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>双轨无缝跑马灯与故事卡组 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineStoryMarqueeDeckElement();
+    const mount = document.getElementById('mount');
+    const deck = UIKit.mountStoryMarqueeDeck(mount);
+
+    let paused = false;
+    UIKit.initShowcase({
+      id: 'ui#story-marquee',
+      name: '双轨无缝跑马灯与故事卡组',
+      description: '反向无限循环跑马灯（边缘遮罩、悬停暂停）与 Scroll-Snap 分页联动故事卡片。',
+      apiSnippet: `import { mountStoryMarqueeDeck, defineStoryMarqueeDeckElement } from './demos/ui-kit/index.mjs';
+
+const deck = mountStoryMarqueeDeck(document.querySelector('#app'), {
+  paused: false,
+});
+
+deck.goTo(2);
+// 或使用 Web Component：
+defineStoryMarqueeDeckElement();
+// <ui-story-marquee-deck></ui-story-marquee-deck>`,
+      extraControls: [
+        {
+          label: '暂停跑马灯',
+          pressed: false,
+          onClick: btn => {
+            paused = !paused;
+            deck.setPaused(paused);
+            btn.setAttribute('aria-pressed', String(paused));
+            btn.textContent = paused ? '恢复跑马灯' : '暂停跑马灯';
+          },
+        },
+        { label: '第 1 张', onClick: () => deck.goTo(0) },
+        { label: '第 3 张', onClick: () => deck.goTo(2) },
+        { label: '第 5 张', onClick: () => deck.goTo(4) },
+      ],
+    });
+  </script>
+</body>
+</html>

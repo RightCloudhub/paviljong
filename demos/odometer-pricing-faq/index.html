@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>滚轮计价卡与命令行切换器 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineOdometerPricingFaqElement();
+    const mount = document.getElementById('mount');
+    const suite = UIKit.mountOdometerPricingFaq(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#odometer-pricing',
+      name: '滚轮计价卡与命令行切换器',
+      description: '竖向滚轮数字价格切换、多包管理器命令行复制条与 WAAPI 平滑折叠问答列表。',
+      apiSnippet: `import { mountOdometerPricingFaq, defineOdometerPricingFaqElement } from './demos/ui-kit/index.mjs';
+
+const suite = mountOdometerPricingFaq(document.querySelector('#app'), {
+  initialCycle: 'monthly', // 'monthly' | 'yearly' | 'once'
+  initialPm: 'npx',        // 'npx' | 'pnpm' | 'bunx' | 'yarn'
+});
+
+suite.setCycle('yearly');
+// 或使用 Web Component：
+defineOdometerPricingFaqElement();
+// <ui-odometer-pricing-faq></ui-odometer-pricing-faq>`,
+      extraControls: [
+        { label: '按月订阅', onClick: () => suite.setCycle('monthly') },
+        { label: '按年优惠', onClick: () => suite.setCycle('yearly') },
+        { label: '一次买断', onClick: () => suite.setCycle('once') },
+        { label: 'pnpm 命令', onClick: () => suite.setPm('pnpm') },
+      ],
+    });
+  </script>
+</body>
+</html>

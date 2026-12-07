@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>叙事型基准对比折线图 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineNarrativeBaselineChartElement();
+    const mount = document.getElementById('mount');
+    const chart = UIKit.mountNarrativeBaselineChart(mount, {
+      initialMetric: 'retention',
+      initialBaseline: 2,
+    });
+
+    UIKit.initShowcase({
+      id: 'ui#narrative-chart',
+      name: '叙事型基准对比折线图',
+      description: '任意数据点均可设为对比基准，实时更新正负双色面积与变化叙事文案。',
+      apiSnippet: `import { mountNarrativeBaselineChart, defineNarrativeBaselineChartElement } from './demos/ui-kit/index.mjs';
+
+const chart = mountNarrativeBaselineChart(document.querySelector('#app'), {
+  initialMetric: 'retention', // 'retention' | 'completion' | 'latency'
+  initialBaseline: 2,
+});
+
+chart.setMetric('latency');
+// 或使用 Web Component：
+defineNarrativeBaselineChartElement();
+// <ui-narrative-chart></ui-narrative-chart>`,
+      extraControls: [
+        { label: '七日留存', onClick: () => chart.setMetric('retention') },
+        { label: '任务完成', onClick: () => chart.setMetric('completion') },
+        { label: '响应耗时', onClick: () => chart.setMetric('latency') },
+        { label: '设 D1 为基准', onClick: () => chart.setBaseline(0) },
+      ],
+    });
+  </script>
+</body>
+</html>

@@ -1,5 +1,6 @@
 import { CATEGORY_LABELS, countByCategory, normalizeProjects, selectProjects } from './assets/gallery.mjs';
 import { createProjectViewer } from './assets/project-viewer.mjs';
+import { getProjectPrompt } from './assets/prompts.mjs';
 import {
   initAboutDialog,
   initDisclosures,
@@ -41,6 +42,7 @@ const cards = new Map();
 const projectDialog = document.querySelector('#project-dialog');
 const projectViewer = createProjectViewer(projectDialog, {
   getProjects: () => selectProjects(state.projects, state),
+  getPrompt: project => getProjectPrompt(project),
 });
 
 const filterPill = createClipPill(filterTabs, '.filter-button', '.is-active');

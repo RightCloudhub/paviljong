@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四象限工作模式卡片 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineModeBentoGridElement();
+    const mount = document.getElementById('mount');
+    const grid = UIKit.mountModeBentoGrid(mount, { initialMode: 'code' });
+
+    UIKit.initShowcase({
+      id: 'ui#mode-bento',
+      name: '四象限工作模式卡片',
+      description: '四栏自适应模式网格，包含 SVG pathLength 描边绘制与微循环动效。',
+      apiSnippet: `import { mountModeBentoGrid, defineModeBentoGridElement } from './demos/ui-kit/index.mjs';
+
+const modes = mountModeBentoGrid(document.querySelector('#app'), {
+  initialMode: 'code',
+  onModeChange: mode => console.log(mode.id, mode.tools),
+});
+
+// 或使用 Web Component：
+defineModeBentoGridElement();
+// <ui-mode-bento-grid mode="code"></ui-mode-bento-grid>`,
+      extraControls: [
+        { label: '工程研发', onClick: () => grid.setMode('code') },
+        { label: '深度调研', onClick: () => grid.setMode('research') },
+        { label: '文档协作', onClick: () => grid.setMode('office') },
+        { label: '通用编排', onClick: () => grid.setMode('general') },
+      ],
+    });
+  </script>
+</body>
+</html>

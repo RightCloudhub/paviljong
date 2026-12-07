@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>吸顶目录标尺与文件夹抽屉卡片 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineStickyTocFolderCardsElement();
+    const mount = document.getElementById('mount');
+    const toc = UIKit.mountStickyTocFolderCards(mount);
+
+    UIKit.initShowcase({
+      id: 'ui#toc-folders',
+      name: '吸顶目录标尺与文件夹抽屉卡片',
+      description: '滑动竖向目录标尺与纸质分层抽屉卡片（内页微倾抽拉 + Bloom 脉冲提示）。',
+      apiSnippet: `import { mountStickyTocFolderCards, defineStickyTocFolderCardsElement } from './demos/ui-kit/index.mjs';
+
+const toc = mountStickyTocFolderCards(document.querySelector('#app'), {
+  initialIndex: 0,
+});
+
+toc.setActive(2);
+// 或使用 Web Component：
+defineStickyTocFolderCardsElement();
+// <ui-sticky-toc-folders></ui-sticky-toc-folders>`,
+      extraControls: [
+        { label: '01 令牌', onClick: () => toc.setActive(0) },
+        { label: '02 动效', onClick: () => toc.setActive(1) },
+        { label: '03 多态', onClick: () => toc.setActive(2) },
+        { label: '04 无障碍', onClick: () => toc.setActive(3) },
+      ],
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>蜂窝能力矩阵架构图 · 可复用 UI 组件</title>
+  <link rel="stylesheet" href="../ui-kit/tokens.css">
+  <link rel="stylesheet" href="./component.css">
+</head>
+<body>
+  <main class="ui-showcase-stage">
+    <div id="mount"></div>
+  </main>
+  <script src="../ui-kit/prompts.js"></script>
+  <script src="../ui-kit/showcase.js"></script>
+  <script src="./component.js"></script>
+  <script>
+    UIKit.defineHoneycombMatrixElement();
+    const mount = document.getElementById('mount');
+    const matrix = UIKit.mountHoneycombMatrix(mount, { initialCell: 'core' });
+
+    UIKit.initShowcase({
+      id: 'ui#honeycomb-matrix',
+      name: '蜂窝能力矩阵架构图',
+      description: '交错六边形蜂窝布局、双环波纹高亮、SVG 微动效与交互式详情检视条。',
+      apiSnippet: `import { mountHoneycombMatrix, defineHoneycombMatrixElement } from './demos/ui-kit/index.mjs';
+
+const matrix = mountHoneycombMatrix(document.querySelector('#app'), {
+  initialCell: 'core',
+  onSelect: cell => console.log(cell.id, cell.title),
+});
+
+// 或使用 Web Component：
+defineHoneycombMatrixElement();
+// <ui-honeycomb-matrix></ui-honeycomb-matrix>`,
+      extraControls: [
+        { label: '核心引擎', onClick: () => matrix.selectCell('core') },
+        { label: '沙盒执行', onClick: () => matrix.selectCell('sandbox') },
+        { label: '异常自愈', onClick: () => matrix.selectCell('retry') },
+        { label: '契约校验', onClick: () => matrix.selectCell('guard') },
+      ],
+    });
+  </script>
+</body>
+</html>
