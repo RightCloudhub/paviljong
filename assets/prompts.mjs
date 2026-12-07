@@ -1,9 +1,11 @@
 import '../demos/ui-kit/prompts.js';
 import '../demos/tactile-kit/prompts.js';
+import '../demos/bridge-kit/prompts.js';
 import '../demos/daily-widgets/prompt.js';
 
 const uiKit = globalThis.UIKit || {};
 const commaKit = globalThis.CommaKit || {};
+const bridgeKit = globalThis.BridgeKit || {};
 
 const UI_KIT_IDS = {
   'slot-headline': 'ui#slot-headline',
@@ -148,6 +150,9 @@ export function getProjectPrompt(projectOrId) {
   if (Object.hasOwn(TACTILE_KIT_IDS, id)) {
     return commaKit.getComponentPrompt?.(TACTILE_KIT_IDS[id]) || commaKit.COMPONENT_PROMPTS?.[TACTILE_KIT_IDS[id]] || '';
   }
+  if (id.startsWith('bridge-')) {
+    return bridgeKit.getComponentPrompt?.(id) || bridgeKit.COMPONENT_PROMPTS?.[id] || '';
+  }
   if (id === 'daily-widgets') {
     return globalThis.DAILY_WIDGETS_PROMPT || '';
   }
@@ -164,7 +169,14 @@ export const PROJECT_PROMPTS = new Proxy(
       return typeof prop === 'string' && Boolean(getProjectPrompt(prop));
     },
     ownKeys() {
-      return [...Object.keys(UI_KIT_IDS), ...Object.keys(TACTILE_KIT_IDS), 'daily-widgets', ...Object.keys(STANDALONE_PROMPTS)];
+      const bridgeKeys = Object.keys(bridgeKit.COMPONENT_PROMPTS || {});
+      return [
+        ...Object.keys(UI_KIT_IDS),
+        ...Object.keys(TACTILE_KIT_IDS),
+        ...bridgeKeys,
+        'daily-widgets',
+        ...Object.keys(STANDALONE_PROMPTS),
+      ];
     },
     getOwnPropertyDescriptor(_, prop) {
       if (typeof prop === 'string' && getProjectPrompt(prop)) {

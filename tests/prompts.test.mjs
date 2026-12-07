@@ -23,6 +23,9 @@ test('all tactile-kit and ui-kit demos wire up their kit prompts script and dail
     if (project.id.startsWith('tactile-')) {
       assert.match(html, /\.\.\/tactile-kit\/prompts\.js/, `${project.id}: must load tactile-kit/prompts.js`);
       assert.ok(globalThis.CommaKit?.getComponentPrompt(project.id), `${project.id}: CommaKit.getComponentPrompt must return prompt`);
+    } else if (project.id.startsWith('bridge-')) {
+      assert.match(html, /\.\.\/bridge-kit\/prompts\.js/, `${project.id}: must load bridge-kit/prompts.js`);
+      assert.ok(globalThis.BridgeKit?.getComponentPrompt(project.id), `${project.id}: BridgeKit.getComponentPrompt must return prompt`);
     } else if (project.url.includes('/component.html') || html.includes('../ui-kit/showcase.js')) {
       assert.match(html, /\.\.\/ui-kit\/prompts\.js/, `${project.id}: must load ui-kit/prompts.js`);
     }
@@ -51,6 +54,13 @@ test('generic prompts omit specific demo content, brands, and hardcoded sample d
     /Gemini 4 Hydrogen/i,
     /GPT-6\.2-sol/i,
     /Pelicans-fable/i,
+    /bridge\.surf/i,
+    /\bSlack\b/i,
+    /\biMessage\b/i,
+    /\bTelegram\b/i,
+    /\bWhatsApp\b/i,
+    /\bDiscord\b/i,
+    /\bTransformer\b/i,
   ];
   for (const project of projects) {
     const prompt = getProjectPrompt(project);

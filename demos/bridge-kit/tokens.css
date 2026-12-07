@@ -554,6 +554,45 @@ img, svg { display: block; max-width: 100%; }
   color: #ffffff;
 }
 
+.bridge-showcase-prompt-btn {
+  height: 32px;
+  padding: 0 12px;
+  background: var(--bridge-accent-soft);
+  color: var(--bridge-accent);
+}
+.bridge-showcase-prompt-btn:hover,
+.bridge-showcase-prompt-btn[aria-expanded="true"] {
+  background: var(--bridge-accent);
+  color: #ffffff;
+}
+
+.bridge-showcase-drawer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.bridge-showcase-drawer-tabs {
+  display: inline-flex;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(10, 10, 10, 0.055);
+}
+.bridge-showcase-drawer-tab {
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #52525b;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.bridge-showcase-drawer-tab[aria-selected="true"] {
+  background: #ffffff;
+  color: #0a0a0a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
 .bridge-showcase-drawer {
   pointer-events: auto;
   max-width: 1160px;
@@ -598,12 +637,21 @@ img, svg { display: block; max-width: 100%; }
   padding: 14px 16px;
   border-radius: 12px;
   overflow-x: auto;
+  max-height: 55vh;
+  overflow-y: auto;
   background: rgba(10, 10, 10, 0.04);
   box-shadow: inset 0 0 0 1px rgba(10, 10, 10, 0.06);
   font-family: var(--bridge-font-mono);
   font-size: 12px;
   line-height: 1.6;
   color: #0a0a0a;
+}
+.bridge-showcase-drawer pre.is-prompt {
+  font-family: var(--bridge-font-sans);
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
 }
 
 .bridge-showcase-bar :is(a, button):focus-visible,
@@ -672,6 +720,31 @@ img, svg { display: block; max-width: 100%; }
 :root[data-bridge-theme="dark"] .bridge-showcase-api-btn[aria-expanded="true"] {
   background: var(--bridge-accent);
   color: #ffffff;
+}
+:root[data-theme="dark"] .bridge-showcase-prompt-btn,
+:root[data-bridge-theme="dark"] .bridge-showcase-prompt-btn {
+  background: rgba(0, 111, 230, 0.22);
+  color: #60a5fa;
+}
+:root[data-theme="dark"] .bridge-showcase-prompt-btn:hover,
+:root[data-bridge-theme="dark"] .bridge-showcase-prompt-btn:hover,
+:root[data-theme="dark"] .bridge-showcase-prompt-btn[aria-expanded="true"],
+:root[data-bridge-theme="dark"] .bridge-showcase-prompt-btn[aria-expanded="true"] {
+  background: var(--bridge-accent);
+  color: #ffffff;
+}
+:root[data-theme="dark"] .bridge-showcase-drawer-tabs,
+:root[data-bridge-theme="dark"] .bridge-showcase-drawer-tabs {
+  background: rgba(255, 255, 255, 0.08);
+}
+:root[data-theme="dark"] .bridge-showcase-drawer-tab,
+:root[data-bridge-theme="dark"] .bridge-showcase-drawer-tab {
+  color: #a1a1aa;
+}
+:root[data-theme="dark"] .bridge-showcase-drawer-tab[aria-selected="true"],
+:root[data-bridge-theme="dark"] .bridge-showcase-drawer-tab[aria-selected="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
 }
 :root[data-theme="dark"] .bridge-showcase-drawer,
 :root[data-bridge-theme="dark"] .bridge-showcase-drawer {

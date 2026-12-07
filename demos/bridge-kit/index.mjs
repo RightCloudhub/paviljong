@@ -1,4 +1,5 @@
 import './motion.js';
+import './prompts.js';
 import '../bridge-header/component.js';
 import '../bridge-hero/component.js';
 import '../bridge-compute/component.js';
@@ -9,6 +10,8 @@ import '../bridge-footer/component.js';
 import './index.js';
 
 export const {
+  COMPONENT_PROMPTS,
+  getComponentPrompt,
   clamp,
   lerp,
   easeInOutCubic,
